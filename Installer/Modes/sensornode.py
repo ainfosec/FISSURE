@@ -70,4 +70,8 @@ required_items = [
 
     # Sensor Node startup
     "Auto-Launch Sensor Node",
+
+    # Drone Remote ID
+    "OpenDroneID Core C",
+    "dump3411",
 ]

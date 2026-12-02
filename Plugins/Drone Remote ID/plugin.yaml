@@ -1,0 +1,3 @@
+name: Drone Remote ID
+version: "1.0"
+description: Drone Remote ID simulation/replay; Wi-Fi Beacon receive and transmit with synthetic Basic ID, Location/Vector and flight trajectories; BlueZ Bluetooth LE receive (including optional Catnip VHCI controllers); and experimental B210/HackRF BLE SDR Actions with synthetic flight trajectories.

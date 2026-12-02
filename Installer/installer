@@ -30,6 +30,7 @@ larger_categories = [
     'Bluetooth',
     'Data',
     'Development',
+    'Drone Remote ID',
     'Filters',
     'GPS',
     'GSM',

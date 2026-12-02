@@ -2742,7 +2742,7 @@ async def takReturn(component, payload: dict):
 
         tak_icon = payload.get("tak_icon")
         if not tak_icon:
-            if status in {"idle", "unknown"}:
+            if status.strip() in {"idle", "unknown", "error"}:
                 tak_icon = component.settings["tak"]["node_idle_icon"]
             else:
                 tak_icon = component.settings["tak"]["node_busy_icon"]

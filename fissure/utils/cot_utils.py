@@ -1772,6 +1772,7 @@ def is_tactical_node_active(node_record):
         "",
         "idle",
         "stopped",
+        "error",  # Terminal outcome, not an active Action.
         "unknown",
         "disconnected",
     ]
