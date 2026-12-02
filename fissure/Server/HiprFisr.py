@@ -1415,10 +1415,10 @@ class HiprFisr:
             return
 
         status = str(node.get("status") or "unknown")
-        status_lc = status.lower()
+        status_lc = status.strip().lower()
         version = str(node.get("version") or "")
 
-        if status_lc in {"idle", "unknown", "disconnected"}:
+        if status_lc in {"idle", "unknown", "disconnected", "error"}:
             tak_icon = self.settings["tak"]["node_idle_icon"]
         else:
             tak_icon = self.settings["tak"]["node_busy_icon"]

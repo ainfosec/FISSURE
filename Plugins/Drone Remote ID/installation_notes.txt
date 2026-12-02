@@ -1,0 +1,297 @@
+FISSURE Drone Remote ID — Phase 2 (v1.0 development)
+Ubuntu 20.04 / Python 3.8.10 / GNU Radio 3.8
+Date: 2026-11-17
+
+SCOPE
+-----
+Adds a Wi-Fi Beacon PCAP Replay Action. This is OFFLINE protocol decoding,
+not a live receiver or transmitter. Existing Simulate and JSONL Replay remain.
+No FISSURE core modifications; no system Python or GNU Radio upgrades.
+
+OPEN DRONE ID C LIBRARY BASELINE
+--------------------------------
+User reported upstream Core C build/checks passed, at commit:
+849c03adbe0cdd68997a462fafab397edcfe53f3
+Source folder reported:
+~/Installed_by_FISSURE/drone_rid_test/opendroneid-core-c
+
+INSTALL PLUGIN
+--------------
+1. Stop FISSURE and replace the previously installed
+   FISSURE/Plugins/Drone Remote ID/ directory with the new ZIP contents.
+   Deploy through the normal FISSURE plugin workflow if using remote nodes.
+2. From your FISSURE project root, ensure the resulting path is:
+   Plugins/Drone Remote ID/actions.py
+3. Compile the helper below; then start FISSURE and select Drone Remote ID.
+
+BUILD THE C DECODER HELPER (DOES NOT ALTER SYSTEM PYTHON)
+----------------------------------------------------------
+Open a terminal and run these commands (adjust FISSURE if its path differs):
+
+CORE="$HOME/Installed_by_FISSURE/drone_rid_test/opendroneid-core-c"
+FISSURE="$HOME/FISSURE"
+PLUGIN="$FISSURE/Plugins/Drone Remote ID"
+
+# Find the existing compiled shared library from your upstream build.
+find "$CORE" -name 'libopendroneid.so*' -type f -print
+
+# Choose the file found above. Most CMake builds use build/libopendroneid/.
+LIBFILE="$(find "$CORE" -name 'libopendroneid.so*' -type f -print -quit)"
+test -n "$LIBFILE" || { echo 'Shared library not found; rebuild OpenDroneID Core C'; exit 1; }
+LIBDIR="$(dirname "$LIBFILE")"
+
+gcc -std=c11 -O2 -Wall -Wextra \
+    -I "$CORE/libopendroneid" \
+    "$PLUGIN/scripts/rid_odid_decode.c" \
+    "$LIBFILE" -Wl,-rpath,"$LIBDIR" -lm \
+    -o "$PLUGIN/scripts/rid_odid_decode"
+
+# Check the helper is linked against your Core C library.
+ldd "$PLUGIN/scripts/rid_odid_decode" | grep -E 'opendroneid|not found'
+
+# Run a safe malformed-input smoke test. Expect JSON: {"ok":false,...}
+printf '0000\n' | "$PLUGIN/scripts/rid_odid_decode"
+
+If gcc cannot find a library or symbols, save the full compiler output and
+send it back before modifying your OpenDroneID installation.
+
+TEST THE NEW ACTION WITH AN UPSTREAM REFERENCE PCAP
+----------------------------------------------------
+Download the public reference Wi-Fi Beacon PCAP from:
+https://github.com/opendroneid/wireshark-dissector/blob/main/odid_wifi_bcn_sample.pcap
+
+Save it somewhere on the *Sensor Node*, for example:
+$HOME/Installed_by_FISSURE/drone_rid_test/odid_wifi_bcn_sample.pcap
+
+Start FISSURE and select the local node and Drone Remote ID plugin.
+Action: rid_wifi_pcap_replay
+  Wi-Fi PCAP File = absolute Sensor Node path to that .pcap
+  Decoder Executable = blank
+  Capture Origin = test
+  Replay Gap (s) = 0.25
+  Max Packets = 5000
+  Update Targets = true
+  Save Artifact = true
+
+Observe Action Running then Completed, not just node-wide Idle.
+The reference capture is being treated as TEST by default; it must produce
+SIM-labeled observations even though it uses legitimate protocol bytes.
+Verify Detections, target positions (if present), Artifacts and Stop behavior.
+Inspect rid_summary.txt and rid_metadata.json for packet acceptance counts.
+
+Unsupported formats: Bluetooth captures, Wi-Fi NAN and IQ files. PCAPNG Enhanced Packet Blocks are supported for Wi-Fi Beacon; Simple Packet Blocks (without timestamps) are skipped.
+A capture without a decoded Basic ID will be rejected rather than creating a
+fake drone identity. Not all public captures contain a full Basic ID and
+Location pack, so report zero-accepted results rather than treating that as a
+successful decoder test.
+
+LOCAL REGRESSION TESTS (INDEPENDENT OF C LIBRARY)
+--------------------------------------------------
+cd "$PLUGIN"
+python3 -m unittest discover -s tests -v
+python3 setup.py check
+
+The Python suite mocks the C decoder and FISSURE callbacks; it proves parsing,
+reporting and Stop integration under test conditions but cannot validate real
+ASTM decoding until the upstream sample is run through the compiled helper.
+
+DEPENDENCY TRACKING
+-------------------
+Ubuntu 20.04:
+  Python 3.8.10                         Existing; unchanged
+  OpenDroneID Core C                    User verified checks passed, HEAD 849c03ad
+  gcc + libopendroneid.so               Need helper compile confirmation
+  Python standard library              Used for PCAP parsing
+  dump3411 / Python 3.11                Not installed, not needed for Phase 2
+  CatSniffer / BlueZ                    Not needed for Phase 2
+  Wi-Fi adapter                         Not needed for Phase 2
+  USRP B210 / HackRF                    Not needed for Phase 2
+Ubuntu 24.04:
+  Not tested yet; repeat after 20.04 validation
+
+WHAT TO SEND BACK
+-----------------
+1. gcc build output, or confirmation that it succeeded
+2. 'ldd' output for the helper
+3. Replay summary / any Action errors from the upstream reference PCAP
+4. Stop responsiveness and whether console stays quiet
+
+No FISSURE core edits are included in this phase.
+
+
+PERSISTENT DECODER (Phase 2 maintenance, 2026-11-17)
+---------------------------------------------------
+A compiled rid_odid_decode is a host-specific ELF linked to the installed
+OpenDroneID Core C shared library. DO NOT bundle it in the cross-platform ZIP.
+
+One-time migration on the Ubuntu 20.04 Sensor Node BEFORE replacing the
+currently working plugin folder:
+
+    cd "$HOME/FISSURE/Plugins/Drone Remote ID"
+    python3 setup.py install
+
+If using an older plugin setup.py that does not preserve the binary, do this
+instead (also works with the new plugin):
+
+    mkdir -p "$HOME/.local/share/fissure/drone_remote_id/bin"
+    install -m 755 "scripts/rid_odid_decode" \
+      "$HOME/.local/share/fissure/drone_remote_id/bin/rid_odid_decode"
+
+The Remote ID Wi-Fi PCAP Replay Action now defaults to the persistent binary.
+The optional Decoder Executable field still accepts any node-local absolute
+path. With no override, legacy plugin-local builds remain supported.
+
+Verify after upgrading:
+
+    cd "$HOME/FISSURE/Plugins/Drone Remote ID"
+    python3 setup.py check
+    "$HOME/.local/share/fissure/drone_remote_id/bin/rid_odid_decode" </dev/null
+
+If the decoder is absent or not executable, the Action reports an actionable
+error to FISSURE and exits with a failed Operation state. FISSURE's existing
+Sensor Node finalizer handles cleanup. Do not confuse a temporary Idle
+status or an unselected node in Tactical with a crashed Sensor Node.
+The shared libopendroneid.so must remain installed and loadable; for a
+runtime-link failure, the Operation reports the decoder's stderr text.
+
+
+PHASE 3: LIVE WI-FI BEACON RECEIVE — CURRENT IMPLEMENTATION
+-----------------------------------------------------------
+Capture tool: airodump-ng (already used by FISSURE's WiFi plugin).
+Privileges: use existing password_prompt_exceptions.txt exemptions for
+  /sbin/airodump-ng or /usr/local/sbin/airodump-ng, /usr/bin/pkill,
+  ip, iw. No tcpdump, setcap, new sudoers entries, or Python 3.11.
+
+Receiver Action: rid_wifi_beacon_receive
+Hardware filtering: 802.11x Adapter
+Interface: blank uses get_default_wifi_interface on executing Sensor Node
+Mode: monitor virtual interface when supported; fallback to direct
+  monitor mode on the configured interface (may interrupt Wi-Fi)
+Capture: sudo -n airodump-ng --beacons --output-format pcap --channel 6
+  --write <unique private temporary prefix> <monitor interface>
+Output: incremental -01.cap PCAP reader + persistent C decoder
+Default duration: 15 s, fixed channel 6, 0 Remote ID messages is acceptable
+Stop: sudo -n pkill -TERM -f against unique capture prefix;
+  no adapter cleanup if the privileged capture may still be active
+
+The C decoder remains at:
+  ~/.local/share/fissure/drone_remote_id/bin/rid_odid_decode
+Do not rebuild or move this binary on routine plugin updates.
+Do not install/run an old Phase 3 archive that uses tcpdump or setcap.
+
+Ubuntu 20.04 state: OpenDroneID Core C and protocol replay checked by user;
+  Airodump-ng live receive not yet hardware validated.
+Ubuntu 24.04 state: not yet tested.
+
+
+PHASE 4 BLUETOOTH RECEIVE (OPTIONAL, UBUNTU 24.04)
+-------------------------------------------------
+The prior `rid_odid_decode` C binary remains persistent and unchanged.
+Install dump3411 source and a dedicated Python 3.10+ BLE runtime only on a node
+that will perform Bluetooth monitoring. This integration imports only
+`ble_feeder.py` and `tracker.py`; do NOT run dump3411's `install.sh` or enable
+its systemd service. Use the separately shipped Phase 4 installation/test text
+file for exact commands and version logging.
+
+The BLE Action is filtered to FISSURE's existing `Computer` hardware type.
+Use the BlueZ controller name (e.g. `hci0`) as its runtime parameter. This
+Action does not change Wi-Fi monitor mode, Wi-Fi capture, privileges or SDRs.
+
+PHASE 5A (Ubuntu 20.04): BLE IQ waveform stimulus
+--------------------------------------------------
+This Action uses Python 3.8-compatible code plus NumPy already present in most
+FISSURE installations. It does not use UHD, HackRF, GNU Radio, BlueZ, Wi-Fi,
+packet capture, sudo, or transmit any RF.
+- Replace the complete plugin folder as usual (preserve the previously compiled
+  rid_odid_decode binary at its persistent location).
+- Restart FISSURE if the Action list is cached.
+- Select rid_ble_iq_generate; keep its default SIM-FISSURE-01 / channel 38 /
+  four frames / 25 ms / Save Artifact true, then Start.
+- Check Action returns to Idle and produces one Artifact containing .cf32,
+  .sigmf-meta and JSON. Check rf_transmitted:false and simulated:true.
+- The IQ file contains BLE 1M packets at 4 MS/s with 2426 MHz as its
+  *intended* RF center. Opening an IQ file does not transmit it.
+- Hardware loopback is a separate phase; do not broadcast this test yet.
+
+PHASE 5B: B210 BLE RF LOOPBACK (EXPERIMENTAL / UBUNTU 20.04)
+-----------------------------------------------------------
+- Action: rid_b210_loopback; hardware filter: USRP B2x0.
+- Requirements: working GNU Radio UHD B210 TX/RX Python blocks at 4 MS/s;
+  NumPy; one B210, separately attenuated TX/RX->RX2 cable; NO ANTENNAS.
+- Preflight command (no RF, no device opened):
+    python3 'scripts/rid_b210_rf_hardware.py' --probe
+- Requires physical verification of RF power budget; never cable TX directly
+  to RX without adequate attenuation. Do not test over the air.
+- Defaults: channel 38, 12 frames, 25ms gap, UHD type=b200, TX gain 30,
+  RX gain 35; configured B210 serial is automatically honored.
+- Outputs: synthetic TX IQ Artifact, captured RX IQ Artifact, CRC-decode
+  validation Artifact. No Targets/Detections from Basic ID-only frames.
+- Real B210 RF behavior and live BLE interoperability are UNVERIFIED.
+- No OpenDroneID C helper rebuild needed for this Action.
+
+
+PHASE 5C (2026-11-17) — BLUETOOTH LE CROSS-SDR LAB ACTIONS
+- Existing IQ generation and B210 lab Actions renamed with `rid_bluetooth_le_` prefixes.
+- Requires existing FISSURE GNURadio 3.8 UHD and gr-osmosdr Python bindings on 20.04.
+
+=== Independent SDR Action update (Phase 5C replacement) ===
+
+Previous paired cross-radio Actions have been removed from the FISSURE Action menu.
+There are now four independent Bluetooth LE Actions, plus the existing B210-only loopback.
+No additional privileges, Python versions, or decoder rebuilding are needed.
+
+Non-transmitting probe (from the plugin folder):
+  python3 scripts/rid_ble_single_sdr_hardware.py --probe --radio b210 --mode rx
+  python3 scripts/rid_ble_single_sdr_hardware.py --probe --radio hackrf --mode rx
+
+Independent receiver starts first (B210 or HackRF), BLE channel 38.
+Then transmitter starts on the other SDR with channel 38, 30 s, synthetic SIM-FISSURE-01.
+Transmissions must remain cabled through appropriate rated attenuation or shielded. No antennas.
+Independent B210/HackRF Receive now defaults to continuous operation (duration_s=0). It processes IQ transiently in memory without writing IQ capture files and saves only a JSON summary Artifact.
+For independent cross-device tests, coordinate the timing: start the RX just
+before TX, and verify the separate RX Artifact CRC results.
+A successful TX Action proves only that the RF driver completed, not that any receiver decoded a packet.
+A CRC-valid Basic ID may generate a Detection but not a Target because Basic ID lacks position.
+No live HackRF test has yet been done with this version.
+
+
+PHASE 5C CONTINUOUS RECEIVE UPDATE (v1.0)
+- Bluetooth LE B210 Receive and HackRF Receive now run live until Stop when duration_s=0.
+- Both consume GNU Radio IQ in a bounded RAM queue. No IQ file is written, saved, transferred, or post-analyzed.
+- Each validated legacy BLE 1M Basic ID emits a live JSON event. FISSURE publishes one Detection per newly observed ID and saves a JSON summary on Stop/finish.
+- This is a fixed-channel 37/38/39 BLE 1M legacy receiver; BLE 5 extended/coded support is not included. Basic ID alone has no position, so no Target position is created.
+- The IQ generator and deliberately finite B210 cabled loopback continue to produce IQ Artifacts for laboratory use; independent RX Actions do not.
+
+PHASE 5F: INDEPENDENT B210 RECEIVE GAIN LIMIT
+- Independent rid_bluetooth_le_b210_receive now allows 0-76 dB RX gain (previously capped at 60 dB); default remains 55 dB.
+- The upper bound is based on Ettus B200/B210 UHD RX frontend specifications; use uhd_usrp_probe to confirm your actual device/driver range.
+- No changes to HackRF gains, B210 transmit gains, conducted-loopback lab limits, sample buffering, BLE decode, or Detection/Target publishing.
+- Do not directly cable an SDR TX port into an RX port: use appropriate external attenuation and verify RX power limits.
+
+
+PHASE 5O: WI-FI BEACON LOCATION/VECTOR + FLIGHT PATHS (2026-12-02)
+----------------------------------------------------------------
+On Wi-Fi Beacon Transmit, Transmit Location/Vector now defaults true. A single
+802.11 Beacon includes Basic ID and Location/Vector in an OpenDroneID Message
+Pack. Trajectory Mode is static/straight/circle/waypoints and reuses the BLE
+flight geometry; the Wi-Fi sender requires only system Python + Scapy.
+
+Install the full plugin on the transmitting Sensor Node and restart FISSURE
+and its Sensor Node; older imported shared modules must not remain cached.
+Preserve the persistent compiled rid_odid_decode C helper. Wi-Fi Receive is
+unchanged and can remain running on a second adapter.
+
+Test with two distinct 802.11x adapters on channel 6: transmitter Wi-Fi Beacon
+Transmit, include_location=true, trajectory_mode=circle, latitude=40.722,
+longitude=-74.020, altitude_m=35, speed_mps=4, circle_radius_m=60,
+interval_s=1, duration_s=120. Receiver Wi-Fi Beacon Receive on channel 6,
+duration_s=0, emit_targets=true, save_artifact=true. Expect one Target moving
+around a 60-meter-radius circle. Inspect actual receive Artifact for Basic ID
+and non-null Location/Vector. Then verify Stop, mode restoration, process
+cleanup, and independent adapter locks.
+
+A successful sendp only confirms local injection API acceptance. Physical Wi-Fi
+packet reception with the new two-message pack is not yet tested, and this is
+not a certified Remote ID transmitter. No System or Operator location message
+is invented from the Sensor Node GPS. Basic-only regression mode remains via
+include_location=false. Moving modes require include_location=true.

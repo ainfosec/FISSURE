@@ -35,6 +35,7 @@ def _replot_tactical_nodes_on_map(dashboard):
             "",
             "idle",
             "stopped",
+            "error",  # Keep failed nodes passive on map reload.
             "unknown",
             "disconnected",
         )
@@ -4082,16 +4083,50 @@ def plot_tactical_target(dashboard: QtCore.QObject, target: dict, zoom=False):
     try:
         lat = float(lat)
         lon = float(lon)
-    except Exception:
+    except (TypeError, ValueError):
         return
 
     ce_m = target.get("ce_m")
+
+    classification = target.get("classification")
+    if not isinstance(classification, dict):
+        classification = {}
+
+    identity = target.get("identity")
+    if not isinstance(identity, dict):
+        identity = {}
+
+    wifi = target.get("wifi")
+    if not isinstance(wifi, dict):
+        wifi = {}
+
+    # Keep the persistent Target ID for map selection and database operations.
+    # Only the visible label changes. Prefer recognizable operator/protocol IDs.
+    label_candidates = (
+        target.get("name"),
+        target.get("display_label"),
+        target.get("target_label"),
+        identity.get("device_id"),
+        wifi.get("ssid"),
+        wifi.get("bssid"),
+        classification.get("display_label"),
+        target.get("type"),
+    )
+
+    label = str(target_id)
+    for candidate in label_candidates:
+        if not isinstance(candidate, (str, int, float)):
+            continue
+        value = str(candidate).strip()
+        if value and value.lower() not in {"none", "null", "unknown", "n/a"}:
+            label = value
+            break
 
     dashboard.tactical_map.add_target(
         target_id=target_id,
         lat=lat,
         lon=lon,
-        label=target_id,
+        label=label,
         ce_m=ce_m,
     )
 

@@ -922,9 +922,10 @@ async def inspectionReturn(
 
 async def detectionReturn(component: object, detection: dict):
     """
-    Receive one native FISSURE Detection for Dashboard engineering workflows.
+    Receive a native Detection for Dashboard engineering workflows.
 
-    Tactical continues to consume the CoT copy through dashboardCoT_Message().
+    Explicitly location-less observations also feed the Tactical table.
+    Geolocated observations retain their original CoT-driven Tactical path.
     """
     if not isinstance(detection, dict):
         component.logger.error("Dashboard detectionReturn received invalid detection data.")
@@ -964,6 +965,101 @@ async def detectionReturn(component: object, detection: dict):
         component.logger.error(
             f"Failed to update Target geolocation observations: {exc}"
         )        
+
+    # Explicitly unlocated observations are valid Tactical table entries.
+    # The hub intentionally does NOT emit their CoT Detection copies, because
+    # those would have suppressed map points. Other native Detections keep
+    # their existing CoT-backed Tactical display path unchanged.
+    if detection.get("location_valid") is False and detection.get("tactical_visible") is not False:
+        try:
+            frontend = component.frontend
+            uid = str(
+                detection.get("event_uid")
+                or detection.get("uid")
+                or detection.get("detection_id")
+                or ""
+            ).strip()
+
+            # HIPRFISR assigns event_uid for standard native Detections.
+            # An unidentifiable message must not become an unstable UI row.
+            if uid:
+                from math import isfinite
+
+                def numeric(value):
+                    if value is None or value == "" or value == "None":
+                        return None
+                    try:
+                        number = float(value)
+                        return number if isfinite(number) else None
+                    except (TypeError, ValueError, OverflowError):
+                        return None
+
+                frequency_hz = numeric(detection.get("frequency_hz"))
+                frequency_mhz = numeric(detection.get("frequency_mhz"))
+                if frequency_hz is not None:
+                    frequency_display = f"{frequency_hz / 1e6:.3f}"
+                elif frequency_mhz is not None:
+                    frequency_display = f"{frequency_mhz:.3f}"
+                else:
+                    frequency_display = ""
+
+                power_dbm = numeric(detection.get("power_dbm"))
+                peak_dbfs = numeric(detection.get("power_dbfs_peak"))
+                metric = numeric(detection.get("metric"))
+                if power_dbm is not None:
+                    power_display = f"{power_dbm:.1f} dBm"
+                elif peak_dbfs is not None:
+                    power_display = f"{peak_dbfs:.1f} dBFS"
+                elif metric is not None:
+                    unit = str(detection.get("metric_units") or "").strip()
+                    power_display = f"{metric:.1f} {unit}" if unit else f"{metric:.1f}"
+                else:
+                    power_display = ""
+
+                node_uid = str(detection.get("node_uid") or "").strip()
+                operation_id = str(
+                    detection.get("opid") or detection.get("operation_id") or ""
+                ).strip()
+                record = dict(detection)  # Keep full native plugin-specific detail.
+                record.update({
+                    "uid": uid,
+                    "event_uid": uid,
+                    "node_uid": node_uid,
+                    "operation_id": operation_id,
+                    "frequency": frequency_display,
+                    "power": power_display,
+                    "time": detection.get("observation_time") or detection.get("timestamp") or "",
+                    "lat": None,
+                    "lon": None,
+                    "hae": None,
+                })
+
+                if not hasattr(frontend, "tactical_detections"):
+                    frontend.tactical_detections = {}
+
+                # Same event_uid means one row, including repeated Wi-Fi
+                # BSSID sightings and reports with stable identifiers.
+                previous = frontend.tactical_detections.get(uid) or {}
+                if previous:
+                    record = {**previous, **record}
+                    record.pop("raw_xml", None)  # No CoT copy for this observation.
+                frontend.tactical_detections[uid] = record
+
+                # A previously mapped occurrence with this same event UID
+                # must not remain as a stale position after a no-location update.
+                if previous.get("lat") is not None and previous.get("lon") is not None:
+                    tactical_map = getattr(frontend, "tactical_map", None)
+                    if tactical_map is not None:
+                        tactical_map.remove_detection_pin(uid)
+
+                if node_uid and node_uid == str(
+                    getattr(frontend, "selected_tactical_node_uid", "") or ""
+                ).strip():
+                    TacticalTabSlots.update_tactical_detection_row(frontend, record)
+        except Exception as exc:
+            component.logger.error(
+                f"Failed to display location-less native Detection in Tactical: {exc}"
+            )
 
 
 async def dashboardCoT_Message(component: object, raw_xml: str):
