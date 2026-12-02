@@ -193,6 +193,12 @@ If an Operation supports different flow graphs or implementations by hardware ty
 
 Do not advertise a hardware/version combination merely because an empty directory or placeholder exists.
 
+### Hardware Exposed Through Existing OS Interfaces
+
+When optional hardware is presented to the Sensor Node through a standard operating-system interface (for example, a USB Bluetooth adapter or virtual BlueZ `hciN` controller), prefer the existing interface-based Action and Operation over adding a manufacturer-specific FISSURE hardware type or duplicate Action. Select the interface at runtime through an operator-facing parameter when appropriate. Keep external firmware, drivers, bridge services, and device provisioning separate from plugin execution unless the plugin explicitly owns them.
+
+Distinguish successful interface integration from RF coverage. A receiver locked to one channel, PHY, or protocol variant may decode a controlled test while missing legitimate real-world transmissions. Document these limitations and validate the complete data path to FISSURE Detections, Targets, and Artifacts before claiming end-to-end support.
+
 ### Runtime Resource Claims
 
 `ACTION_HARDWARE` and `OperationMain.get_resources()` are different mechanisms.
@@ -203,6 +209,12 @@ Do not advertise a hardware/version combination merely because an empty director
 Use each for its intended purpose.
 
 When multiple Actions or plugins use the same physical hardware, inspect existing `get_resources()` implementations and follow compatible resource identity conventions. Different Actions must not create unrelated locks for the same device merely because they choose different type, model, or serial values. Check both Action hardware availability and Operation resource allocation against the actual supported device.
+
+### Layered Receive Troubleshooting
+
+When received data disappears between hardware and FISSURE, test each layer independently before changing the decoder or radio settings. A useful sequence for Bluetooth LE is: RF reception and channel configuration -> controller/HCI events (`btmon`) -> operating-system discovery (`bluetoothctl` / BlueZ D-Bus) -> application API (Bleak) -> plugin parsing/normalization -> FISSURE callbacks, Detections, Targets, and Dashboard presentation. Success at an earlier layer does not prove that subsequent layers received the observation.
+
+For BlueZ LE scanning, investigate discovery filters, non-discoverable advertisements, and duplicate-data handling when advertisements are visible in HCI logs but absent from higher-level callbacks. In particular, an explicit generic discovery filter may be needed for broadcast-only payloads. Avoid hardcoding a known test transmitter's address or treating a successful filtered scan as proof of complete channel coverage. Verify the actual API and options supported by the installed BlueZ/Bleak versions.
 
 ## Operations
 

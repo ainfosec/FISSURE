@@ -1616,6 +1616,38 @@ rm baudline_1.08_linux_x86_64.tar.gz
 # inspectrum --help
 # """,True,'SDR'))
 
+# OpenDroneID Core C
+programs_dragonOS_noble.append(('OpenDroneID Core C',
+r"""set -e
+sudo apt-get install -y git cmake build-essential iw iproute2 aircrack-ng python3-scapy
+mkdir -p ~/Installed_by_FISSURE
+cd ~/Installed_by_FISSURE
+if [ ! -d opendroneid-core-c ]; then
+    git clone --no-checkout https://github.com/opendroneid/opendroneid-core-c.git
+    cd opendroneid-core-c
+    git checkout --detach 849c03adbe0cdd68997a462fafab397edcfe53f3
+else
+    cd opendroneid-core-c
+fi
+# Use the tested revision without resetting an existing checkout.
+test "$(git rev-parse HEAD)" = 849c03adbe0cdd68997a462fafab397edcfe53f3
+cmake -S . -B build-fissure -DBUILD_MAVLINK=OFF -DBUILD_WIFI=OFF -DBUILD_TESTS=OFF -DBUILD_CN=OFF
+cmake --build build-fissure --target opendroneid --parallel 2
+mkdir -p ~/.local/share/fissure/drone_remote_id/bin
+# Build the FISSURE decoder on this host and verify before replacing it.
+LIBDIR="$PWD/build-fissure/libopendroneid"
+DECODER="$HOME/.local/share/fissure/drone_remote_id/bin/rid_odid_decode"
+FISSURE_DIR='""" + fissure_directory + r"""'
+gcc -std=c11 -O2 -Wall -Wextra -I libopendroneid "$FISSURE_DIR/Plugins/Drone Remote ID/scripts/rid_odid_decode.c" "$LIBDIR/libopendroneid.so" -Wl,-rpath,"$LIBDIR" -lm -o "$DECODER.new"
+printf '0000\n' | "$DECODER.new" | /usr/bin/python3 -c 'import json, sys; assert json.load(sys.stdin)["ok"] is False'
+mv -f "$DECODER.new" "$DECODER"
+########## Verify ##########
+test -x ~/.local/share/fissure/drone_remote_id/bin/rid_odid_decode &&
+command -v iw && command -v ip && command -v airodump-ng &&
+/usr/bin/python3 -c 'from scapy.all import RadioTap, sendp' &&
+printf '0000\n' | ~/.local/share/fissure/drone_remote_id/bin/rid_odid_decode | /usr/bin/python3 -c 'import json, sys; assert json.load(sys.stdin)["ok"] is False'
+""",True,'Drone Remote ID'))
+
 # OpenCPN
 programs_dragonOS_noble.append(('OpenCPN (161.47 MB)',
 """sudo add-apt-repository -y ppa:opencpn/opencpn
