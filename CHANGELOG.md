@@ -3,6 +3,15 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12-02
 
+Fix circular imports and configurable log file handling
+
+### Fixed
+
+- Fixed a circular import between fissure.utils and fissure.comms by deferring the communications import until TAK message dispatch.
+- Fixed Dashboard Log tab refresh, session log exports, and Sensor Node Activity log retrieval using a hardcoded log filename instead of the active logging configuration, with graceful handling of unavailable log files.
+
+## 2026-12-02
+
 Add Drone Remote ID detection, simulation, and hardware workflows
 
 ### Added

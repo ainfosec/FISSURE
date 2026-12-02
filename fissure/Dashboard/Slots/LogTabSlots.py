@@ -3,6 +3,21 @@ import os
 import fissure.utils
 
 
+def _read_system_log(dashboard):
+    """Read the active system log, reporting unavailable files to the user."""
+    log_path = fissure.utils.get_log_file_path(dashboard.logger.name)
+    if not log_path:
+        QtWidgets.QMessageBox.warning(dashboard, "System Log", "No file logging handler is configured.")
+        return None
+
+    try:
+        with open(log_path, encoding="utf-8", errors="replace") as log_file:
+            return log_file.readlines()
+    except OSError as error:
+        QtWidgets.QMessageBox.warning(dashboard, "System Log", f"Could not read the log file:\n{log_path}\n\n{error}")
+        return None
+
+
 @QtCore.pyqtSlot(QtCore.QObject)
 def _slotLogRefreshClicked(dashboard: QtCore.QObject):
     """Refresh the Log tab while excluding checked categories."""
@@ -25,12 +40,12 @@ def _slotLogRefreshClicked(dashboard: QtCore.QObject):
     if dashboard.ui.checkBox_log_error.isChecked():
         bad_words.append('[ERROR]')
 
-    event_log_filepath = fissure.utils.get_log_file_path()
-    filtered_log_lines = []
-    with open(event_log_filepath) as oldfile:
-        for line in oldfile:
-            if not any(bad_word in line for bad_word in bad_words):
-                filtered_log_lines.append(line)
+    log_lines = _read_system_log(dashboard)
+    if log_lines is None:
+        dashboard.ui.textEdit2_log.clear()
+        return
+
+    filtered_log_lines = [line for line in log_lines if not any(bad_word in line for bad_word in bad_words)]
 
     dashboard.ui.textEdit2_log.setPlainText(''.join(filtered_log_lines))
     dashboard.ui.textEdit2_log.moveCursor(QtGui.QTextCursor.End)
@@ -58,12 +73,12 @@ def _slotLogRefreshPermitClicked(dashboard: QtCore.QObject):
     if dashboard.ui.checkBox_log_error_permit.isChecked():
         good_words.append('[ERROR]')
 
-    event_log_filepath = fissure.utils.get_log_file_path()
-    filtered_log_lines = []
-    with open(event_log_filepath) as oldfile:
-        for line in oldfile:
-            if any(good_word in line for good_word in good_words):
-                filtered_log_lines.append(line)
+    log_lines = _read_system_log(dashboard)
+    if log_lines is None:
+        dashboard.ui.textEdit2_log.clear()
+        return
+
+    filtered_log_lines = [line for line in log_lines if any(good_word in line for good_word in good_words)]
 
     dashboard.ui.textEdit2_log.setPlainText(''.join(filtered_log_lines))
     dashboard.ui.textEdit2_log.moveCursor(QtGui.QTextCursor.End)
@@ -92,21 +107,35 @@ def _slotLogSaveAllClicked(dashboard: QtCore.QObject):
     if not fname.endswith(".log"):
         fname += ".log"
 
-    event_log_filepath = fissure.utils.get_log_file_path()
+    # Do not overwrite the active log with an exported session log.
+    log_path = fissure.utils.get_log_file_path(dashboard.logger.name)
+    if log_path and os.path.realpath(fname) == os.path.realpath(log_path):
+        QtWidgets.QMessageBox.warning(dashboard, "Save Session Log", "Choose a file other than the active system log.")
+        return
 
-    with open(fname, "w") as new_file:
-        if dashboard.ui.checkBox_log_system_log.isChecked():
-            new_file.write("#########################################################################\n")
-            new_file.write("############################## System Log ###############################\n")
-            new_file.write("#########################################################################\n")
-            with open(event_log_filepath) as mylogfile:
-                new_file.write(mylogfile.read())
+    # Read the source before opening the destination, so a missing system
+    # log does not create or truncate an export file.
+    log_lines = None
+    if dashboard.ui.checkBox_log_system_log.isChecked():
+        log_lines = _read_system_log(dashboard)
+        if log_lines is None:
+            return
 
-        if dashboard.ui.checkBox_log_session_notes.isChecked():
-            new_file.write("#########################################################################\n")
-            new_file.write("############################# Session Notes #############################\n")
-            new_file.write("#########################################################################\n")
-            new_file.write(dashboard.ui.textEdit1_log_notes.toPlainText())
+    try:
+        with open(fname, "w", encoding="utf-8") as new_file:
+            if log_lines is not None:
+                new_file.write("#########################################################################\n")
+                new_file.write("############################## System Log ###############################\n")
+                new_file.write("#########################################################################\n")
+                new_file.writelines(log_lines)
+
+            if dashboard.ui.checkBox_log_session_notes.isChecked():
+                new_file.write("#########################################################################\n")
+                new_file.write("############################# Session Notes #############################\n")
+                new_file.write("#########################################################################\n")
+                new_file.write(dashboard.ui.textEdit1_log_notes.toPlainText())
+    except OSError as error:
+        QtWidgets.QMessageBox.warning(dashboard, "Save Session Log", f"Could not save the session log:\n{fname}\n\n{error}")
 
 
 @QtCore.pyqtSlot(QtCore.QObject)

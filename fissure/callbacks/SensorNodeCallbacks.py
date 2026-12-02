@@ -277,11 +277,11 @@ async def refreshSensorNodeActivity(component: object, log_limit=100, request_id
         log_limit = 100
 
     log_entries = []
-    log_path = fissure.utils.get_log_file_path()
+    log_path = fissure.utils.get_log_file_path(component.logger.name)
     logger_token = f"fissure.sensor node {component.uuid[:8]}".lower()
     max_scan_bytes = 2 * 1024 * 1024
 
-    if log_limit > 0 and os.path.isfile(log_path):
+    if log_limit > 0 and log_path and os.path.isfile(log_path):
         def process_log_line(raw_line):
             line = raw_line.decode("utf-8", errors="replace").strip()
             lower_line = line.lower()
