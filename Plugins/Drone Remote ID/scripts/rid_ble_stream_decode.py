@@ -1,10 +1,12 @@
 """Bounded, incremental BLE 1M legacy advertising decoder for live SDR samples.
 
 Receives transient NumPy complex64 arrays; never opens an IQ file.  Only a
-CRC-valid advertising packet carrying OpenDroneID Basic ID generates an event.
+CRC-valid advertising packet carrying supported OpenDroneID v2 Basic ID or
+Location/Vector generates an event.
 The receiver is fixed to one BLE primary advertising channel (37/38/39).
 """
 from collections import deque
+import struct
 
 import numpy as np
 
@@ -17,7 +19,7 @@ OVERLAP_SAMPLES = 4096
 
 
 def decode_advertisement(packet, channel):
-    """Validate a legacy advertising CRC, then extract Basic ID from Service Data.
+    """Validate a legacy advertising CRC, then extract Basic ID or Location/Vector from Service Data.
 
     This does not handle BLE 5 coded/extended advertising or generic 802.11 RID.
     """
@@ -49,23 +51,44 @@ def decode_advertisement(packet, channel):
         record = data[pos + 2:pos + 1 + length]
         if ad_type == 0x16 and len(record) >= 27 and record[:2] == bytes.fromhex('faff'):
             service = record[2:]
-            # RID Service Data may prefix the message with a counter/header.
-            for index in range(min(5, max(0, len(service) - 24))):
-                msg = service[index:index + 25]
-                if len(msg) != 25 or msg[0:2] != b'\x02\x12':
-                    continue
+            # A legacy advertisement carries one 25-byte message at the end
+            # of the service data (optionally preceded by app code/counter).
+            # Do not scan inside a location payload for accidental ID headers.
+            if len(service) not in (25, 26, 27):
+                pos += length + 1
+                continue
+            if len(service) == 27 and service[0] != 0x0d:
+                pos += length + 1
+                continue
+            msg = service[-25:]
+            common = {'crc_ok': True, 'channel': int(channel),
+                      'raw_message_hex': msg.hex(),
+                      'advertiser_mac': ':'.join('%02x' % b for b in adv_address[::-1]),
+                      'advertiser_address_type': 'random' if pdu[0] & 0x40 else 'public'}
+            if msg[:2] == b'\x02\x12':
                 raw_id = msg[2:22].rstrip(b'\x00')
-                if not raw_id or len(raw_id) > 20:
-                    continue
                 try:
                     uas_id = raw_id.decode('ascii', errors='strict')
                 except UnicodeError:
-                    continue
-                if not uas_id.isprintable():
-                    continue
-                return {'id': uas_id, 'message_type': 'basic_id', 'crc_ok': True,
-                        'channel': int(channel), 'raw_message_hex': msg.hex(),
-                        'advertiser_mac': ':'.join('%02x' % b for b in adv_address[::-1])}
+                    uas_id = ''
+                if uas_id and uas_id.isprintable():
+                    return dict(common, id=uas_id, message_type='basic_id')
+            elif msg[0] == 0x12:
+                lat, lon = struct.unpack_from('<ii', msg, 5)
+                altitude = struct.unpack_from('<H', msg, 15)[0]
+                latitude, longitude = lat / 1e7, lon / 1e7
+                valid = (-90 <= latitude <= 90 and -180 <= longitude <= 180
+                         and (lat != 0 or lon != 0))
+                heading = msg[2] + (180 if msg[1] & 2 else 0)
+                speed = (msg[3] * .75 + 63.75) if msg[1] & 1 else msg[3] * .25
+                vertical = struct.unpack_from('<b', msg, 4)[0] * .5
+                return dict(common, message_type='location', position_valid=valid,
+                            latitude=latitude if valid else None,
+                            longitude=longitude if valid else None,
+                            altitude_m=altitude * .5 - 1000 if altitude else None,
+                            heading_deg=heading if msg[2] <= 180 and heading < 360 else None,
+                            speed_mps=speed if speed <= 254.25 else None,
+                            vertical_speed_mps=vertical if abs(vertical) <= 63 else None)
         pos += length + 1
     return None
 

@@ -317,6 +317,8 @@ TX generates synthetic Basic ID only; it does not demonstrate standards-complian
 
 ## Phase 5D — Live BLE SDR reporting and controlled TX cadence (2026-11-18)
 
+Historical development notes; the later Location/Vector section describes the current SDR receiver.
+
 - B210/HackRF standalone BLE Receive report CRC-validated Basic ID packets into
   FISSURE through the Sensor Node's normal Detection and Target patch callbacks.
   A new ID triggers immediate discovery; repeat Detection handoffs are limited
@@ -500,7 +502,13 @@ GPS measurements; all positions are self-reported. The Location timestamp is
 explicitly unknown because a static IQ file is repeated. No operator location
 or System message is synthesized. Existing native Bluetooth `rid_bluetooth_receive`
 uses dump3411 to correlate both messages and produces Target location patches.
-The standalone SDR live RX helpers still only publish Basic ID, not Location.
+The standalone B210/HackRF live RX helpers also decode Location/Vector and
+associate it with a recently received Basic ID from the same BLE advertiser.
+The first valid position bypasses identity-only throttling; later position
+updates are limited to one per second per ID. Unassociated or invalid
+positions never create a map marker. Basic ID-only behavior is unchanged.
+SDR Location/Vector reception is verified offline; physical RF validation
+is pending. The SDR decoder still covers one legacy BLE 1M channel at a time.
 
 CatSniffer v3.1 Catnip VHCI `start_scanning()` currently hardcodes BLE legacy
 advertising channel **37 (2402 MHz)**, so match BLE Transmit channel 37 when

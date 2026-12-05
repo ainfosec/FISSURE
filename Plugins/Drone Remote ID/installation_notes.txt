@@ -251,7 +251,7 @@ Independent B210/HackRF Receive now defaults to continuous operation (duration_s
 For independent cross-device tests, coordinate the timing: start the RX just
 before TX, and verify the separate RX Artifact CRC results.
 A successful TX Action proves only that the RF driver completed, not that any receiver decoded a packet.
-A CRC-valid Basic ID may generate a Detection but not a Target because Basic ID lacks position.
+A CRC-valid Basic ID can generate a Detection and an identity-only Target. A map marker requires a valid associated Location/Vector message.
 No live HackRF test has yet been done with this version.
 
 
@@ -295,3 +295,12 @@ packet reception with the new two-message pack is not yet tested, and this is
 not a certified Remote ID transmitter. No System or Operator location message
 is invented from the Sensor Node GPS. Basic-only regression mode remains via
 include_location=false. Moving modes require include_location=true.
+
+SDR LOCATION/VECTOR RECEIVE UPDATE (2026-12-05)
+- Both independent SDR Receive Actions use the shared Location/Vector decoder.
+- The first valid location is published immediately for the associated identity;
+  subsequent position patches are limited to one per second.
+- Basic ID must be received recently from the same advertiser. Unknown or
+  invalid coordinates never create a map marker. See the RX summary for
+  Basic ID, Location, unassociated/invalid and published-location counts.
+- Offline verification only; physical SDR reception still requires testing.

@@ -103,7 +103,8 @@ class LiveReceiver:
                 self.iq_samples_decoded += len(samples)
                 for event in self.decoder.feed(samples):
                     self.valid_packets += 1
-                    self.seen_ids.add(event['id'])
+                    if event.get('id'):
+                        self.seen_ids.add(event['id'])
                     self.emit_event({'kind': 'packet', 'source': 'live_sdr',
                                      'transport': 'ble_legacy_sdr',
                                      'rx_time_unix': time.time(), 'packet': event})

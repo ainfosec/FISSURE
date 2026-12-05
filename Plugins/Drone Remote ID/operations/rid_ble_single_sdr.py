@@ -183,7 +183,8 @@ class IndependentBLEOperation(B210Operation):
                         await status(self, '%s BLE live receiver active (no IQ files)' % self.radio.upper())
                     elif kind == 'packet':
                         packet = event.get('packet') or {}
-                        if not packet.get('crc_ok') or not packet.get('id'):
+                        if not packet.get('crc_ok') or not (packet.get('id') or
+                                packet.get('message_type') == 'location'):
                             continue
                         result['valid_crc_packets'] += 1
                         await reporter.ingest(event)

@@ -1,6 +1,14 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
+## 2026-12-05
+
+Complete SDR Remote ID Location/Vector reception
+
+### Fixed
+
+- Fixed USRP B210 and HackRF Bluetooth LE Receive Actions ignoring Remote ID Location/Vector messages, enabling Target positioning and movement updates on the Tactical Map.
+
 ## 2026-12-02
 
 Fix circular imports and configurable log file handling
