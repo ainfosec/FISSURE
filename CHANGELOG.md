@@ -1,6 +1,21 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
+## 2026-12-18
+
+Refresh README and add cyber capabilities briefing
+
+### Added
+
+- Added the December 2026 FISSURE RF and Cyber Mission Capabilities briefing with a clickable cover preview in the README.
+- Added illustrated README sections covering the Plugin, Action, and Operation architecture, multi-sensor integration and geolocation, and potential RF and cyber application areas.
+
+### Changed
+
+- Refreshed the README banner and header to align with updated visual branding.
+- Updated the README introduction to emphasize RF and cyber experimentation, automation, and distributed operations.
+- Expanded the Developing with AI section with a capability development lifecycle figure and emphasis on engineering review, testing, and hardware validation.
+
 ## 2026-12-05
 
 Complete SDR Remote ID Location/Vector reception

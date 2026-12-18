@@ -1,10 +1,26 @@
 # FISSURE - The RF Framework 
 
-<img src="docs/Icons/README/logo.png">
-
-**Frequency Independent SDR-based Signal Understanding and Reverse Engineering**
+<p align="center">
+  <img src="docs/Icons/README/logo2.png"
+       alt="FISSURE - The RF Framework"
+       width="750">
+  <br>
+  <strong>Frequency Independent SDR-based Signal Understanding and Reverse Engineering</strong>
+</p>
 
 ## Overview
+
+<p align="center">
+  <a href="docs/Presentations/FISSURE_Cyber_Mission_Capabilities_Briefing.pdf">
+    <img src="docs/Icons/README/fissure_cyber_mission_capabilities_thumbnail.png"
+         alt="FISSURE: RF and Cyber Mission Capabilities — December 2026 briefing cover"
+         width="440">
+  </a>
+  <br>
+  <a href="docs/Presentations/FISSURE_Cyber_Mission_Capabilities_Briefing.pdf"><strong>FISSURE: RF and Cyber Mission Capabilities (PDF)</strong></a>
+  <br>
+  <sup>A comprehensive overview of the framework, distributed architecture, cyber applications, tactical integration, and AI-assisted capability development.</sup>
+</p>
 
 <table>
   <tr>
@@ -40,7 +56,7 @@
 
 ## Introduction
 
-FISSURE is an **open-source framework for RF analysis, automation, and distributed operations**. It connects SDR hardware, signal processing, Sensor Nodes, geolocation, protocol analysis, targeting, and situational awareness within a single extensible environment.
+FISSURE is an **open-source framework for RF and cyber experimentation, automation, and distributed operations**. It connects SDR hardware, signal processing, Sensor Nodes, geolocation, protocol analysis, targeting, and situational awareness within a single extensible environment.
 
 FISSURE can run as a standalone workstation or scale across distributed Sensor Nodes connected over IP networks. GNU Radio and other tools provide the underlying RF processing, while FISSURE coordinates hardware, data, context, plugins, Actions, and operator workflows across local and remote systems.
 
@@ -51,6 +67,7 @@ The framework is designed for experimentation, research, education, capability d
        alt="FISSURE distributed architecture"
        width="500">
 </p>
+
 
 ## Workflow Overview
 
@@ -79,6 +96,34 @@ FISSURE connects workflows through a shared information model rather than treati
        width="325">
 </p>
 
+## Plugins, Actions & Automation
+
+FISSURE separates capability development, execution, and automation through a modular architecture:
+
+- **Plugins:** Contain Actions, Operations, and supporting resources that package and deploy new hardware support, protocols, analysis tools, and other capabilities without modifying the FISSURE core.
+- **Actions:** Define how capabilities are configured and executed, including parameters, inputs, execution context, and coordination of Operations.
+- **Operations:** Encapsulate executable tasks such as signal processing, protocol analysis, scripts, and external tools that can be reused across Actions.
+
+An Action can perform a single focused task or coordinate multiple Operations through sequential, concurrent, conditional, and looping workflows. Actions can execute locally or across distributed Sensor Nodes, connecting results to the shared information model.
+
+<p align="center">
+  <img src="docs/Icons/README/actions_operations_automation.png"
+       alt="Focused Action and automated Mode of Operation using one or more Operations"
+       width="550">
+</p>
+
+## Multi-Sensor Integration & Geolocation
+
+FISSURE connects observations from distributed SDRs, protocol-specific radios, video, audio, and other sensors through supported hardware and plugins. Detections capture individual observations, SOIs organize RF signal information, and Targets maintain context about devices, emitters, and other entities of interest.
+
+Observations from multiple Sensor Nodes can support correlation, geolocation, and tracking. Artifacts and Findings preserve supporting data and analytical results, while reported and estimated locations contribute to shared situational awareness through the Tactical view and TAK integration.
+
+<p align="center">
+  <img src="docs/Icons/README/multi_sensor_integration_geolocation.png"
+       alt="Example of distributed RF sensor observations, correlation, persistent emitter context, and geolocation"
+       width="850">
+</p>
+
 ## Key Capabilities
 
 - Detect, classify, capture, and analyze RF signals
@@ -98,6 +143,16 @@ FISSURE connects workflows through a shared information model rather than treati
        width="700">
   <br>
   <sub>FISSURE Tactical view connecting distributed Sensor Nodes, detections, SOIs, Targets, and operational context.</sub>
+</p>
+
+## Applications
+
+FISSURE provides a reusable foundation for RF and cyber research, experimentation, education, and operational integration. Its hardware-independent, plugin-based architecture supports adapting capabilities to different application areas, including wireless security, counter-UAS, cyber-physical security, training and experimentation, and distributed operations.
+
+<p align="center">
+  <img src="docs/Icons/README/cyber_mission_applications.png"
+       alt="Potential FISSURE applications in RF-enabled cyber, counter-UAS, cyber-physical security, training and experimentation, and distributed operations"
+       width="750">
 </p>
 
 ## FISSURE and Fracture
@@ -881,7 +936,13 @@ The challenge was created as a hands-on environment for practicing RF reverse en
 
 ## Developing with AI
 
-FISSURE is structured to support AI-assisted development through plugins, Actions, Operations, reusable framework services, and repository-level guidance.
+FISSURE is structured to support AI-assisted development through plugins, Actions, Operations, reusable framework services, and repository-level guidance. The goal is to accelerate the development and integration of new capabilities while retaining engineering review, testing, and hardware validation.
+
+<p align="center">
+  <img src="docs/Icons/README/ai_assisted_capability_development.png"
+       alt="AI-assisted FISSURE capability development, validation, deployment, experimentation, and iterative improvement"
+       width="700">
+</p>
 
 > **AI tools and coding agents:** Before analyzing, generating, or modifying FISSURE code, open and read [`AGENTS.md`](./AGENTS.md). Search the repository for any additional `AGENTS.md` files or task-specific guidance that applies to the files being modified, and read those instructions before proceeding.
 
