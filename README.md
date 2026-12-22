@@ -68,6 +68,33 @@ The framework is designed for experimentation, research, education, capability d
        width="500">
 </p>
 
+## Who FISSURE Is For
+
+- **Operators:** Monitor, analyze, geolocate, and respond to RF activity across local and distributed systems.
+- **Researchers:** Develop and evaluate new RF, cyber, automation, AI/ML, and signal-processing techniques.
+- **Educators:** Teach SDR, DSP, wireless security, protocol analysis, reverse engineering, and distributed systems.
+- **Students and Hobbyists:** Explore real RF workflows using accessible hardware, open tools, and reusable examples.
+
+## Key Capabilities
+
+- Detect, classify, capture, and analyze RF signals
+- Record, inspect, replay, and manipulate IQ data
+- Discover protocols, build packets, and perform RF/cyber experimentation
+- Execute fuzzing, vulnerability analysis, and reusable test workflows
+- Coordinate local and distributed Sensor Nodes, SDRs, sensors, and tools
+- Geolocate emitters and maintain persistent Targets, detections, and observations
+- Share RF-derived awareness, alerts, artifacts, and target information through TAK
+- Extend capabilities through deployable plugins, Actions, and reusable Operations
+- Automate multi-step workflows across local and remote systems
+- Integrate custom analysis, external tools, and emerging AI/ML capabilities
+
+<p align="center">
+  <img src="docs/Icons/README/dashboard_screenshot.png"
+       alt="FISSURE Tactical Dashboard"
+       width="700">
+  <br>
+  <sub>FISSURE Tactical view connecting distributed Sensor Nodes, detections, SOIs, Targets, and operational context.</sub>
+</p>
 
 ## Workflow Overview
 
@@ -83,6 +110,12 @@ FISSURE organizes RF workflows around connected workspaces that share Sensor Nod
 <p align="center">
   <img src="docs/Icons/README/signal_analysis_workflow.png"
        alt="FISSURE signal analysis workflow"
+       width="550">
+</p>
+
+<p align="center">
+  <img src="docs/Icons/README/targets_actions_workflow.png"
+       alt="FISSURE Target-centered Action and cyber workflow"
        width="550">
 </p>
 
@@ -124,27 +157,6 @@ Observations from multiple Sensor Nodes can support correlation, geolocation, an
        width="850">
 </p>
 
-## Key Capabilities
-
-- Detect, classify, capture, and analyze RF signals
-- Record, inspect, replay, and manipulate IQ data
-- Discover protocols, build packets, and perform RF/cyber experimentation
-- Execute fuzzing, vulnerability analysis, and reusable test workflows
-- Coordinate local and distributed Sensor Nodes, SDRs, sensors, and tools
-- Geolocate emitters and maintain persistent Targets, detections, and observations
-- Share RF-derived awareness, alerts, artifacts, and target information through TAK
-- Extend capabilities through deployable plugins, Actions, and reusable Operations
-- Automate multi-step workflows across local and remote systems
-- Integrate custom analysis, external tools, and emerging AI/ML capabilities
-
-<p align="center">
-  <img src="docs/Icons/README/dashboard_screenshot.png"
-       alt="FISSURE Tactical Dashboard"
-       width="700">
-  <br>
-  <sub>FISSURE Tactical view connecting distributed Sensor Nodes, detections, SOIs, Targets, and operational context.</sub>
-</p>
-
 ## Applications
 
 FISSURE provides a reusable foundation for RF and cyber research, experimentation, education, and operational integration. Its hardware-independent, plugin-based architecture supports adapting capabilities to different application areas, including wireless security, counter-UAS, cyber-physical security, training and experimentation, and distributed operations.
@@ -153,6 +165,22 @@ FISSURE provides a reusable foundation for RF and cyber research, experimentatio
   <img src="docs/Icons/README/cyber_mission_applications.png"
        alt="Potential FISSURE applications in RF-enabled cyber, counter-UAS, cyber-physical security, training and experimentation, and distributed operations"
        width="750">
+</p>
+
+## Deployment Options
+
+FISSURE supports multiple deployment models depending on the intended workflow and operating environment:
+
+- **Standalone Workstation:** Run the Dashboard, HIPRFISR, and a local Sensor Node on a single system for development, analysis, and experimentation.
+- **Distributed Sensor Nodes:** Run RF and plugin capabilities on remote systems while coordinating tasking, results, and data through a central hub.
+- **Headless Hub:** Run HIPRFISR and supporting services without the Dashboard for remote operations, TAK integration, and distributed deployments.
+- **Containerized Deployment:** Use Apptainer to build repeatable Dashboard, HIPRFISR, Sensor Node, Base, Full, or custom environments.
+- **TAK-Integrated Operations:** Share targets, detections, alerts, geolocation results, artifacts, and other operational information through ATAK, WinTAK, and TAK Server.
+
+<p align="center">
+  <img src="docs/Icons/README/fissure_deployment_options_infographic.png"
+       alt="FISSURE deployment options"
+       width="550">
 </p>
 
 ## FISSURE and Fracture
@@ -171,22 +199,6 @@ Fracture combines SDRs, compute, networking, plugins, and mission-specific integ
 
 <p align="center">
   <img src="docs/Icons/README/fracture_system_architecture.png" width="700">
-</p>
-
-## Deployment Options
-
-FISSURE supports multiple deployment models depending on the intended workflow and operating environment:
-
-- **Standalone Workstation:** Run the Dashboard, HIPRFISR, and a local Sensor Node on a single system for development, analysis, and experimentation.
-- **Distributed Sensor Nodes:** Run RF and plugin capabilities on remote systems while coordinating tasking, results, and data through a central hub.
-- **Headless Hub:** Run HIPRFISR and supporting services without the Dashboard for remote operations, TAK integration, and distributed deployments.
-- **Containerized Deployment:** Use Apptainer to build repeatable Dashboard, HIPRFISR, Sensor Node, Base, Full, or custom environments.
-- **TAK-Integrated Operations:** Share targets, detections, alerts, geolocation results, artifacts, and other operational information through ATAK, WinTAK, and TAK Server.
-
-<p align="center">
-  <img src="docs/Icons/README/fissure_deployment_options_infographic.png"
-       alt="FISSURE deployment options"
-       width="550">
 </p>
 
 ## What's New
@@ -218,13 +230,6 @@ FISSURE supports multiple deployment models depending on the intended workflow a
 ![NEW](https://img.shields.io/badge/NEW-Deployment-brightgreen)
 
 **Apptainer Deployment:** Role-specific Apptainer environments support repeatable Dashboard, HIPRFISR, Sensor Node, Base, Full, and custom deployments.
-
-## Who FISSURE Is For
-
-- **Operators:** Monitor, analyze, geolocate, and respond to RF activity across local and distributed systems.
-- **Researchers:** Develop and evaluate new RF, cyber, automation, AI/ML, and signal-processing techniques.
-- **Educators:** Teach SDR, DSP, wireless security, protocol analysis, reverse engineering, and distributed systems.
-- **Students and Hobbyists:** Explore real RF workflows using accessible hardware, open tools, and reusable examples.
 
 ## Roadmap
 
@@ -290,6 +295,7 @@ AIS has published several articles covering FISSURE development, demonstrations,
 
 - [FISSURE Info Sheet](https://www.ainfosec.com/wp-content/uploads/2023/04/AIS-FISSURE.pdf)
 - [AIS FISSURE Page](https://www.ainfosec.com/technologies/fissure/)
+- [FISSURE: RF and Cyber Mission Capabilities (December 2026)](docs/Presentations/FISSURE_Cyber_Mission_Capabilities_Briefing.pdf)
 
 ## Documentation
 
@@ -974,6 +980,24 @@ The challenge was created as a hands-on environment for practicing RF reverse en
 
 - [Challenge Solution Walkthroughs](https://www.youtube.com/watch?v=jYtqWwG_-kI)
 
+## Student Projects and Classroom Use
+
+FISSURE is well suited for senior projects, undergraduate and graduate research, RF/cybersecurity courses, capstone work, and open-source software assignments.
+
+Potential project areas include:
+
+- SDR and hardware integration
+- RF protocol analysis and reverse engineering
+- Signal detection and classification
+- IQ capture, inspection, and analysis
+- Plugin, Action, and Operation development
+- Geolocation and distributed sensing
+- TAK integration and situational awareness
+- Visualization and operator workflows
+- Lessons, tutorials, and documentation
+
+Students, instructors, research groups, and organizations interested in using FISSURE for hands-on RF, SDR, cybersecurity, or reverse engineering work are encouraged to reach out.
+
 ## Developing with AI
 
 FISSURE is structured to support AI-assisted development through plugins, Actions, Operations, reusable framework services, and repository-level guidance. The goal is to accelerate the development and integration of new capabilities while retaining engineering review, testing, and hardware validation.
@@ -1038,24 +1062,6 @@ git push origin feature/AmazingFeature
 
 For additional ideas, see the project roadmap and the running list of potential [to-do items](./TODO.md).
 
-## Student Projects and Classroom Use
-
-FISSURE is well suited for senior projects, undergraduate and graduate research, RF/cybersecurity courses, capstone work, and open-source software assignments.
-
-Potential project areas include:
-
-- SDR and hardware integration
-- RF protocol analysis and reverse engineering
-- Signal detection and classification
-- IQ capture, inspection, and analysis
-- Plugin, Action, and Operation development
-- Geolocation and distributed sensing
-- TAK integration and situational awareness
-- Visualization and operator workflows
-- Lessons, tutorials, and documentation
-
-Students, instructors, research groups, and organizations interested in using FISSURE for hands-on RF, SDR, cybersecurity, or reverse engineering work are encouraged to reach out.
-
 ## Testimonials
 
 > “FISSURE is a powerful and versatile RF software platform suitable for both education and practical applications. It supports a wide range of commonly used hardware and offers intuitive IQ data analysis tools. These features enable us to visualize, interpret, and directly modify RF signal messages in our project.”  
@@ -1107,6 +1113,8 @@ For questions, collaboration, support, or project discussion:
 ## Acknowledgments
 
 Special thanks to Dr. Samuel Mantravadi and Joseph Reith for their contributions to FISSURE.
+
+For third-party software credits and acknowledgments, see [About and Credits](https://fissure.readthedocs.io/en/latest/pages/about.html#third-party-acknowledgments).
 
 <p align="center">
   <img src="docs/Icons/README/logo1.png"

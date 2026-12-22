@@ -316,7 +316,7 @@ def refreshCustomWidgets(dashboard: QtWidgets.QMainWindow):
 
 
 @QtCore.pyqtSlot()
-def _slotMenuHelpUserManualClicked():
+def _slotMenuHelpFullManualClicked():
     """ Opens the local user manual in a browser."""
     os.system(f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'index.html')}")
 
@@ -4281,114 +4281,6 @@ def _slotMenuADSB_TowersClicked():
 
 
 @QtCore.pyqtSlot()
-def _slotMenuHelpRequirementsClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'installation.html#requirements')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpCloningClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'installation.html#cloning')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpInstallerClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'installation.html#installer')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpUninstallingClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'installation.html#uninstalling')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpUsageClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'installation.html#usage')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpKnownConflictsClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'installation.html#known-conflicts')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpThirdPartySoftwareClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'installation.html#third-party-software')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpThirdPartySoftwareVersionsClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'installation.html#third-party-software-versions')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpHardwareSupportedClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'hardware.html#supported')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpHardwareLimeSDR_Clicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'hardware.html#limesdr-notes')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpHardwareNewUSRPX310_Clicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'hardware.html#new-usrp-x310')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpHardwareUpdatingHackRFClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'hardware.html#updating-hackrf-firmware')}"
-    )
-
-
-@QtCore.pyqtSlot()
 def _slotMenuHelpHardwareGNU_RadioHardwareClicked():
     """Opens the GNU Radio Hardware wiki page in a browser."""
     # Open a Browser
@@ -4396,262 +4288,10 @@ def _slotMenuHelpHardwareGNU_RadioHardwareClicked():
 
 
 @QtCore.pyqtSlot()
-def _slotMenuHelpComponentsCommunicationsClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'components.html#communications')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpComponentsLibraryClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'components.html#library')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpComponentsFileStructureClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'components.html#file-structure')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpComponentsSupportedProtocolsClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'components.html#supported-protocols')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpComponentsDashboardClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'components.html#dashboard')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpComponentsTSI_Clicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'components.html#target-signal-identification')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpComponentsPD_Clicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'components.html#protocol-discovery')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpComponentsHIPRFISR_Clicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'components.html#hiprfisr')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpOperationLessonsClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html#lessons')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpOperationStandaloneFlowGraphsClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html#standalone-flow-graphs')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpOperationToolsClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html#tools')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpOperationOptionsClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html#options')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpOperationViewClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html#view')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpOperationAutomationClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html#automation-tab')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpOperationTSI_Clicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html#tsi-tab')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpOperationPD_Clicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html#pd-tab')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpOperationAttackClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html#attack-tab')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpOperationIQ_DataClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html#iq-data-tab')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpOperationArchiveClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html#archive-tab')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpOperationLibraryClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html#library-tab')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpOperationLogClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html#log-tab')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpOperationStatusBarClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html#status-bar')}"
-    )
-
-
-@QtCore.pyqtSlot()
 def _slotMenuAPRS_TrackDirectClicked():
     """Opens the APRS Track Direct map in a browser."""
     # Open a Browser
     os.system("xdg-open http://lora.ham-radio-op.net/")
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpDevelopmentAddingCustomOptionsClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'development.html#adding-custom-options')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpDevelopmentBuiltWithClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'development.html#built-with')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpDevelopmentUploadingFlowGraphsClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'development.html#attack-flow-graphs')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpDevelopmentUploadingPythonScriptsClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'development.html#attack-python-scripts')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpDevelopmentInspectionFlowGraphsClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'development.html#inspection-flow-graphs')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpDevelopmentModifyingDashboardClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'development.html#modifying-dashboard')}"
-    )
 
 
 @QtCore.pyqtSlot()
@@ -4668,7 +4308,7 @@ def _slotMenuHelpCreditsClicked():
     """Opens the FISSURE documentation in a browser."""
     # Open a Browser
     os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'about.html#credits')}"
+        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'about.html#third-party-acknowledgments')}"
     )
 
 
@@ -4930,77 +4570,6 @@ def _slotMenuTpmsRxClicked(dashboard: QtWidgets.QMainWindow):
     elif fissure.utils.get_default_expect_terminal(dashboard.backend.os_info) == "lxterminal":
         proc = subprocess.Popen('lxterminal -e ' + expect_script_filepath + ' "' + tpms_command + '"', shell=True)
 
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpInstallationRemoteSensorNodeInstallationClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'installation.html#remote-sensor-node-installation')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpInstallationRemoteSensorNodeUsageClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'installation.html#remote-sensor-node-usage')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpHardwareSupportedSensorNodeHardwareClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'hardware.html#supported-sensor-node-hardware')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpComponentsSensorNodesClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'components.html#sensor-nodes')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpOperationSensorNodesTabClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html#sensor-nodes-tab')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpOperationTriggersClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html#triggers')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpDevelopmentCreatingClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'development.html#creating-triggers')}"
-    )
-
-
-@QtCore.pyqtSlot()
-def _slotMenuHelpOperationStartUpProceduresClicked():
-    """Opens the FISSURE documentation in a browser."""
-    # Open a Browser
-    os.system(
-        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html#start-up-procedures')}"
-    )
 
 @QtCore.pyqtSlot()
 def _slotMenuLessonTheSignalPathClicked():
@@ -5783,16 +5352,6 @@ def _slotMenuMeshMapClicked():
 
 
 @QtCore.pyqtSlot()
-def _slotMenuHelpFISSURE_CapabilitiesClicked():
-    """
-    Opens FISSURE Capabilities PDF.
-    """
-    # Open PDF
-    pdf_filepath = os.path.join(fissure.utils.FISSURE_ROOT, "docs", "Help", "FISSURE_Capabilities.pdf")
-    os.system("xdg-open " + pdf_filepath)
-
-
-@QtCore.pyqtSlot()
 def _slotMenuLessonTestMeasurementFundamentalsClicked():
     """
     Opens Test & Measurement Fundamentals YouTube playlist from Rohde & Schwarz in a browser.
@@ -6066,3 +5625,73 @@ def _slotMenuAudioStreamReceiverClicked(dashboard: QtWidgets.QMainWindow):
             "lxterminal -e " + expect_script_filepath + ' "' + audio_command + '"',
             shell=True,
         )
+
+
+@QtCore.pyqtSlot()
+def _slotMenuHelpIntroductionClicked():
+    """Opens the Introduction documentation in a browser."""
+    os.system(
+        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'introduction.html')}"
+    )
+
+
+@QtCore.pyqtSlot()
+def _slotMenuHelpInstallationClicked():
+    """Opens the Installation & Getting Started documentation in a browser."""
+    os.system(
+        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'installation.html')}"
+    )
+
+
+@QtCore.pyqtSlot()
+def _slotMenuHelpArchitectureClicked():
+    """Opens the Framework Architecture documentation in a browser."""
+    os.system(
+        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'components.html')}"
+    )
+
+
+@QtCore.pyqtSlot()
+def _slotMenuHelpDashboardWorkflowsClicked():
+    """Opens the Dashboard & Workflows documentation in a browser."""
+    os.system(
+        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'operation.html')}"
+    )
+
+
+@QtCore.pyqtSlot()
+def _slotMenuHelpPluginsClicked():
+    """Opens the Plugins, Actions & Operations documentation in a browser."""
+    os.system(
+        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'plugins.html')}"
+    )
+
+
+@QtCore.pyqtSlot()
+def _slotMenuHelpHardwareClicked():
+    """Opens the Hardware & Integrations documentation in a browser."""
+    os.system(
+        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'hardware.html')}"
+    )
+
+
+@QtCore.pyqtSlot()
+def _slotMenuHelpDevelopmentClicked():
+    """Opens the Development documentation in a browser."""
+    os.system(
+        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'development.html')}"
+    )
+
+
+@QtCore.pyqtSlot()
+def _slotMenuHelpReferenceClicked():
+    """Opens the Reference & Resources documentation in a browser."""
+    os.system(
+        f"xdg-open file://{os.path.join(fissure.utils.FISSURE_ROOT, 'docs', 'RTD', '_build', 'html', 'pages', 'reference.html')}"
+    )
+
+
+@QtCore.pyqtSlot()
+def _slotMenuDevelopmentYouTubeClicked():
+    """Opens the FISSURE development YouTube channel in a browser."""
+    os.system("xdg-open https://www.youtube.com/@FissureRF")

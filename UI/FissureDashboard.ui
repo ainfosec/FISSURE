@@ -99,119 +99,36 @@
      <addaction name="actionGitHub_cpoore1"/>
      <addaction name="actionGitHub_ainfosec"/>
     </widget>
-    <widget class="QMenu" name="menuInstallation">
-     <property name="title">
-      <string>Installation</string>
-     </property>
-     <addaction name="actionRequirements"/>
-     <addaction name="actionCloning"/>
-     <addaction name="actionInstaller"/>
-     <addaction name="actionMenuHelpInstallationRemoteSensorNodeInstallation"/>
-     <addaction name="actionUninstalling"/>
-     <addaction name="actionUsage"/>
-     <addaction name="actionMenuHelpInstallationRemoteSensorNodeUsage"/>
-     <addaction name="actionKnown_Conflicts"/>
-     <addaction name="actionThird_Party_Software_2"/>
-     <addaction name="actionThird_Party_Software_Versions"/>
-    </widget>
-    <widget class="QMenu" name="menuDevelopment_2">
-     <property name="title">
-      <string>Development</string>
-     </property>
-     <addaction name="actionAddingCustomOptions"/>
-     <addaction name="actionHelpBuiltWith"/>
-     <addaction name="actionHelpUploadingFlowGraphs"/>
-     <addaction name="actionHelpUploadingPythonScripts"/>
-     <addaction name="actionInspection_Flow_Graphs"/>
-     <addaction name="actionModifying_Dashboard"/>
-     <addaction name="actionMenuHelpDevelopmentCreatingTriggers"/>
-    </widget>
     <widget class="QMenu" name="menuHardware">
      <property name="title">
-      <string>Hardware</string>
+      <string>Hardware References</string>
      </property>
-     <widget class="QMenu" name="menuNotes">
-      <property name="title">
-       <string>Notes</string>
-      </property>
-      <addaction name="actionHelpLimeSDR"/>
-      <addaction name="actionHelpNewUSRPX310"/>
-      <addaction name="actionHelpUpdatingHackRF"/>
-     </widget>
-     <addaction name="actionSupported"/>
-     <addaction name="actionMenuHelpHardwareSupportedSensorNodeHardware"/>
-     <addaction name="menuNotes"/>
-     <addaction name="separator"/>
      <addaction name="actionRoundup_of_SDRs"/>
      <addaction name="actionList_of_SDRs"/>
      <addaction name="actionAntenna_Comparison"/>
      <addaction name="actionGNU_Radio_Hardware"/>
     </widget>
-    <widget class="QMenu" name="menuComponents">
-     <property name="title">
-      <string>Components</string>
-     </property>
-     <widget class="QMenu" name="menuOverview">
-      <property name="title">
-       <string>Overview</string>
-      </property>
-      <addaction name="actionCommunications"/>
-      <addaction name="actionLibrary"/>
-      <addaction name="actionFile_Structure"/>
-      <addaction name="actionSupported_Protocols"/>
-     </widget>
-     <addaction name="menuOverview"/>
-     <addaction name="actionDashboard"/>
-     <addaction name="actionTarget_Signal_Identification"/>
-     <addaction name="actionProtocol_Discovery"/>
-     <addaction name="actionHIPRFISR"/>
-     <addaction name="actionMenuHelpComponentsSensorNodes"/>
-    </widget>
-    <widget class="QMenu" name="menuOperation">
-     <property name="title">
-      <string>Operation</string>
-     </property>
-     <widget class="QMenu" name="menuMenu_Items">
-      <property name="title">
-       <string>Menu Items</string>
-      </property>
-      <addaction name="actionLessons"/>
-      <addaction name="actionStandalone_Flow_Graphs"/>
-      <addaction name="actionTools"/>
-      <addaction name="actionOptions"/>
-      <addaction name="actionView"/>
-     </widget>
-     <addaction name="actionMenuHelpOperationStartUpProcedures"/>
-     <addaction name="menuMenu_Items"/>
-     <addaction name="actionAutomation_Tab"/>
-     <addaction name="actionTSI_Tab"/>
-     <addaction name="actionPD_Tab"/>
-     <addaction name="actionAttack_Tab"/>
-     <addaction name="actionIQ_Data_Tab"/>
-     <addaction name="actionArchive_Tab"/>
-     <addaction name="actionMenuHelpOperationSensorNodesTab"/>
-     <addaction name="actionLibrary_Tab"/>
-     <addaction name="actionLog_Tab"/>
-     <addaction name="actionStatus_Bar"/>
-     <addaction name="actionMenuHelpOperationTriggers"/>
-    </widget>
-    <addaction name="actionUser_Manual"/>
+    <addaction name="actionFull_Manual"/>
     <addaction name="separator"/>
-    <addaction name="menuInstallation"/>
+    <addaction name="actionIntroduction"/>
+    <addaction name="actionInstallation_Getting_Started"/>
+    <addaction name="actionFramework_Architecture"/>
+    <addaction name="actionDashboard_Workflows"/>
+    <addaction name="actionPlugins_Actions_Operations"/>
+    <addaction name="actionHardware_Integrations"/>
+    <addaction name="actionDevelopment"/>
+    <addaction name="actionReference_Resources"/>
+    <addaction name="separator"/>
     <addaction name="menuHardware"/>
-    <addaction name="menuComponents"/>
-    <addaction name="menuOperation"/>
-    <addaction name="menuDevelopment_2"/>
-    <addaction name="actionCredits"/>
-    <addaction name="separator"/>
-    <addaction name="actionFISSURE_Capabilities"/>
     <addaction name="menuProtocol_Signal_References"/>
     <addaction name="separator"/>
     <addaction name="menuGitHub"/>
     <addaction name="actionDiscord"/>
+    <addaction name="actionDevelopment_YouTube"/>
     <addaction name="actionYouTube"/>
     <addaction name="actionFISSURE_Challenge"/>
     <addaction name="separator"/>
+    <addaction name="actionCredits"/>
     <addaction name="actionHelpAbout"/>
    </widget>
    <widget class="QMenu" name="menuFlow_Graphs">
@@ -2616,7 +2533,7 @@
   </action>
   <action name="actionYouTube">
    <property name="text">
-    <string>YouTube</string>
+    <string>AIS YouTube</string>
    </property>
   </action>
   <action name="actionLight_Mode">
@@ -2711,9 +2628,9 @@
     <string>ais_rx_demod</string>
    </property>
   </action>
-  <action name="actionUser_Manual">
+  <action name="actionFull_Manual">
    <property name="text">
-    <string>User Manual</string>
+    <string>Full Manual</string>
    </property>
   </action>
   <action name="actionADS_B_Towers">
@@ -3615,6 +3532,51 @@
   <action name="actionNew_CoT_Log_Session">
    <property name="text">
     <string>New CoT Log Session</string>
+   </property>
+  </action>
+  <action name="actionInstallation_Getting_Started">
+   <property name="text">
+    <string>Installation &amp;&amp; Getting Started</string>
+   </property>
+  </action>
+  <action name="actionFramework_Architecture">
+   <property name="text">
+    <string>Framework Architecture</string>
+   </property>
+  </action>
+  <action name="actionDashboard_Workflows">
+   <property name="text">
+    <string>Dashboard &amp;&amp; Workflows</string>
+   </property>
+  </action>
+  <action name="actionHardware_Integrations">
+   <property name="text">
+    <string>Hardware &amp;&amp; Integrations</string>
+   </property>
+  </action>
+  <action name="actionDevelopment">
+   <property name="text">
+    <string>Development</string>
+   </property>
+  </action>
+  <action name="actionReference_Resources">
+   <property name="text">
+    <string>Reference &amp;&amp; Resources</string>
+   </property>
+  </action>
+  <action name="actionPlugins_Actions_Operations">
+   <property name="text">
+    <string>Plugins, Actions &amp;&amp; Operations</string>
+   </property>
+  </action>
+  <action name="actionDevelopment_YouTube">
+   <property name="text">
+    <string>Development YouTube</string>
+   </property>
+  </action>
+  <action name="actionIntroduction">
+   <property name="text">
+    <string>Introduction</string>
    </property>
   </action>
  </widget>

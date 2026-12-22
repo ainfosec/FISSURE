@@ -151,7 +151,7 @@ async def helpMenu(dashboard: QtCore.QObject, demo_name: str):
         dashboard.logger.debug(f"Demo Action Started: {demo_name} - Opening User Manual")
         
         # Call the User Manual function
-        MenuBarSlots._slotMenuHelpUserManualClicked()
+        MenuBarSlots._slotMenuHelpFullManualClicked()
 
         # Inform the user that the browser is left open
         dashboard.logger.info(f"Demo Action: {demo_name} - User Manual opened in browser. Please close it manually when done.")

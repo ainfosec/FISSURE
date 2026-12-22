@@ -1,6 +1,25 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
+## 2026-12-22
+
+Align Dashboard Help with the updated documentation
+
+### Added
+
+- Added a direct link to the FISSURE development YouTube channel in the Dashboard Help menu.
+- Added a Targets & Actions workflow figure to the README, illustrating Target-centered cyber workflows, distributed Action execution, shared results, and evolving Target context.
+
+### Changed
+
+- Simplified the Dashboard Help menu around the eight documentation sections and full offline manual, removing obsolete menu items and the outdated capabilities briefing link.
+- Renamed the existing YouTube menu item to AIS YouTube to distinguish it from the FISSURE development channel.
+- Reorganized the README to improve the presentation of intended audiences, capabilities, deployment options, and educational resources, and added direct links to the December 2026 RF and Cyber Mission Capabilities briefing and third-party software acknowledgments.
+
+### Fixed
+
+- Updated the Credits link to point to the current third-party acknowledgments section of the offline manual.
+
 ## 2026-12-21
 
 Overhaul FISSURE documentation and developer guidance

@@ -2385,7 +2385,7 @@ def connect_menuBar_slots(dashboard: Dashboard):
     dashboard.window.actionDemo_Log_All.triggered.connect(lambda: MenuBarSlots._slotMenuDemoLogAllClicked(dashboard))
 
     # Help Menu
-    dashboard.window.actionUser_Manual.triggered.connect(MenuBarSlots._slotMenuHelpUserManualClicked)
+    dashboard.window.actionFull_Manual.triggered.connect(MenuBarSlots._slotMenuHelpFullManualClicked)
     dashboard.window.actionProtocol_Spreadsheet.triggered.connect(MenuBarSlots._slotMenuProtocolSpreadsheetClicked)
     dashboard.window.actionSignal_Identification_Guide.triggered.connect(
         MenuBarSlots._slotMenuSignalIdentificationGuideClicked
@@ -2413,98 +2413,21 @@ def connect_menuBar_slots(dashboard: Dashboard):
     )
     dashboard.window.actionoptions_ui.triggered.connect(lambda: MenuBarSlots._slotMenuQtDesignerOptionsUiClicked(dashboard))
     dashboard.window.actionYouTube.triggered.connect(MenuBarSlots._slotMenuYouTubeClicked)
-    dashboard.window.actionRequirements.triggered.connect(MenuBarSlots._slotMenuHelpRequirementsClicked)
-    dashboard.window.actionCloning.triggered.connect(MenuBarSlots._slotMenuHelpCloningClicked)
-    dashboard.window.actionInstaller.triggered.connect(MenuBarSlots._slotMenuHelpInstallerClicked)
-    dashboard.window.actionUninstalling.triggered.connect(MenuBarSlots._slotMenuHelpUninstallingClicked)
-    dashboard.window.actionUsage.triggered.connect(MenuBarSlots._slotMenuHelpUsageClicked)
-    dashboard.window.actionKnown_Conflicts.triggered.connect(MenuBarSlots._slotMenuHelpKnownConflictsClicked)
-    dashboard.window.actionThird_Party_Software_2.triggered.connect(MenuBarSlots._slotMenuHelpThirdPartySoftwareClicked)
-    dashboard.window.actionThird_Party_Software_Versions.triggered.connect(
-        MenuBarSlots._slotMenuHelpThirdPartySoftwareVersionsClicked
-    )
-    dashboard.window.actionSupported.triggered.connect(MenuBarSlots._slotMenuHelpHardwareSupportedClicked)
-    dashboard.window.actionHelpLimeSDR.triggered.connect(MenuBarSlots._slotMenuHelpHardwareLimeSDR_Clicked)
-    dashboard.window.actionHelpNewUSRPX310.triggered.connect(MenuBarSlots._slotMenuHelpHardwareNewUSRPX310_Clicked)
-    dashboard.window.actionHelpUpdatingHackRF.triggered.connect(MenuBarSlots._slotMenuHelpHardwareUpdatingHackRFClicked)
     dashboard.window.actionGNU_Radio_Hardware.triggered.connect(
         MenuBarSlots._slotMenuHelpHardwareGNU_RadioHardwareClicked
-    )
-    dashboard.window.actionCommunications.triggered.connect(MenuBarSlots._slotMenuHelpComponentsCommunicationsClicked)
-    dashboard.window.actionLibrary.triggered.connect(MenuBarSlots._slotMenuHelpComponentsLibraryClicked)
-    dashboard.window.actionFile_Structure.triggered.connect(MenuBarSlots._slotMenuHelpComponentsFileStructureClicked)
-    dashboard.window.actionSupported_Protocols.triggered.connect(
-        MenuBarSlots._slotMenuHelpComponentsSupportedProtocolsClicked
-    )
-    dashboard.window.actionDashboard.triggered.connect(MenuBarSlots._slotMenuHelpComponentsDashboardClicked)
-    dashboard.window.actionTarget_Signal_Identification.triggered.connect(
-        MenuBarSlots._slotMenuHelpComponentsTSI_Clicked
-    )
-    dashboard.window.actionProtocol_Discovery.triggered.connect(MenuBarSlots._slotMenuHelpComponentsPD_Clicked)
-    dashboard.window.actionHIPRFISR.triggered.connect(MenuBarSlots._slotMenuHelpComponentsHIPRFISR_Clicked)
-    dashboard.window.actionLessons.triggered.connect(MenuBarSlots._slotMenuHelpOperationLessonsClicked)
-    dashboard.window.actionStandalone_Flow_Graphs.triggered.connect(
-        MenuBarSlots._slotMenuHelpOperationStandaloneFlowGraphsClicked
-    )
-    dashboard.window.actionTools.triggered.connect(MenuBarSlots._slotMenuHelpOperationToolsClicked)
-    dashboard.window.actionOptions.triggered.connect(MenuBarSlots._slotMenuHelpOperationOptionsClicked)
-    dashboard.window.actionView.triggered.connect(MenuBarSlots._slotMenuHelpOperationViewClicked)
-    dashboard.window.actionAutomation_Tab.triggered.connect(MenuBarSlots._slotMenuHelpOperationAutomationClicked)
-    dashboard.window.actionTSI_Tab.triggered.connect(MenuBarSlots._slotMenuHelpOperationTSI_Clicked)
-    dashboard.window.actionPD_Tab.triggered.connect(MenuBarSlots._slotMenuHelpOperationPD_Clicked)
-    dashboard.window.actionAttack_Tab.triggered.connect(MenuBarSlots._slotMenuHelpOperationAttackClicked)
-    dashboard.window.actionIQ_Data_Tab.triggered.connect(MenuBarSlots._slotMenuHelpOperationIQ_DataClicked)
-    dashboard.window.actionArchive_Tab.triggered.connect(MenuBarSlots._slotMenuHelpOperationArchiveClicked)
-    dashboard.window.actionLibrary_Tab.triggered.connect(MenuBarSlots._slotMenuHelpOperationLibraryClicked)
-    dashboard.window.actionLog_Tab.triggered.connect(MenuBarSlots._slotMenuHelpOperationLogClicked)
-    dashboard.window.actionStatus_Bar.triggered.connect(MenuBarSlots._slotMenuHelpOperationStatusBarClicked)
-    dashboard.window.actionAddingCustomOptions.triggered.connect(
-        MenuBarSlots._slotMenuHelpDevelopmentAddingCustomOptionsClicked
-    )
-    dashboard.window.actionHelpBuiltWith.triggered.connect(MenuBarSlots._slotMenuHelpDevelopmentBuiltWithClicked)
-    dashboard.window.actionHelpUploadingFlowGraphs.triggered.connect(
-        MenuBarSlots._slotMenuHelpDevelopmentUploadingFlowGraphsClicked
-    )
-    dashboard.window.actionHelpUploadingPythonScripts.triggered.connect(
-        MenuBarSlots._slotMenuHelpDevelopmentUploadingPythonScriptsClicked
-    )
-    dashboard.window.actionInspection_Flow_Graphs.triggered.connect(
-        MenuBarSlots._slotMenuHelpDevelopmentInspectionFlowGraphsClicked
-    )
-    dashboard.window.actionModifying_Dashboard.triggered.connect(
-        MenuBarSlots._slotMenuHelpDevelopmentModifyingDashboardClicked
     )
     dashboard.window.actionHelpAbout.triggered.connect(MenuBarSlots._slotMenuHelpAboutClicked)
     dashboard.window.actionCredits.triggered.connect(MenuBarSlots._slotMenuHelpCreditsClicked)
     dashboard.window.actionFISSURE_Challenge.triggered.connect(MenuBarSlots._slotMenuHelpFISSURE_ChallengeClicked)
-    dashboard.window.actionMenuHelpInstallationRemoteSensorNodeInstallation.triggered.connect(
-        MenuBarSlots._slotMenuHelpInstallationRemoteSensorNodeInstallationClicked
-    )
-    dashboard.window.actionMenuHelpInstallationRemoteSensorNodeUsage.triggered.connect(
-        MenuBarSlots._slotMenuHelpInstallationRemoteSensorNodeUsageClicked
-    )
-    dashboard.window.actionMenuHelpHardwareSupportedSensorNodeHardware.triggered.connect(
-        MenuBarSlots._slotMenuHelpHardwareSupportedSensorNodeHardwareClicked
-    )
-    dashboard.window.actionMenuHelpComponentsSensorNodes.triggered.connect(
-        MenuBarSlots._slotMenuHelpComponentsSensorNodesClicked
-    )
-    dashboard.window.actionMenuHelpOperationSensorNodesTab.triggered.connect(
-        MenuBarSlots._slotMenuHelpOperationSensorNodesTabClicked
-    )
-    dashboard.window.actionMenuHelpOperationTriggers.triggered.connect(
-        MenuBarSlots._slotMenuHelpOperationTriggersClicked
-    )
-    dashboard.window.actionMenuHelpDevelopmentCreatingTriggers.triggered.connect(
-        MenuBarSlots._slotMenuHelpDevelopmentCreatingClicked
-    )
-    dashboard.window.actionMenuHelpOperationStartUpProcedures.triggered.connect(
-        MenuBarSlots._slotMenuHelpOperationStartUpProceduresClicked
-    )
-    dashboard.window.actionFISSURE_Capabilities.triggered.connect(
-        MenuBarSlots._slotMenuHelpFISSURE_CapabilitiesClicked
-    )
-    
+    dashboard.window.actionIntroduction.triggered.connect(MenuBarSlots._slotMenuHelpIntroductionClicked)
+    dashboard.window.actionInstallation_Getting_Started.triggered.connect(MenuBarSlots._slotMenuHelpInstallationClicked)
+    dashboard.window.actionFramework_Architecture.triggered.connect(MenuBarSlots._slotMenuHelpArchitectureClicked)
+    dashboard.window.actionDashboard_Workflows.triggered.connect(MenuBarSlots._slotMenuHelpDashboardWorkflowsClicked)
+    dashboard.window.actionPlugins_Actions_Operations.triggered.connect(MenuBarSlots._slotMenuHelpPluginsClicked)
+    dashboard.window.actionHardware_Integrations.triggered.connect(MenuBarSlots._slotMenuHelpHardwareClicked)
+    dashboard.window.actionDevelopment.triggered.connect(MenuBarSlots._slotMenuHelpDevelopmentClicked)
+    dashboard.window.actionReference_Resources.triggered.connect(MenuBarSlots._slotMenuHelpReferenceClicked)
+    dashboard.window.actionDevelopment_YouTube.triggered.connect(MenuBarSlots._slotMenuDevelopmentYouTubeClicked)
 
 def connect_tactical_slots(dashboard: Dashboard):
     # Slider
