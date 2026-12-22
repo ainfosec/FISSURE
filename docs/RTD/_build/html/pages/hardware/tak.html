@@ -1,0 +1,259 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAK and CoT Interoperability &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="External Applications and GUI" href="external_tools.html" />
+    <link rel="prev" title="Position Sources and Mesh" href="position.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="radios.html">SDRs and Hardware Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wireless.html">Wireless and Specialized Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="position.html">Position Sources and Mesh</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">TAK and CoT Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_tools.html">External Applications and GUI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="media.html">Camera and Audio Integration</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../hardware.html">Hardware &amp; Integrations</a></li>
+      <li class="breadcrumb-item active">TAK and CoT Interoperability</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/hardware/tak.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="tak-and-cot-interoperability">
+<h1>TAK and CoT Interoperability<a class="headerlink" href="#tak-and-cot-interoperability" title="Link to this heading"></a></h1>
+<p>FISSURE’s hub connects to TAK Server for Cursor on Target (CoT)
+exchange. This enables compatible TAK clients, including ATAK,
+WinTAK and WebTAK, to consume RF-derived operational information
+alongside their other situational-awareness data.</p>
+<p>FISSURE’s TAK integration can exchange node information, target
+observations, alerts, tracks and supported record types, and share
+managed files through TAK data packages. The Dashboard Tactical
+view is still a FISSURE workspace with its own records and
+operational controls; a TAK item is not necessarily a complete
+copy of the underlying FISSURE record.</p>
+<section id="communication-roles">
+<h2>Communication Roles<a class="headerlink" href="#communication-roles" title="Link to this heading"></a></h2>
+<p>HIPRFISR manages the PyTAK connection to a TAK Server. Sensor
+Nodes report through framework messages or supported CoT-related
+callbacks. The hub constructs, routes and receives CoT using
+<code class="docutils literal notranslate"><span class="pre">fissure/utils/tak_messages.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">fissure/utils/cot_utils.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">fissure/utils/tak_server.py</span></code>.</p>
+<p>The configured TLS connection is used for CoT exchange. HTTPS
+requests to the TAK Server API are used separately for data
+package uploads. The default TLS CoT port is 8089; the current
+package upload implementation uses port 8443.</p>
+</section>
+<section id="configuration-on-the-hub">
+<h2>Configuration on the Hub<a class="headerlink" href="#configuration-on-the-hub" title="Link to this heading"></a></h2>
+<p>Review the hub’s active FISSURE configuration as described in
+<a class="reference internal" href="../installation/distributed_setup.html"><span class="doc">Distributed System Setup</span></a>. The standard default
+profile is <code class="docutils literal notranslate"><span class="pre">YAML/User</span> <span class="pre">Configs/default.yaml</span></code>.</p>
+<p>The TAK section contains:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 74.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ip_addr</span></code></p></td>
+<td><p>Address HIPRFISR uses to reach the TAK Server for CoT and
+package-upload connections.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">external_ip</span></code></p></td>
+<td><p>Reachable address advertised to clients in relevant
+resource URLs, including package downloads and fallback
+video host information.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">port</span></code></p></td>
+<td><p>TLS CoT port (default 8089).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">connect_mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code> starts the client and supports reconnection;
+<code class="docutils literal notranslate"><span class="pre">disabled</span></code> leaves it disconnected. The manual mode
+exists in code but should not be assumed to offer a complete
+operator connection workflow.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tak_on_startup</span></code></p></td>
+<td><p>Whether to start locally installed TAK Docker services.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cert</span></code>, <code class="docutils literal notranslate"><span class="pre">key</span></code>, <code class="docutils literal notranslate"><span class="pre">webadmin_cert</span></code></p></td>
+<td><p>Certificate and key paths used by the TAK client; the
+PKCS#12 file also supports current HTTPS package upload
+authentication.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_idle_icon</span></code>, <code class="docutils literal notranslate"><span class="pre">node_busy_icon</span></code></p></td>
+<td><p>CoT type identifiers used for node status presentation.</p></td>
+</tr>
+</tbody>
+</table>
+<p>For an existing remote TAK Server, a representative fragment is:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">tak</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ip_addr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tak.example.invalid</span>
+<span class="w">  </span><span class="nt">external_ip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tak.example.invalid</span>
+<span class="w">  </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8089</span>
+<span class="w">  </span><span class="nt">connect_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auto</span>
+<span class="w">  </span><span class="nt">tak_on_startup</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">cert</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/trust.pem</span>
+<span class="w">  </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/client.key</span>
+<span class="w">  </span><span class="nt">webadmin_cert</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/client.p12</span>
+</pre></div>
+</div>
+<p>Replace the example host and file paths with values for the
+deployment and preserve the other applicable settings in the
+profile. Use <code class="docutils literal notranslate"><span class="pre">localhost</span></code> as <code class="docutils literal notranslate"><span class="pre">ip_addr</span></code> only when the
+hub itself can reach the local TAK service there. For clients
+running on other systems, the advertised external address must
+be reachable from those systems.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>TAK credentials are distinct from FISSURE’s ZeroMQ network
+certificates. The current PyTAK configuration explicitly
+disables TLS peer verification and contains a password
+convention for its installer-generated client certificate.
+Review certificate handling and trust settings before
+operational deployment; do not expose this configuration
+to an untrusted network or present it as fully verified TLS
+security.</p>
+</div>
+</section>
+<section id="local-tak-server">
+<h2>Local TAK Server<a class="headerlink" href="#local-tak-server" title="Link to this heading"></a></h2>
+<p>The installer includes a TAK Server item for supported
+environments. Obtain the authorized TAK Server Docker package
+from <a class="reference external" href="https://tak.gov/products/tak-server">tak.gov</a> and
+review the OS-specific installer recipe. The documented local
+setup places the downloaded archive in
+<code class="docutils literal notranslate"><span class="pre">~/Installed_by_FISSURE/</span></code> before running the TAK Server item.</p>
+<p>The local server and database run as Docker containers.
+Configure the hub with the installed certificate file paths,
+and set its <code class="docutils literal notranslate"><span class="pre">tak_on_startup</span></code> option only if it should
+manage those local services. The Dashboard TAK menu provides
+local server/container and WebTAK controls for applicable
+deployments. Import the required certificate into the intended
+TAK client using its authorized enrollment procedure.</p>
+</section>
+<section id="validate-the-connection">
+<h2>Validate the Connection<a class="headerlink" href="#validate-the-connection" title="Link to this heading"></a></h2>
+<p>Test the hub’s TAK connection and confirm that it reaches a
+known, trusted server. From a controlled FISSURE session,
+produce test output with a compatible Action and inspect the
+corresponding item in the TAK client.</p>
+<p>For file sharing, verify that the data package can be retrieved
+from the client, not only uploaded by the hub. For video
+sharing, verify that the client can reach the stream endpoint
+advertised in the CoT announcement.</p>
+<p>Respect the meaning and provenance of each record: a reported
+location, measured estimate and synthetic test coordinate are
+not interchangeable. The CoT log and replay facilities are
+described in the <a class="reference internal" href="../user_guide/tactical.html"><span class="doc">Tactical</span></a> chapter. Replay
+outputs are historical examples rather than evidence of new
+measurements.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="position.html" class="btn btn-neutral float-left" title="Position Sources and Mesh" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="external_tools.html" class="btn btn-neutral float-right" title="External Applications and GUI" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

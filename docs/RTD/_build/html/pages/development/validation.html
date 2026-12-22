@@ -1,0 +1,272 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testing and Engineering Validation &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Writing Documentation" href="documentation.html" />
+    <link rel="prev" title="Extending Framework Services" href="framework_services.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../development.html">Development</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="contributing.html">Contributing to FISSURE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ai_assisted.html">AI-Assisted Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dashboard.html">Dashboard Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="framework_services.html">Extending Framework Services</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Testing and Engineering Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation.html">Writing Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../development.html">Development</a></li>
+      <li class="breadcrumb-item active">Testing and Engineering Validation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/development/validation.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="testing-and-engineering-validation">
+<h1>Testing and Engineering Validation<a class="headerlink" href="#testing-and-engineering-validation" title="Link to this heading"></a></h1>
+<p>Testing FISSURE involves several distinct layers. A software-only
+result can demonstrate an algorithm or interface contract without
+demonstrating any actual radio behavior. A receiver producing output
+does not necessarily establish that the output represents the intended
+signal or that it reaches all intended consumers.</p>
+<section id="available-tests-and-examples">
+<h2>Available Tests and Examples<a class="headerlink" href="#available-tests-and-examples" title="Link to this heading"></a></h2>
+<p>The repository uses <code class="docutils literal notranslate"><span class="pre">pytest.ini</span></code> to configure the
+<code class="docutils literal notranslate"><span class="pre">tests/</span></code> directory for the core test suite. Examples include
+<code class="docutils literal notranslate"><span class="pre">tests/utils/test_artifacts.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">tests/utils/test_log_file_path.py</span></code> for Artifact and log-path
+behavior.</p>
+<p>Plugin tests are often stored in the plugin package’s own
+<code class="docutils literal notranslate"><span class="pre">tests/</span></code> directory, independent of the top-level pytest
+collection. Examples include AIS, Drone Remote ID, HD-Radio,
+APRS, Audio Transcription and RadarAnalysis. Review the
+specific test’s imports, fixtures, external-tool and hardware
+requirements before running it. Some tests use synthetic
+data, mocked frameworks or mocked hardware interfaces.</p>
+<p>In an installed development environment with pytest available:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># From the FISSURE repository root:</span>
+python3<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests
+
+<span class="c1"># Example: collect a specific package&#39;s tests explicitly.</span>
+python3<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span><span class="s2">&quot;Plugins/HD-Radio/tests&quot;</span>
+</pre></div>
+</div>
+<p>Tests may require the dependencies of the actual FISSURE
+runtime and the selected plugin. Do not equate successful
+collection with successful execution.</p>
+<p>Several Operations include a standalone test entry point
+using <code class="docutils literal notranslate"><span class="pre">fissure/utils/plugins/test_operation.py</span></code>. This
+helper inspects Operation arguments, resources and interfaces,
+then constructs the Operation and exercises its setup/run/stop/
+teardown path. It does not reproduce the Sensor Node’s
+complete lifecycle, callbacks, resource registry or hub
+transport. Review the helper and its Python requirements;
+its <code class="docutils literal notranslate"><span class="pre">run_test()</span></code> wrapper currently uses <code class="docutils literal notranslate"><span class="pre">asyncio.Runner</span></code>,
+which requires Python 3.11 or later.</p>
+</section>
+<section id="validation-levels">
+<h2>Validation Levels<a class="headerlink" href="#validation-levels" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 23.0%" />
+<col style="width: 77.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Scope</p></th>
+<th class="head"><p>Evidence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Static</p></td>
+<td><p>Imports and interfaces reviewed; changed files parse;
+Action schemas, operation arguments, paths and references
+match the actual implementation.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Controlled software</p></td>
+<td><p>Unit/regression tests with known inputs or mocks; output,
+accuracy, failure handling and runtime cleanup asserted.</p></td>
+</tr>
+<tr class="row-even"><td><p>Framework integration</p></td>
+<td><p>A real intended Dashboard or headless workflow launches,
+reports, stops and delivers results through established
+framework services.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Distributed integration</p></td>
+<td><p>The equivalent local/remote workflow works with the
+appropriate hardware and data on the intended node;
+result identity, transfers and reconnection verified.</p></td>
+</tr>
+<tr class="row-even"><td><p>Hardware/field or lab</p></td>
+<td><p>Actual supported devices, driver versions, controlled
+signals and experimental procedure used. Compare measured
+behavior against known reference or expected outcomes.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The appropriate combination depends on the change. A local
+stylesheet change does not need RF testing; a new SDR receiver
+does require testing of the real receiving path before claiming
+hardware compatibility.</p>
+</section>
+<section id="operation-and-resource-checks">
+<h2>Operation and Resource Checks<a class="headerlink" href="#operation-and-resource-checks" title="Link to this heading"></a></h2>
+<p>For Actions and Operations, verify the following where applicable:</p>
+<ul class="simple">
+<li><p>Package discovery and setup, Action filtering and schema rendering
+for the intended node and hardware.</p></li>
+<li><p>Parameter conversion, units, device selection, valid bounds
+and handling of invalid inputs.</p></li>
+<li><p>Successful start, expected output, natural completion,
+manual stop and error cleanup.</p></li>
+<li><p>Independent concurrent Operations when supported, including
+correct resource conflict handling and per-operation state.</p></li>
+<li><p>No left-over graph, subprocess, device reservation, file
+handle or registry entry when the task finishes.</p></li>
+<li><p>For remote GUI capabilities, the intended Xpra display
+and cleanup of the remote presentation session.</p></li>
+<li><p>For unattended work, the behavior if the Dashboard
+disconnects or the node is operated without a Dashboard.</p></li>
+</ul>
+<p>Follow the actual Operation runner and callback contracts,
+not only the standalone helper. Keep experimental radio tests
+in an authorized, controlled environment and select an appropriate
+non-radiating, isolated or otherwise authorized setup.</p>
+</section>
+<section id="evidence-and-result-checks">
+<h2>Evidence and Result Checks<a class="headerlink" href="#evidence-and-result-checks" title="Link to this heading"></a></h2>
+<p>Where the change produces or processes data, verify the
+output rather than only the absence of an exception.</p>
+<p><strong>RF/analytical results:</strong> Use known signal properties,
+capture metadata and appropriate validation evidence.
+Check sample and bit order, units, timestamps, uncertainty,
+false matches and invalid/missing data. Negative fixtures
+are as important as examples that match.</p>
+<p><strong>Operational records:</strong> Confirm the correct SOI, Target,
+Detection, node or Operation identity, placement in the
+intended view, and record update behavior.</p>
+<p><strong>Artifacts:</strong> Confirm the file exists at its owner, that
+the associated manifest is delivered, that the metadata
+represents the actual contents and that the intended
+consumer can download/open it. Verify applicable size,
+checksum and multi-file behavior.</p>
+<p><strong>External integrations:</strong> A sent message is not necessarily
+received and interpreted correctly. Check the intended TAK
+client, external viewer or service, including access to
+any advertised data or stream URL.</p>
+<p><strong>Deployment:</strong> Install on the specified environment,
+confirm dependency and driver compatibility, start the
+actual role and execute the representative workflow.
+Installer verification alone is not end-to-end verification.</p>
+</section>
+<section id="reporting-results">
+<h2>Reporting Results<a class="headerlink" href="#reporting-results" title="Link to this heading"></a></h2>
+<p>Save a brief reproducible test description with the change:
+source revision, OS, dependencies, plugin/Action, node role,
+hardware when used, input fixture, expected behavior,
+observed behavior and important diagnostics. State what
+passed, what failed and what was not exercised.</p>
+<p>Use the actual test and experiment evidence to support claims
+in documentation or development announcements. Record
+repeatable regression tests for defects when practical.
+Preserve human review of results and separate a proposed
+engineering improvement from an asserted verified capability.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="framework_services.html" class="btn btn-neutral float-left" title="Extending Framework Services" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="documentation.html" class="btn btn-neutral float-right" title="Writing Documentation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

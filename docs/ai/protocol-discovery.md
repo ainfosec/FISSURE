@@ -9,9 +9,10 @@ FISSURE should help an operator progress from an RF recording to reproducible, i
 1. **Demodulation:** Recover candidate symbol streams from actual IQ samples and known acquisition metadata.
 2. **Bitstream & Framing:** Test encoding, polarity, timing and frame boundaries; preserve candidate provenance.
 3. **Packet Analysis:** Compare recovered messages against predeclared format rules, show decoded fields and explain every candidate.
-4. **Future investigation workflows:** Correlate findings with SOIs, managed Artifacts and eventually Sensor Node operations. Do not imply those end-to-end integrations already exist unless the current code demonstrates them.
+4. **Comparison:** Edit, transform, align and compare a message collection while preserving actual bit lengths and source context.
+5. **CRC Analysis:** Calculate, validate and search checksum hypotheses against bit-exact messages.
 
-The three interactive tabs are the current deliverable. Avoid broad PD/TSI refactors, generic protocol generation systems, or new distributed messaging paths while fixing their basic behavior.
+These five interactive tabs run in the Dashboard. Existing SOI/Artifact source selection can connect RF evidence to the local analyses; do not imply complete durable packet-analysis provenance or distributed execution unless the current implementation supports that specific path. Avoid unnecessary framework refactors, generic protocol generation systems, or new distributed messaging paths while improving the subsystem.
 
 ## Relevant implementation
 
@@ -20,6 +21,8 @@ The three interactive tabs are the current deliverable. Avoid broad PD/TSI refac
 | Dashboard demodulation workflow, IQ/SigMF files, SOI/Artifact *source selection*, plots and controls | `fissure/Dashboard/Slots/TSITabSlots/pd_demodulation.py` |
 | Dashboard framing workflow, candidate selection and handoff | `fissure/Dashboard/Slots/TSITabSlots/pd_bitstream_framing.py` |
 | Dashboard message collection, candidate/evidence/field rendering | `fissure/Dashboard/Slots/TSITabSlots/pd_packet_analysis.py` |
+| Dashboard message comparison and editing | `fissure/Dashboard/Slots/TSITabSlots/pd_comparison.py` |
+| Dashboard CRC analysis; Qt-independent CRC calculations | `fissure/Dashboard/Slots/TSITabSlots/pd_crc_analysis.py`, `fissure/utils/protocol_crc.py` |
 | Signal processing, symbol estimation and recovery | `fissure/utils/protocol_demodulation.py` |
 | Bit transformations, frame proposals and CRC *hypotheses* | `fissure/utils/protocol_framing.py` |
 | Bit normalization and file/text reading | `fissure/utils/protocol_bitstream.py` |
@@ -100,4 +103,4 @@ Test the complete user path where possible: **IQ import -> Demodulation -> Bitst
 
 ## Deferred until separately requested
 
-Automated packet-format generation, an extensive format editor, generic nested/repeated-field rendering, persistent Packet Analysis sessions, durable SOI identification histories, packet-analysis artifact exports, Sensor Node format-bundle deployment, auto-updating SOI identities, larger-capture segmentation, and legacy PD/TSI removal are not assumed complete by these instructions. Treat them as future work and verify current implementation before updating this list.
+Automated packet-format generation, an extensive format editor, generic nested/repeated-field rendering, persistent Packet Analysis sessions, durable SOI identification histories, packet-analysis artifact exports, Sensor Node format-bundle deployment, auto-updating SOI identities, and larger-capture segmentation are not assumed complete by these instructions. Treat them as future work and verify current implementation before updating this list.

@@ -1,0 +1,293 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDRs and Hardware Configuration &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Wireless and Specialized Interfaces" href="wireless.html" />
+    <link rel="prev" title="Hardware &amp; Integrations" href="../hardware.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">SDRs and Hardware Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wireless.html">Wireless and Specialized Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="position.html">Position Sources and Mesh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tak.html">TAK and CoT Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_tools.html">External Applications and GUI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="media.html">Camera and Audio Integration</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../hardware.html">Hardware &amp; Integrations</a></li>
+      <li class="breadcrumb-item active">SDRs and Hardware Configuration</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/hardware/radios.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sdrs-and-hardware-configuration">
+<h1>SDRs and Hardware Configuration<a class="headerlink" href="#sdrs-and-hardware-configuration" title="Link to this heading"></a></h1>
+<p>Radio integration starts with a Linux host or Sensor Node that can
+access the physical device. FISSURE configures a reference to the
+device and exposes compatible hardware-dependent Actions.</p>
+<section id="recognized-radio-families">
+<h2>Recognized Radio Families<a class="headerlink" href="#recognized-radio-families" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fissure/utils/hardware.py</span></code> defines recognized hardware types,
+discovery functions, identifying fields and per-device parameter
+helpers. The following table groups the radio types used by
+the configuration and Base plugin together.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 29.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Hardware type</p></th>
+<th class="head"><p>Discovery mechanisms</p></th>
+<th class="head"><p>Base plugin IQ capability declarations</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>USRP B2x0 (including B210)</p></td>
+<td><p>UHD device discovery; serial</p></td>
+<td><p>Record, playback, live inspection; also fixed/scan detection
+and selected signal-conditioning Actions.</p></td>
+</tr>
+<tr class="row-odd"><td><p>USRP B20xmini (including B205mini)</p></td>
+<td><p>UHD device discovery; serial</p></td>
+<td><p>Record, playback, live inspection and several
+USRP-based detection/conditioning Actions.</p></td>
+</tr>
+<tr class="row-even"><td><p>USRP X3x0, X410</p></td>
+<td><p>UHD discovery and probe; device address and applicable
+daughterboard information</p></td>
+<td><p>Record, playback and live inspection.</p></td>
+</tr>
+<tr class="row-odd"><td><p>USRP2, USRP N2xx</p></td>
+<td><p>Network device identification</p></td>
+<td><p>Record, playback and live inspection.</p></td>
+</tr>
+<tr class="row-even"><td><p>HackRF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hackrf_info</span></code>; serial</p></td>
+<td><p>Record, playback, live inspection and sweep detection.</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTL2832U</p></td>
+<td><p>RTL-SDR utilities; serial</p></td>
+<td><p>Record, live inspection and selected RTL-based detection.</p></td>
+</tr>
+<tr class="row-even"><td><p>LimeSDR</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LimeUtil</span> <span class="pre">--find</span></code></p></td>
+<td><p>Record, playback and live inspection.</p></td>
+</tr>
+<tr class="row-odd"><td><p>bladeRF, bladeRF 2.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bladeRF-cli</span></code>; serial</p></td>
+<td><p>Record, playback and live inspection.</p></td>
+</tr>
+<tr class="row-even"><td><p>PlutoSDR</p></td>
+<td><p>Network discovery</p></td>
+<td><p>Record, playback and live inspection.</p></td>
+</tr>
+<tr class="row-odd"><td><p>RSPduo, RSPdx, RSPdx R2</p></td>
+<td><p>USB enumeration</p></td>
+<td><p>Record and live inspection.</p></td>
+</tr>
+<tr class="row-even"><td><p>CaribouLite</p></td>
+<td><p>SoapySDR device discovery</p></td>
+<td><p>Record, playback and live inspection.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The last column comes from <code class="docutils literal notranslate"><span class="pre">ACTION_HARDWARE</span></code> in
+<code class="docutils literal notranslate"><span class="pre">Plugins/Base/actions.py</span></code>. It describes the Action discovery
+contract, not a guarantee of compiled graph support, functionality
+on every OS or measured radio performance. Check the actual Operation
+and graph variants for your combination of OS, device and Action.
+Protocol-specific plugins define their own supported radio sets.</p>
+<p>The hardware type list also includes Computer, 802.11x Adapter and
+Open Sniffer; see <a class="reference internal" href="wireless.html"><span class="doc">Wireless and Specialized Interfaces</span></a> for non-SDR interfaces. Recognition
+or a manually configurable record is not proof of an available
+dedicated Operation.</p>
+</section>
+<section id="connecting-a-radio">
+<h2>Connecting a Radio<a class="headerlink" href="#connecting-a-radio" title="Link to this heading"></a></h2>
+<p>Connect a USB or network radio to the node, supply any applicable
+power and install the correct host drivers. For a network SDR,
+configure its physical network and host interface, ensure the device
+is reachable, and use the vendor device utilities to identify it.</p>
+<p>Choose the installer items appropriate to the radio family. Device
+firmware, FPGA images and GNU Radio blocks must be compatible with
+the software environment. The Ubuntu 24.04 installer includes
+dedicated recipes for RTL-SDR, LimeSDR, bladeRF, USRP X300 series,
+HackRF/gr-osmosdr and PlutoSDR among its device-specific items.
+Availability depends on the selected OS list.</p>
+<p>Verify that the executing user can access the device. For example,
+UHD discovery tools, <code class="docutils literal notranslate"><span class="pre">hackrf_info</span></code>, and the corresponding
+vendor tools provide a useful check independently of the Dashboard.
+Do not infer that a successful USB enumeration proves a radio can
+deliver the requested samples.</p>
+</section>
+<section id="node-hardware-registry">
+<h2>Node Hardware Registry<a class="headerlink" href="#node-hardware-registry" title="Link to this heading"></a></h2>
+<p>Use the Dashboard’s selected-node configuration dialog to scan,
+edit and apply device records. Details are in
+<a class="reference internal" href="../user_guide/dashboard_controls.html"><span class="doc">Dashboard Controls</span></a>.</p>
+<p>Each node stores its hardware in the <code class="docutils literal notranslate"><span class="pre">hardware</span></code> section of
+<code class="docutils literal notranslate"><span class="pre">YAML/Sensor_Node_Config/default.yaml</span></code>. SDR records contain
+a UID key and fields including:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">radio_name</span></code> for the operator-facing name.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">type</span></code> for the exact supported hardware type identifier.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">serial</span></code>, <code class="docutils literal notranslate"><span class="pre">ip_address</span></code>, <code class="docutils literal notranslate"><span class="pre">network_interface</span></code>
+and <code class="docutils literal notranslate"><span class="pre">daughterboard</span></code> when relevant.</p></li>
+<li><p>Optional notes that help distinguish physical devices.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">defaults.sdr</span></code> reference to a configured SDR key.</p></li>
+</ul>
+<p>A small illustrative hardware fragment is shown below. Merge it
+into the node configuration and replace the sample identifiers with
+your hardware values.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">hardware</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">defaults</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">sdr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">  </span><span class="nt">sdrs</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">0</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">radio_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Laboratory SDR</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">USRP B2x0</span>
+<span class="w">      </span><span class="nt">serial</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="w">      </span><span class="nt">daughterboard</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="w">      </span><span class="nt">ip_address</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="w">      </span><span class="nt">network_interface</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+</pre></div>
+</div>
+<p>An empty identifier may allow a driver to use its default device,
+but cannot reliably distinguish two matching devices. Use the
+verified hardware identity when operating multiple similar radios.</p>
+<p>Auto Scan requests device-specific discovery through the selected
+node. Guess and Probe allow additional identification on applicable
+devices. Manual Entry is useful where a device is not discoverable
+by the available scanner. All approaches require checking the
+final configured entry and its corresponding physical radio.</p>
+</section>
+<section id="hardware-selection-and-parameters">
+<h2>Hardware Selection and Parameters<a class="headerlink" href="#hardware-selection-and-parameters" title="Link to this heading"></a></h2>
+<p>Hardware-dependent workflows query Actions using a selected node
+and hardware context. The Action’s <code class="docutils literal notranslate"><span class="pre">ACTION_HARDWARE</span></code> entry
+defines compatible framework hardware type names. A type match is
+only the first condition for an executable capability.</p>
+<p><code class="docutils literal notranslate"><span class="pre">get_compatible_sdr()</span></code> prefers a compatible configured default
+and otherwise returns the first compatible SDR. Use this helper
+only where selecting a default makes sense for the workflow;
+explicit operator selection is important in multi-radio work.</p>
+<p><code class="docutils literal notranslate"><span class="pre">sdr_entry_to_operation_parameters()</span></code> converts the registry
+entry to the normalized <code class="docutils literal notranslate"><span class="pre">hardware_*</span></code> fields expected by
+Operations. These include <code class="docutils literal notranslate"><span class="pre">hardware_uuid</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hardware_type</span></code>, <code class="docutils literal notranslate"><span class="pre">hardware_serial</span></code>, <code class="docutils literal notranslate"><span class="pre">hardware_ip</span></code>,
+<code class="docutils literal notranslate"><span class="pre">hardware_interface</span></code> and other identity fields. The USRP
+serial-argument helper produces the UHD-style serial selector,
+while other radio families may use different addressing.</p>
+<p>Hardware gain, antenna, channel and frequency helpers provide
+radio-specific configuration information for supported workflows.
+The actual legal frequency range, gain, sample-rate limits,
+antenna compatibility and driver behavior must be checked for
+the selected device and environment.</p>
+<p>For plugin authors, see <a class="reference internal" href="../plugins/hardware_flowgraphs.html"><span class="doc">Hardware and GNU Radio Code</span></a>
+for flow graph resolution, parameters and resource conventions.
+For radio experiments, use suitable antennas or conducted/isolated
+test arrangements, and transmit only under applicable authorization.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../hardware.html" class="btn btn-neutral float-left" title="Hardware &amp; Integrations" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="wireless.html" class="btn btn-neutral float-right" title="Wireless and Specialized Interfaces" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

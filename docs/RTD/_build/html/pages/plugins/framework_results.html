@@ -1,0 +1,327 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Framework Callbacks and Results &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Hardware and GNU Radio Code" href="hardware_flowgraphs.html" />
+    <link rel="prev" title="Operations" href="operations.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="package_structure.html">Plugin Packaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="actions.html">Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operations.html">Operations</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Framework Callbacks and Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware_flowgraphs.html">Hardware and GNU Radio Code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment.html">Plugin Deployment and Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html">Developing a Plugin Capability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="catalog.html">Included Plugin Catalog</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+      <li class="breadcrumb-item active">Framework Callbacks and Results</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/plugins/framework_results.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="framework-callbacks-and-results">
+<h1>Framework Callbacks and Results<a class="headerlink" href="#framework-callbacks-and-results" title="Link to this heading"></a></h1>
+<p>A plugin can produce data that is meaningful elsewhere in FISSURE
+without creating its own transport or database. The base Operation
+accepts standard callbacks and services supplied by the executing
+Sensor Node. Use the established service that represents the intended
+output, so the framework can coordinate appropriate presentation and
+relationships across its workspaces.</p>
+<section id="standard-framework-interfaces">
+<h2>Standard Framework Interfaces<a class="headerlink" href="#standard-framework-interfaces" title="Link to this heading"></a></h2>
+<p>The runner injects the following standard values when present in the
+constructor signature. The Operation should pass the values it uses
+to <code class="docutils literal notranslate"><span class="pre">super().__init__(...)</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Input</p></th>
+<th class="head"><p>Intended purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node_uid</span></code>, <code class="docutils literal notranslate"><span class="pre">logger</span></code></p></td>
+<td><p>Executing Sensor Node identity and logging context.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alert_callback</span></code></p></td>
+<td><p>Report an alert for operator attention.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">detection_callback</span></code></p></td>
+<td><p>Report a structured observation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">target_callback</span></code></p></td>
+<td><p>Submit a patch for the corresponding entity record at HIPRFISR,
+optionally with history and evidence.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">soi_callback</span></code></p></td>
+<td><p>Report an SOI record update with signal context and applicable
+evidence.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recommendation_callback</span></code></p></td>
+<td><p>Attach a proposed follow-on Action to a Target.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">status_callback</span></code></p></td>
+<td><p>Report operation-scoped status or progress.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inspection_callback</span></code></p></td>
+<td><p>Supply structured results to the Inspection workflow.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">position_callback</span></code></p></td>
+<td><p>Request the current Sensor Node position snapshot.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tak_cot_callback</span></code></p></td>
+<td><p>Explicit generic CoT output when a higher-level native data
+type is not the correct representation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">artifact_manager</span></code></p></td>
+<td><p>Framework service for managed file storage/registration.</p></td>
+</tr>
+</tbody>
+</table>
+<p>See <a class="reference internal" href="../architecture/information_model.html"><span class="doc">Core Information Model</span></a> for the meaning of
+the shared records. Do not use an Alert, for example, as a substitute
+for a native Detection that must appear in Detection and SOI workflows.
+Likewise an explicit generic CoT pin does not itself create a
+native Target or an Activity alert.</p>
+</section>
+<section id="callback-data-contracts">
+<h2>Callback Data Contracts<a class="headerlink" href="#callback-data-contracts" title="Link to this heading"></a></h2>
+<p>Inspect the actual bound methods in <code class="docutils literal notranslate"><span class="pre">fissure/Sensor_Node/SensorNode.py</span></code>
+before constructing a callback payload. The callback signatures are
+not interchangeable. Examples of current method shapes:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 37.0%" />
+<col style="width: 63.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Sensor Node method</p></th>
+<th class="head"><p>Arguments and result context</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">send_alert</span></code></p></td>
+<td><p>Node UID, operation ID, message and optional logger.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">send_detection</span></code></p></td>
+<td><p>Structured Detection dictionary.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">send_target_patch</span></code></p></td>
+<td><p>Target ID, patch dictionary, optional history entry and Artifact ID.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">send_soi_update</span></code></p></td>
+<td><p>Node UID, SOI ID, frequency, status, applicable operation and
+Artifact IDs, summary and optional location/time.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">send_recommendation</span></code></p></td>
+<td><p>Target ID and recommendation dictionary.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">send_inspection</span></code></p></td>
+<td><p>Node UID, operation ID, structured inspection dictionary,
+final flag and optional logger.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">send_tak_cot</span></code></p></td>
+<td><p>CoT-oriented dictionary representing the intended event, track
+or pin.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_current_position_snapshot</span></code></p></td>
+<td><p>Current cached receiver position information from the node.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The bound status callback supplied by the runner scopes plugin status
+text to the Operation. It does not replace the runner’s lifecycle
+events. A textual status such as “Idle” or “Done” from one plugin
+must not be interpreted as the terminal event of every active
+Operation on that Sensor Node.</p>
+<p>The native Detection path uses structured source and observation
+metadata, including identifiers, time, detector type/event, and
+method-specific measurements. Include actual measurements with
+appropriate units and the RF frequency when known; do not fabricate
+missing attributes. A reported object position is distinct from the
+position of the receiving sensor. If the Operation needs the latter,
+request the framework-owned position snapshot rather than adding
+a new GPS polling loop.</p>
+<p>For a higher-rate observation stream, bounded callback waits and
+appropriate throttling protect execution responsiveness. Throttle
+semantically distinct messages independently when necessary. Consider
+whether a missing UI result came from parsing, throttling, callback
+delivery, transport, record handling or presentation rather than
+assuming the radio did not receive anything.</p>
+<p>Transport availability differs by result type. For example, structured
+Inspection returns are supported on IP Sensor Nodes, and Meshtastic
+paths can use compact subsets of the richer IP payloads. A successful
+local run does not establish equivalence on all transports.</p>
+</section>
+<section id="managed-artifact-creation">
+<h2>Managed Artifact Creation<a class="headerlink" href="#managed-artifact-creation" title="Link to this heading"></a></h2>
+<p>A managed Artifact represents one logical set of result files with
+metadata and provenance. It remains distinct from an arbitrary output
+filepath or a plugin-specific JSON result sent as a status message.</p>
+<p>For a new Artifact-producing Operation:</p>
+<ol class="arabic simple">
+<li><p>Obtain its managed files directory through
+<code class="docutils literal notranslate"><span class="pre">artifact_manager.create_operation_dir(self.opid)</span></code>.</p></li>
+<li><p>Generate the files within this directory.</p></li>
+<li><p>Register the completed result through the Operation’s
+<code class="docutils literal notranslate"><span class="pre">create_artifact(...)</span></code> helper, including a logical name,
+artifact type and applicable metadata.</p></li>
+<li><p>Check the resulting identifier. An empty identifier indicates
+registration did not succeed.</p></li>
+<li><p>Use that identifier when linking the evidence to an SOI, Target,
+or result that requires that association.</p></li>
+</ol>
+<p>The helper passes the Operation’s <code class="docutils literal notranslate"><span class="pre">self.opid</span></code> and node source
+identity to the manager, which creates the manifest, file IDs,
+relative paths, checksums, sizes and associated metadata. The manager
+validates that attached files are located within the Operation’s
+managed storage. It is not sufficient to select an arbitrary path
+and label it an Artifact.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">update_artifact(...)</span></code> for additions or metadata updates to an
+Artifact owned by the Operation as appropriate. The base helper
+checks that the Artifact belongs to the same Operation. Keep the
+operation ID used for file generation, result registration, stop,
+and lifecycle correlation consistent.</p>
+<p>An Operation that returns a collection of results should make the
+evidence easy for a human to inspect: prefer a concise TXT, CSV
+or Markdown result summary with detailed structured observations
+and diagnostics as supplementary files when appropriate. Include
+meaningful units, input provenance, result counts and incomplete or
+empty results. Avoid creating duplicate evidence files merely to
+present one result through multiple interfaces.</p>
+<p>The Audio Transcription Operation and RTL433 monitor illustrate the
+managed-directory and <code class="docutils literal notranslate"><span class="pre">self.create_artifact</span></code> path. The Dummy plugin
+is useful for exercising the framework data paths, but individual
+test Actions must be reviewed against the current contracts before
+copying an implementation. In particular, keep new output aligned
+with the runner’s operation identity.</p>
+<p>See <a class="reference internal" href="../architecture/artifacts.html"><span class="doc">Artifact Management</span></a> for manifest structure,
+tracking and transfers.</p>
+</section>
+<section id="inspection-results">
+<h2>Inspection Results<a class="headerlink" href="#inspection-results" title="Link to this heading"></a></h2>
+<p>Inspection is a specific contract for an analyst-selected input.
+The workflow prepares local evidence, supplies the active
+<code class="docutils literal notranslate"><span class="pre">_fissure_inspection_context</span></code> with the selected file and available
+metadata, and supplies the operation ID used for result correlation.
+The Action should not make the operator enter a redundant input file
+when the prepared selection already supplies it.</p>
+<p>Return a structured result through the injected inspection callback,
+correlated to the same operation ID. The Dashboard can show the
+analysis and turn it into an editable Finding; a saved Finding
+can be associated with the selected SOI. Keep optional generated
+files in the managed Artifact workflow rather than embedding large
+files in the returned Inspection dictionary.</p>
+<p>Use representation-appropriate analysis and communicate whether a
+property is unobservable, unsupported, uncertain or actually measured.
+The Base IQ basic analysis Action and RadarAnalysis provide examples
+of the Inspection workflow. See
+<a class="reference internal" href="../user_guide/signal_analysis/inspection.html"><span class="doc">Inspection</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="operations.html" class="btn btn-neutral float-left" title="Operations" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="hardware_flowgraphs.html" class="btn btn-neutral float-right" title="Hardware and GNU Radio Code" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

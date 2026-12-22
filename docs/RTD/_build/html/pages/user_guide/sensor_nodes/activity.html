@@ -1,0 +1,180 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Node Activity &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Autorun" href="autorun.html" />
+    <link rel="prev" title="Sensor Nodes Workspace" href="../sensor_nodes.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tactical.html">Tactical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../signal_analysis/index.html">Signal Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../sensor_nodes.html">Sensor Nodes Workspace</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Node Activity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="autorun.html">Autorun</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_navigation.html">File Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plugins.html">Node Plugin Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../operation.html">User Guide</a></li>
+          <li class="breadcrumb-item"><a href="../sensor_nodes.html">Sensor Nodes Workspace</a></li>
+      <li class="breadcrumb-item active">Node Activity</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/pages/user_guide/sensor_nodes/activity.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="node-activity">
+<h1>Node Activity<a class="headerlink" href="#node-activity" title="Link to this heading"></a></h1>
+<p>Activity provides a read-only view of the selected Sensor Node’s
+current activity, operation parameters and allocated resources,
+recent log entries and alerts. This allows an operator to inspect
+a node without assuming that it runs only a single task at a time.</p>
+<section id="node-summary-and-operations">
+<h2>Node Summary and Operations<a class="headerlink" href="#node-summary-and-operations" title="Link to this heading"></a></h2>
+<p>Select an online Sensor Node. The <strong>Node Summary</strong> displays available
+node identity, connection type, status and related information from
+the Dashboard’s node state. The current activity area displays
+operation entries representing active work at the node.</p>
+<p>Select an operation row to inspect its <strong>Parameters</strong> and
+<strong>Resources</strong>. Parameters describe the requested configuration;
+resource rows show declared type, name and identifier of the reported
+resources. These help diagnose incompatible concurrent tasks or
+confirm which hardware an Operation has requested. The list is a
+framework activity snapshot, not an operating-system process
+enumeration or a complete list of every resource in the computer.</p>
+<p>Use <strong>Refresh</strong> to request another activity snapshot. The status and
+operation entries are node-specific; selecting a different node resets
+the displayed context. The full operation and recent-log snapshot is
+requested for IP/local nodes; the Activity Refresh control does not
+request these snapshots over Meshtastic. Operation control is provided
+by the applicable
+execution workspace or Tactical rather than editing this read-only table.</p>
+</section>
+<section id="alerts-and-node-logs">
+<h2>Alerts and Node Logs<a class="headerlink" href="#alerts-and-node-logs" title="Link to this heading"></a></h2>
+<p>The Alerts area presents time, type and summary of reported events.
+Unread activity can be reflected in the Dashboard’s notification
+indicators. <strong>Clear</strong> clears the transient alert display; it is not
+a deletion of all persistent log records or evidence.</p>
+<p>The log area presents recent node log entries with time, level and
+message. An activity refresh requests a bounded recent log sample
+(the Dashboard requests up to 100 entries), not the node’s entire
+historical log. The separate <a class="reference internal" href="../log.html"><span class="doc">Log Workspace</span></a> workspace reads the
+Dashboard’s configured system log file and has different scope.</p>
+</section>
+<section id="activity-implementation">
+<h2>Activity Implementation<a class="headerlink" href="#activity-implementation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/SensorNodesTabSlots.py</span></code> implements
+the activity views, selected-node gate, unread alert indicators and
+<code class="docutils literal notranslate"><span class="pre">refreshSensorNodeActivity</span></code> request. Sensor Node callbacks return
+operation and resource details and recent log entries. The node’s
+operation registry is the authoritative source of active operation
+information; Dashboard summaries are views of that information.
+See <a class="reference internal" href="../../architecture/execution.html"><span class="doc">Execution Architecture</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../sensor_nodes.html" class="btn btn-neutral float-left" title="Sensor Nodes Workspace" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="autorun.html" class="btn btn-neutral float-right" title="Autorun" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

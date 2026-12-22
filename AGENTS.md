@@ -8,9 +8,10 @@ Keep this file concise. Detailed architectural intent, subsystem assumptions, pl
 
 1. Read the relevant portions of `README.md`.
 2. Search the repository for additional `AGENTS.md` files that apply to the files being modified.
-3. Review relevant guidance under `docs/ai/` when present.
-4. Review relevant active plans under `docs/plans/` when present.
-5. Inspect the current implementation and nearby working examples before proposing or making changes.
+3. Review relevant documentation under `docs/RTD/`. Use `docs/RTD/index.rst` and `docs/RTD/pages/reference/source_index.rst` to locate applicable workflows, architecture, and implementation entry points.
+4. Review relevant guidance under `docs/ai/` when present.
+5. Review relevant active plans under `docs/plans/` when present.
+6. Inspect the current implementation and nearby working examples before proposing or making changes.
 
 Do not rely on documentation alone when the current source can answer a question about implementation behavior.
 
@@ -79,6 +80,8 @@ Before considering a change complete:
 Do not claim hardware-dependent behavior was validated unless it was actually tested with the required hardware or data.
 
 ## Documentation and Plans
+
+Use `docs/RTD/` for documentation of the implemented framework, including user-facing workflows, architecture, hardware integrations, plugin interfaces, installation, and development. Keep relevant documentation consistent with implementation changes.
 
 Use `docs/ai/` for information that is difficult to infer reliably from source code, such as:
 

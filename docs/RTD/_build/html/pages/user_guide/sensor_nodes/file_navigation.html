@@ -1,0 +1,176 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Navigation &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Node Plugin Management" href="plugins.html" />
+    <link rel="prev" title="Autorun" href="autorun.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tactical.html">Tactical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../signal_analysis/index.html">Signal Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../sensor_nodes.html">Sensor Nodes Workspace</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="activity.html">Node Activity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="autorun.html">Autorun</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">File Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plugins.html">Node Plugin Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../operation.html">User Guide</a></li>
+          <li class="breadcrumb-item"><a href="../sensor_nodes.html">Sensor Nodes Workspace</a></li>
+      <li class="breadcrumb-item active">File Navigation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/pages/user_guide/sensor_nodes/file_navigation.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="file-navigation">
+<h1>File Navigation<a class="headerlink" href="#file-navigation" title="Link to this heading"></a></h1>
+<p>File Navigation provides a local file browser and a file listing for
+the selected Sensor Node. It supports transfer of ordinary files between
+the Dashboard computer and node, as distinct from selecting or
+downloading framework-managed Artifacts.</p>
+<section id="dashboard-files">
+<h2>Dashboard Files<a class="headerlink" href="#dashboard-files" title="Link to this heading"></a></h2>
+<p>Choose or browse a local directory to populate the file tree. The
+local file controls select files, show them in the system folder
+browser, open supported files, extract ZIP content and delete local
+files. Review the destination and existing files before extracting
+or deleting material.</p>
+</section>
+<section id="sensor-node-files">
+<h2>Sensor Node Files<a class="headerlink" href="#sensor-node-files" title="Link to this heading"></a></h2>
+<p>Choose an available node directory. <strong>Refresh</strong> retrieves a listing
+with the available file information. A local node’s files are read
+from the local Sensor Node directory; for a remote node the Dashboard
+requests the listing through the backend.</p>
+<p>Select the desired file or folder for <strong>Download</strong> or <strong>Delete</strong> as
+applicable. Download uses the selected local destination; if the node
+is local, the copy is performed locally. Remote requests operate on
+the selected node, so verify the node and selected file before
+submitting a deletion.</p>
+<p>Use <strong>Transfer</strong> to transfer a selected local file to the chosen
+Sensor Node location when supported. Certain internal playback and
+archive directories restrict ordinary uploads in this panel.
+Transmission and transfer availability depends on the selected node’s
+connection and supported file-transfer path.</p>
+<p>This view is for ordinary node files. For evidence published by
+Actions, prefer the corresponding Artifact controls, which retain
+the Artifact identity and manifest. See
+<a class="reference internal" href="../../architecture/artifacts.html"><span class="doc">Artifact Management</span></a>. Moving or deleting ordinary files
+is not equivalent to updating all framework evidence associations.</p>
+</section>
+<section id="file-navigation-implementation">
+<h2>File Navigation Implementation<a class="headerlink" href="#file-navigation-implementation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/SensorNodesTabSlots.py</span></code> manages file navigation
+and local filesystem operations. For remote requests it uses backend
+methods such as <code class="docutils literal notranslate"><span class="pre">refreshSensorNodeFiles</span></code>,
+<code class="docutils literal notranslate"><span class="pre">downloadSensorNodeFile</span></code>, <code class="docutils literal notranslate"><span class="pre">deleteSensorNodeFile</span></code> and
+<code class="docutils literal notranslate"><span class="pre">transferSensorNodeFile</span></code>. The local and remote file locations are
+distinct even if a directory name appears similar on both computers.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="autorun.html" class="btn btn-neutral float-left" title="Autorun" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="plugins.html" class="btn btn-neutral float-right" title="Node Plugin Management" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,26 +1,26 @@
+
+
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" data-content_root="../">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Components &mdash; FISSURE  documentation</title>
+  <title>Framework Architecture &mdash; FISSURE  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
   
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
-  
-        <script src="../_static/documentation_options.js?v=5929fcd5"></script>
-        <script src="../_static/doctools.js?v=9a2dae69"></script>
-        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Operation" href="operation.html" />
-    <link rel="prev" title="Hardware" href="hardware.html" /> 
+    <link rel="next" title="System Components" href="architecture/system_components.html" />
+    <link rel="prev" title="Installation Troubleshooting" href="installation/troubleshooting.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -42,40 +42,25 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hardware.html">Hardware</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Components</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#communications">Communications</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#library">Library</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#file-structure">File Structure</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#supported-protocols">Supported Protocols</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Framework Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture/system_components.html">System Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/communications.html">Communications and Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/information_model.html">Core Information Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/execution.html">Execution Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/artifacts.html">Artifact Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/library_database.html">Library and Database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/repository_structure.html">Repository Structure</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#dashboard">Dashboard</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#concepts">Concepts</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#communication">Communication</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#modification">Modification</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#target-signal-identification">Target Signal Identification</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#protocol-discovery">Protocol Discovery</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#hiprfisr">HIPRFISR</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#sensor-nodes">Sensor Nodes</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#sensor-node-description">Sensor Node Description</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#sensor-node-networking">Sensor Node Networking</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#sensor-node-inner-workings">Sensor Node Inner Workings</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#sensor-node-config-file">Sensor Node Config File</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#autorun-playlist-format">Autorun Playlist Format</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="operation.html">Operation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hardware.html">Hardware &amp; Integrations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="development.html">Development</a></li>
-<li class="toctree-l1"><a class="reference internal" href="about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Reference &amp; Resources</a></li>
 </ul>
 
         </div>
@@ -92,7 +77,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Components</li>
+      <li class="breadcrumb-item active">Framework Architecture</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/pages/components.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -102,331 +87,116 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="components">
-<h1>Components<a class="headerlink" href="#components" title="Link to this heading">¶</a></h1>
-<p>FISSURE is a tool suite and RF framework consisting of dedicated Python components networked together for the purpose of RF device assessment and vulnerability analysis.</p>
-<section id="overview">
-<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
-<p>FISSURE stemmed from the need to quickly identify and react to unknown devices or devices operating in unidentified modes in a congested RF environment. Over the years it has grown into an in-house laboratory tool used by AIS for nearly all things RF.</p>
-<section id="communications">
-<h3>Communications<a class="headerlink" href="#communications" title="Link to this heading">¶</a></h3>
-<p>(Updates coming soon)</p>
+  <section id="framework-architecture">
+<h1>Framework Architecture<a class="headerlink" href="#framework-architecture" title="Link to this heading"></a></h1>
+<p>FISSURE is a distributed RF and cyber framework built around three primary
+runtime components: the Dashboard, HIPRFISR, and Sensor Nodes. These components
+separate human interaction, system coordination, and hardware-facing execution.
+They can run together on one computer or across networked systems.</p>
+<p>FISSURE provides common services for discovering capabilities, configuring
+execution, managing observations and evidence, moving data, and sharing
+operational information. Plugins extend the framework by packaging Actions,
+Operations, and supporting resources.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/distributed_architecture.png"><img alt="Conceptual FISSURE architecture showing clients, a hub, processing, data, and distributed Sensor Nodes." src="../_images/distributed_architecture.png" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Conceptual relationships between clients, the hub, processing, information,
+and Sensor Nodes. Processing may take place in the Dashboard, on a Sensor
+Node, or through integrated tools. Not all information is persisted, and
+TAK clients connect through the TAK integration.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<section id="how-the-framework-fits-together">
+<h2>How the Framework Fits Together<a class="headerlink" href="#how-the-framework-fits-together" title="Link to this heading"></a></h2>
+<p>The Dashboard presents the operator’s view of the system. HIPRFISR is the
+central coordinator and maintains the authoritative shared runtime records.
+Sensor Nodes execute hardware-facing and other deployed capabilities, including
+plugin Operations, and report results through framework messaging.</p>
+<p>The system has separate paths for control traffic, heartbeat/state information,
+and managed Artifact file transfers. The Dashboard can operate without TAK.
+HIPRFISR can also operate without an attached Dashboard in headless
+configurations.</p>
+<p>The framework distinguishes SOIs, which organize signal investigations, from
+Targets, which organize context about entities of interest. Related observations
+and analysis can be associated with these records rather than being confined to
+the tool that produced them.</p>
 </section>
-<section id="library">
-<h3>Library<a class="headerlink" href="#library" title="Link to this heading">¶</a></h3>
-<p>Library utilities for browsing; searching; uploading images; adding/removing modulation types, packet types, signals of interest, statistics, demodulation flow graphs, and attacks.</p>
-</section>
-<section id="file-structure">
-<h3>File Structure<a class="headerlink" href="#file-structure" title="Link to this heading">¶</a></h3>
-<p>(Updates coming soon)</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>FISSURE
-├── Archive
-│   ├── Datasets
-│   └── Playlists
-├── Attack Recordings
-├── Crafted Packets
-│   ├── Defaults
-│   └── Scapy
-├── Custom_Blocks
-│   └── maint-3.x
-│       ├── gr-a...
-│       ├── ...
-│       └── gr-z...
-├── Dissectors
-├── docs
-│   ├── Gallery
-│   ├── Help
-│   ├── Icons
-│   ├── Lessons
-│   └── RTD
-├── Flow Graph Library
-│   ├── Archive Flow Graphs
-│   ├── Fuzzing Flow Graphs
-│   ├── Inspection Flow Graphs
-│   ├── IQ Flow Graphs
-│   ├── PD Flow Graphs
-│   ├── Single-Stage Flow Graphs
-│   ├── Sniffer Flow Graphs
-│   ├── Standalone Flow Graphs
-│   └── TSI Flow Graphs
-├── Installer
-├── IQ Recordings
-├── Logs
-│   └── Session Logs
-├── Multi-Stage Attack Files
-├── Protocol Discovery Data
-├── Tools
-├── UI
-│   └── Style_Sheets
-└── YAML
-    ├── Library Backups
-    └── User Configs
-</pre></div>
-</div>
-<dl class="simple">
-<dt>Archive/</dt><dd><p>Default location for downloading IQ files from the online signal archive.</p>
-</dd>
-<dt>Archive/Datasets/</dt><dd><p>Default location for storing generated IQ datasets and .csv files from the Archive Datasets tab.</p>
-</dd>
-<dt>Archive/Playlists/</dt><dd><p>Default location for storing signal playlists for the Archive Replay tab.</p>
-</dd>
-<dt>Attack Recordings/</dt><dd><p>Default location for storing any recordings produced from attacks.</p>
-</dd>
-<dt>Crafted Packets/</dt><dd><p>Default location for storing packet data from the Packet Crafter tab.</p>
-</dd>
-<dt>Crafted Packets/Defaults/</dt><dd><p>Location for default packet types listed in the Packet Crafter. Used to send data to UDP ports in the Sniffer tab. Not used to populate the Packet Crafter as defaults for packet types are acquired from the FISSURE library.</p>
-</dd>
-<dt>Crafted Packets/Scapy/</dt><dd><p>Location for temporarily storing loaded Scapy data used by the Scapy Injector in the Packet Crafter.</p>
-</dd>
-<dt>Custom_Blocks/</dt><dd><p>Contains GNU Radio out-of-tree (OOT) modules used by FISSURE. These include git submodules of specific compatible branches from online repositories. Any updates to these branches will be reflected in the contents of this folder. A few OOT modules are not git submodules and reside locally.</p>
-</dd>
-<dt>Custom_Blocks/maint-3.x/</dt><dd><p>Subfolder named after the major version of GNU Radio supported by the current branch.</p>
-</dd>
-<dt>Dissectors/</dt><dd><p>Default location for saving and editing Lua dissectors created by the Protocol Discovery Dissectors tab. Dissector files in this folder get copied to the Wireshark plugins folder during the FISSURE install and after clicking the Update Wireshark button in the Dissectors tab.</p>
-</dd>
-<dt>docs/</dt><dd><p>Contains static files used by FISSURE for display and documentation.</p>
-</dd>
-<dt>docs/Gallery/</dt><dd><p>Location of images of note that can be assigned to a protocol found in the FISSURE library. The image file must begin with the same name as the protocol to be displayed in the Library Gallery tab.</p>
-</dd>
-<dt>docs/Help/</dt><dd><p>Location of FISSURE help pages written in Markdown and HTML. Contents will eventually be folded into this Read the Docs project.</p>
-</dd>
-<dt>docs/Icons/</dt><dd><p>Location of icons used by the FISSURE GUI widgets and README.</p>
-</dd>
-<dt>docs/Lessons/</dt><dd><p>Location of FISSURE lesson pages written in Markdown and HTML. Contents will eventually be folded into this Read the Docs project.</p>
-</dd>
-<dt>docs/RTD/</dt><dd><p>Contains the HTML and PDF versions of this Read the Docs project. The Python3_maint-3.10 branch of FISSURE contains the files needed to populate and build the project.</p>
-</dd>
-<dt>Flow Graph Library/</dt><dd><p>Contains the flow graphs and Python scripts that are called by the main FISSURE components.</p>
-</dd>
-<dt>Flow Graph Library/Archive Flow Graphs/</dt><dd><p>Location of flow graphs used by the Archive tab for IQ file replay and building datasets from altered IQ files.</p>
-</dd>
-<dt>Flow Graph Library/Fuzzing Flow Graphs/</dt><dd><p>Location of special Attack flow graphs containing Fuzzer blocks that periodically change message contents during transmission.</p>
-</dd>
-<dt>Flow Graph Library/Inspection Flow Graphs/</dt><dd><p>Location of inspection flow graphs used by the IQ Data tab for analyzing signal data sourced from streaming SDRs and file captures (“File” folder).</p>
-</dd>
-<dt>Flow Graph Library/IQ Flow Graphs/</dt><dd><p>Location of flow graphs used by the IQ Data tab for recording and playback of signals. Contains two types of playback flow graphs: single playback and repeating playback.</p>
-</dd>
-<dt>Flow Graph Library/PD Flow Graphs/</dt><dd><p>Location of flow graphs used by the Protocol Discovery tab for signal analysis and demodulation.</p>
-</dd>
-<dt>Flow Graph Library/Single-Stage Flow Graphs/</dt><dd><p>Location of flow graphs and Python scripts for the single-stage attacks listed in the Attack tab tree widget. Support files for the single-stage attacks are stored in the “Attack Files” folder.</p>
-</dd>
-<dt>Flow Graph Library/Sniffer Flow Graphs/</dt><dd><p>Location of flow graphs that tap into a running Protocol Discovery demodulation flow graph to pass data to a UDP port for Wireshark viewing.</p>
-</dd>
-<dt>Flow Graph Library/Standalone Flow Graphs/</dt><dd><p>Location of flow graphs that are accessed from the Standalone menu. These flow graphs are copies and can be modified without impacting FISSURE or the out-of-tree modules.</p>
-</dd>
-<dt>Flow Graph Library/TSI Flow Graphs/</dt><dd><p>Location of flow graphs used by the TSI component for slow scanning detection and fixed frequency detection.</p>
-</dd>
-<dt>Installer/</dt><dd><p>Location of the primary FISSURE installation script and its support files. It is called by the “install” bash script after checking for prerequisites.</p>
-</dd>
-<dt>IQ Recordings/</dt><dd><p>Default location for storing IQ files captured with the IQ Data tab recorder. Contains example files for testing purposes.</p>
-</dd>
-<dt>Logs/</dt><dd><p>Default location for event logs saved by FISSURE.</p>
-</dd>
-<dt>Logs/Session Logs/</dt><dd><p>Default location for session logs saved by the user.</p>
-</dd>
-<dt>Multi-Stage Attack Files/</dt><dd><p>Default location for storing multi-stage attack playlists from the Attack Multi-Stage tab.</p>
-</dd>
-<dt>Protocol Discovery Data/</dt><dd><p>Default location for storing data during the process of protocol discovery.</p>
-</dd>
-<dt>Tools/</dt><dd><p>Additional scripts, patches, configuration files, reference material, or standalone programs used to support FISSURE and the installer. These files are generally not modified during the install or while operating FISSURE. Installed third-party tools are located elsewhere in the “~/Installed_by_FISSURE” directory.</p>
-</dd>
-<dt>UI/</dt><dd><p>Default location for PyQt .ui files.</p>
-</dd>
-<dt>UI/Style_Sheets/</dt><dd><p>Default location for FISSURE style sheets which control UI appearance and color schemes.</p>
-</dd>
-<dt>YAML/</dt><dd><p>Location of the FISSURE library, logging configuration, and component messaging definitions and input sanitization.</p>
-</dd>
-<dt>YAML/Library Backups/</dt><dd><p>Location for storing backups and temporary copies of the FISSURE library before performing library operations.</p>
-</dd>
-<dt>YAML/User Configs/</dt><dd><p>Location of default settings for FISSURE including hardware configurations, component networking, and default options.</p>
-</dd>
-</dl>
-</section>
-<section id="supported-protocols">
-<h3>Supported Protocols<a class="headerlink" href="#supported-protocols" title="Link to this heading">¶</a></h3>
-<p><strong>Tools, Scripts, FISSURE Library Data</strong></p>
-<ul class="simple">
-<li><p>802.11</p></li>
-<li><p>ACARS</p></li>
-<li><p>Bluetooth</p></li>
-<li><p>Clapper Plus (433 MHz)</p></li>
-<li><p>DECT</p></li>
-<li><p>DSRC</p></li>
-<li><p>FM Radio</p></li>
-<li><p>Garage Door (Stanley)</p></li>
-<li><p>GSM</p></li>
-<li><p>J2497</p></li>
-<li><p>LTE</p></li>
-<li><p>Mode S (ADS-B)</p></li>
-<li><p>Morse Code</p></li>
-<li><p>Radiosonde</p></li>
-<li><p>RDS</p></li>
-<li><p>SimpliciTI</p></li>
-<li><p>TPMS</p></li>
-<li><p>X10</p></li>
-<li><p>Z-Wave</p></li>
+<section id="architecture-guide">
+<h2>Architecture Guide<a class="headerlink" href="#architecture-guide" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="architecture/system_components.html">System Components</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture/system_components.html#runtime-architecture">Runtime Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/system_components.html#dashboard">Dashboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/system_components.html#hiprfisr">HIPRFISR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/system_components.html#sensor-nodes">Sensor Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/system_components.html#listening-posts">Listening Posts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/system_components.html#tak-integration">TAK Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/system_components.html#component-source-files">Component Source Files</a></li>
 </ul>
-<p><strong>FISSURE Packet Crafter</strong></p>
-<ul class="simple">
-<li><p>802.11</p></li>
-<li><p>DECT</p></li>
-<li><p>DSRC</p></li>
-<li><p>Mode S (ADS-B)</p></li>
-<li><p>RDS</p></li>
-<li><p>SimpliciTI</p></li>
-<li><p>TPMS</p></li>
-<li><p>X10</p></li>
-<li><p>Z-Wave</p></li>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture/communications.html">Communications and Data Flow</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture/communications.html#control-messages">Control Messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/communications.html#heartbeat-and-connection-state">Heartbeat and Connection State</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/communications.html#meshtastic">Meshtastic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/communications.html#artifact-transfer-plane">Artifact Transfer Plane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/communications.html#external-interfaces">External Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/communications.html#communications-source-files">Communications Source Files</a></li>
 </ul>
-</section>
-</section>
-<section id="dashboard">
-<h2>Dashboard<a class="headerlink" href="#dashboard" title="Link to this heading">¶</a></h2>
-<section id="concepts">
-<span id="dashboard-concepts"></span><h3>Concepts<a class="headerlink" href="#concepts" title="Link to this heading">¶</a></h3>
-<p>The User Dashboard is the means for the operator to configure FISSURE and communicate with and view information from the other components. It offers several other features that do not require their own dedicated component including:</p>
-<ul class="simple">
-<li><p>A packet crafter for protocols found the FISSURE library. It includes Scapy integration for transmitting different types of 802.11 packets while in monitor mode.</p></li>
-<li><p>Library utilities for browsing; searching; uploading images; adding/removing modulation types, packet types, signals of interest, statistics, demodulation flow graphs, and attacks.</p></li>
-<li><p>Menu items for launching standalone GNU Radio flow graphs.</p></li>
-<li><p>Third-party and online tools as menu items organized by protocol or application.</p></li>
-<li><p>Lessons and tutorials for interacting with various RF protocols.</p></li>
-<li><p>Help pages for operation and development, protocol reference material, calculators, and hardware instructions.</p></li>
-<li><p>Buttons for: assigning RF-enabled hardware to individual components (USRP B205mini, B210, X300 series; HackRF; bladeRF; LimeSDR; 802.11x Adapters; RTL2832U; Open Sniffer); probing the hardware for diagnostics; and acquiring IP address, daughterboard, and serial number information.</p></li>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture/information_model.html">Core Information Model</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture/information_model.html#signals-of-interest-sois">Signals of Interest (SOIs)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/information_model.html#targets">Targets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/information_model.html#detections">Detections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/information_model.html#artifacts">Artifacts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/information_model.html#inspection-results-and-findings">Inspection Results and Findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/information_model.html#alerts-and-action-recommendations">Alerts and Action Recommendations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/information_model.html#sensor-node-state">Sensor Node State</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/information_model.html#position-and-geolocation">Position and Geolocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/information_model.html#record-relationships">Record Relationships</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/information_model.html#ownership-and-persistence-summary">Ownership and Persistence Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/information_model.html#information-model-source-files">Information Model Source Files</a></li>
 </ul>
-</section>
-<section id="communication">
-<h3>Communication<a class="headerlink" href="#communication" title="Link to this heading">¶</a></h3>
-</section>
-<section id="modification">
-<h3>Modification<a class="headerlink" href="#modification" title="Link to this heading">¶</a></h3>
-</section>
-</section>
-<section id="target-signal-identification">
-<h2>Target Signal Identification<a class="headerlink" href="#target-signal-identification" title="Link to this heading">¶</a></h2>
-<p>The Target Signal Identification (TSI) component runs four subcomponents: a detector, a signal conditioner, a feature extractor, and a classifier.</p>
-<p>The Detector subcomponent allows the operator to configure scan parameters for multiple search bands with the goal of reporting the power, frequency, and time of observed signals.</p>
-<p>The Signal Conditioner subcomponent will be responsible for isolating and conditioning signals from a stream of raw I/Q data for more detailed analysis.</p>
-<p>The Feature Extractor subcomponent will accept the conditioned signals and extract a predetermined list of signal characteristics dependent on the AI/ML method chosen for classification.</p>
-<p>The Signal Classifier subcomponent will interpret the feature sets and make specific conclusions such as the confidence levels for protocol and emitter classification.</p>
-</section>
-<section id="protocol-discovery">
-<h2>Protocol Discovery<a class="headerlink" href="#protocol-discovery" title="Link to this heading">¶</a></h2>
-<p>The Protocol Discovery component is responsible for identifying and reversing RF protocols to help extract meaningful data from unknown signals. It is designed to: accept signal of interest information, iterate flow graphs to perform recursive demodulation techniques, deduce protocol methods, assign confidence levels, analyze a bitstream, calculate CRC polynomials, and create custom Wireshark dissectors.</p>
-</section>
-<section id="hiprfisr">
-<h2>HIPRFISR<a class="headerlink" href="#hiprfisr" title="Link to this heading">¶</a></h2>
-<p>The Central Hub receives commands from the User Dashboard to distribute to other components, manages automation and editing of the main library - which contains RF protocol information, script and flow graph mappings, and observation data.</p>
-</section>
-<section id="sensor-nodes">
-<h2>Sensor Nodes<a class="headerlink" href="#sensor-nodes" title="Link to this heading">¶</a></h2>
-<section id="sensor-node-description">
-<h3>Sensor Node Description<a class="headerlink" href="#sensor-node-description" title="Link to this heading">¶</a></h3>
-<p>FISSURE transitioned to a sensor node deployment scheme capable of connecting multiple computers with their own radios and peripherals that can be controlled remotely or run autonomously. This will facilitate many geospatial scenarios such as direction finding, tracking, perimeter defense, remote access for employees who need to do RF testing, and providing a global gateway for advanced laboratory environments. The automated scripts combined with lightweight, compact computing options will unlock several more possibilities for subjects like wardriving, warshipping, UAS payloads, and logging/tracking at key locations of interest.</p>
-<p>The Sensor Node component is responsible for interacting with the radio peripherals, receiving commands from the Dashboard/HIPRFISR, and returning status messages and data. Sensor nodes consist of the sensor_node.py code running any type on computing hardware. Each sensor node has a copy of the entire FISSURE flow graph library. Sensor nodes can be run remotely or locally on the same computer as the rest of the FISSURE components. Only one local sensor node can be run at a time and up to five remote sensor nodes can be deployed. Actions within the Dashboard tabs will usually only impact one sensor node at a time dictated by selection (through right-clicking) of one of the sensor node buttons at the top of the Dashboard. Additionally, sensor nodes can be configured with autorun playlists (created through the Dashboard) that run scripts independently of the FISSURE Dashboard.</p>
-</section>
-<section id="sensor-node-networking">
-<h3>Sensor Node Networking<a class="headerlink" href="#sensor-node-networking" title="Link to this heading">¶</a></h3>
-</section>
-<section id="sensor-node-inner-workings">
-<h3>Sensor Node Inner Workings<a class="headerlink" href="#sensor-node-inner-workings" title="Link to this heading">¶</a></h3>
-<p>Upon starting the sensor_node.py file, it reads the default.yaml file and then creates the ZMQ sockets. It continuously enters a loop where it checks for messages from the HIPRFISR and sends heartbeats to the rest of the FISSURE components. If the autorun feature is set to “True” in the sensor node configuration file, it will begin running the default playlist after the specified timeout has been surpassed. Otherwise, the sensor node will be idle and wait for the Dashboard to initiate a playlist. The autorun playlists can be configured to run once or at regular intervals (in seconds).</p>
-<p>To take advantage of multiple radio peripherals connected to a sensor node, the autorun playlist items are run in their own threads at the same time. There are two types of playlist items: single-stage and multi-stage. Single-stage items only have one file that is executed. Multi-stage items contain multiple files that are run in succession. For both item types there are options to specify a timeout, to choose whether to repeat the operation if completed before the timeout, and to have a delayed start time.</p>
-<p>The sensor node also run commands from the Dashboard beyond the autorun playlists. There are several tabs within the Dashboard that require the user to choose a hardware option among those assigned to the active sensor node. Such examples include: Target Signal Identification detector scripts, Protocol Discovery demodulation flow graphs, Attack scripts, IQ recording, IQ playback, IQ inspection, and Archive playlists. Archive playlists are a more on-demand and simplified solution compared to the autorun playlists.</p>
-</section>
-<section id="sensor-node-config-file">
-<h3>Sensor Node Config File<a class="headerlink" href="#sensor-node-config-file" title="Link to this heading">¶</a></h3>
-<p>The sensor node config file is comprised of sensor node descriptors (nickname, location, notes), autorun settings, networking settings, and default hardware assignments for all the FISSURE components. The user has the option to recall the default hardware assignments upon establishing a connection from the Dashboard and do not impact the sensor_node.py file directly. The following is a sample sensor node configuration file:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">Sensor Node:</span>
-<span class="go">    archive:</span>
-<span class="go">        0:</span>
-<span class="go">            daughterboard: &#39;&#39;</span>
-<span class="go">            ip_address: &#39;&#39;</span>
-<span class="go">            network_interface: &#39;&#39;</span>
-<span class="go">            radio_name: &#39;&#39;</span>
-<span class="go">            serial: 30FE2D1</span>
-<span class="go">            type: USRP B2x0</span>
-<span class="go">            uid: &#39;&#39;</span>
-<span class="go">    attack:</span>
-<span class="go">        0:</span>
-<span class="go">            daughterboard: &#39;&#39;</span>
-<span class="go">            ip_address: &#39;&#39;</span>
-<span class="go">            network_interface: &#39;&#39;</span>
-<span class="go">            radio_name: &#39;&#39;</span>
-<span class="go">            serial: 30FE2D1</span>
-<span class="go">            type: USRP B2x0</span>
-<span class="go">            uid: &#39;&#39;</span>
-<span class="go">    autorun: false</span>
-<span class="go">    autorun_delay_seconds: 3</span>
-<span class="go">    autorun_interval_seconds: 3</span>
-<span class="go">    enabled_disabled: enabled</span>
-<span class="go">    ip_address: &#39;192.168.1.123&#39;</span>
-<span class="go">    iq:</span>
-<span class="go">        0:</span>
-<span class="go">            daughterboard: &#39;&#39;</span>
-<span class="go">            ip_address: &#39;&#39;</span>
-<span class="go">            network_interface: &#39;&#39;</span>
-<span class="go">            radio_name: &#39;&#39;</span>
-<span class="go">            serial: 30FE2D1</span>
-<span class="go">            type: USRP B2x0</span>
-<span class="go">            uid: &#39;&#39;</span>
-<span class="go">    local_remote: remote</span>
-<span class="go">    location: fgh</span>
-<span class="go">    nickname: Node 1</span>
-<span class="go">    notes: fdh</span>
-<span class="go">    pd:</span>
-<span class="go">        0:</span>
-<span class="go">            daughterboard: &#39;&#39;</span>
-<span class="go">            ip_address: &#39;&#39;</span>
-<span class="go">            network_interface: &#39;&#39;</span>
-<span class="go">            radio_name: &#39;&#39;</span>
-<span class="go">            serial: 30FE2D1</span>
-<span class="go">            type: USRP B2x0</span>
-<span class="go">            uid: &#39;&#39;</span>
-<span class="go">    msg_port: &#39;5052&#39;</span>
-<span class="go">    hb_port: &#39;5051&#39;</span>
-<span class="go">    tsi:</span>
-<span class="go">        0:</span>
-<span class="go">            daughterboard: &#39;&#39;</span>
-<span class="go">            ip_address: &#39;&#39;</span>
-<span class="go">            network_interface: &#39;&#39;</span>
-<span class="go">            radio_name: &#39;&#39;</span>
-<span class="go">            serial: 30FE2D1</span>
-<span class="go">            type: USRP B2x0</span>
-<span class="go">            uid: &#39;&#39;</span>
-<span class="go">    console_logging_level: &#39;INFO&#39;</span>
-<span class="go">    file_logging_level: &#39;DEBUG&#39;</span>
-</pre></div>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture/execution.html">Execution Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture/execution.html#plugins-actions-and-operations">Plugins, Actions, and Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/execution.html#action-discovery-and-dispatch">Action Discovery and Dispatch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/execution.html#lifecycle-and-resources">Lifecycle and Resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/execution.html#results-and-framework-services">Results and Framework Services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/execution.html#automation">Automation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/execution.html#local-and-remote-execution">Local and Remote Execution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/execution.html#execution-source-files">Execution Source Files</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture/artifacts.html">Artifact Management</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture/artifacts.html#artifact-manifest">Artifact Manifest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/artifacts.html#storage-responsibilities">Storage Responsibilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/artifacts.html#transfer-workflow">Transfer Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/artifacts.html#user-workflows">User Workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/artifacts.html#artifact-source-files">Artifact Source Files</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture/library_database.html">Library and Database</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture/library_database.html#postgresql-library">PostgreSQL Library</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/library_database.html#cache-distribution">Cache Distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/library_database.html#packet-reference-data">Packet Reference Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/library_database.html#other-data-stores">Other Data Stores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/library_database.html#library-source-files">Library Source Files</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture/repository_structure.html">Repository Structure</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture/repository_structure.html#core-python-package">Core Python Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/repository_structure.html#capabilities-ui-and-resources">Capabilities, UI, and Resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/repository_structure.html#configuration-and-operational-files">Configuration and Operational Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture/repository_structure.html#documentation-and-development-materials">Documentation and Development Materials</a></li>
+</ul>
+</li>
+</ul>
 </div>
-</section>
-<section id="autorun-playlist-format">
-<h3>Autorun Playlist Format<a class="headerlink" href="#autorun-playlist-format" title="Link to this heading">¶</a></h3>
-<p>Autorun playlists can be imported and exported from the Dashboard. Upon building a new playlist and clicking the “Start” button in the Autorun tab, the table contents will be converted to a dictionary with the same format as those found in the import/export YAML files. Autorun playlist files can be edited outside of the Dashboard in any text editor. The following is an example of an autorun playlist YAML file:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">delay_start: &#39;False&#39;</span>
-<span class="go">delay_start_time: &#39;2024-07-31 12:26:58&#39;</span>
-<span class="go">repetition_interval_seconds: &#39;-1&#39;</span>
-<span class="go">0:</span>
-<span class="go">    delay: &#39;False&#39;</span>
-<span class="go">    details: &#39;[&#39;&#39;X10 - Off&#39;&#39;, &#39;&#39;X10&#39;&#39;, &#39;&#39;OOK&#39;&#39;, &#39;&#39;USRP B2x0 - 30AD2E1&#39;&#39;, &#39;&#39;/home/user/Videos/testprivaterepo/Flow</span>
-<span class="go">        Graph Library/maint-3.8/Single-Stage Flow Graphs/X10_OOK_USRPB210_X10_Off.py&#39;&#39;,</span>
-<span class="go">        &#39;&#39;Flow Graph&#39;&#39;, False]&#39;</span>
-<span class="go">    repeat: &#39;False&#39;</span>
-<span class="go">    start_time: &#39;12:30:46&#39;</span>
-<span class="go">    timeout_seconds: &#39;5&#39;</span>
-<span class="go">    type: Single-Stage</span>
-<span class="go">    variable_names: &#39;[&#39;&#39;tx_usrp_gain&#39;&#39;, &#39;&#39;tx_usrp_frequency&#39;&#39;, &#39;&#39;tx_usrp_channel&#39;&#39;,</span>
-<span class="go">        &#39;&#39;tx_usrp_antenna&#39;&#39;, &#39;&#39;string_variables&#39;&#39;, &#39;&#39;serial&#39;&#39;, &#39;&#39;sample_rate&#39;&#39;,</span>
-<span class="go">        &#39;&#39;press_repetition_interval&#39;&#39;, &#39;&#39;press_duration&#39;&#39;, &#39;&#39;data_code&#39;&#39;, &#39;&#39;address_code&#39;&#39;]&#39;</span>
-<span class="go">    variable_values: &#39;[&#39;&#39;60&#39;&#39;, &#39;&#39;310.8e6&#39;&#39;, &#39;&#39;A:A&#39;&#39;, &#39;&#39;TX/RX&#39;&#39;, &#39;&#39;[address_code,data_code]&#39;&#39;,</span>
-<span class="go">        &#39;&#39;serial=30AD2E1&#39;&#39;, &#39;&#39;1e6&#39;&#39;, &#39;&#39;10&#39;&#39;, &#39;&#39;4&#39;&#39;, &#39;&#39;0x20&#39;&#39;, &#39;&#39;0x60&#39;&#39;]&#39;</span>
-<span class="go">trigger_values:</span>
-<span class="go">-    - x10_demod.py</span>
-<span class="go">    - Python3 Script</span>
-<span class="go">    - &#39;[&#39;&#39;hardware&#39;&#39;, &#39;&#39;matching_text&#39;&#39;]&#39;</span>
-<span class="go">    - &#39;[&#39;&#39;USRP B2x0 - 30AD2E1&#39;&#39;, &#39;&#39;Bits: 01100000100111110000000011111111&#39;&#39;]&#39;</span>
-</pre></div>
-</div>
-</section>
+<p>For development conventions and architectural intent, refer to the
+<a class="reference external" href="https://github.com/ainfosec/FISSURE/blob/Python3/docs/ai/architecture.md">architecture guidance</a>
+and inspect the current implementation.</p>
 </section>
 </section>
 
@@ -434,8 +204,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="hardware.html" class="btn btn-neutral float-left" title="Hardware" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="operation.html" class="btn btn-neutral float-right" title="Operation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="installation/troubleshooting.html" class="btn btn-neutral float-left" title="Installation Troubleshooting" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="architecture/system_components.html" class="btn btn-neutral float-right" title="System Components" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -1,0 +1,249 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Execution Architecture &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Artifact Management" href="artifacts.html" />
+    <link rel="prev" title="Core Information Model" href="information_model.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../components.html">Framework Architecture</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="system_components.html">System Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="communications.html">Communications and Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="information_model.html">Core Information Model</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Execution Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="artifacts.html">Artifact Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_database.html">Library and Database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repository_structure.html">Repository Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../components.html">Framework Architecture</a></li>
+      <li class="breadcrumb-item active">Execution Architecture</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/architecture/execution.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="execution-architecture">
+<h1>Execution Architecture<a class="headerlink" href="#execution-architecture" title="Link to this heading"></a></h1>
+<p>FISSURE separates the capability exposed to a user from the executable
+implementation and its runtime management. This separation allows the
+same framework to coordinate distinct capabilities and hardware configurations.</p>
+<section id="plugins-actions-and-operations">
+<h2>Plugins, Actions, and Operations<a class="headerlink" href="#plugins-actions-and-operations" title="Link to this heading"></a></h2>
+<p>A <strong>plugin</strong> packages related capabilities and their supporting resources.
+The plugin manifest and Action definitions describe capabilities available
+on a Sensor Node.</p>
+<p>An <strong>Action</strong> is a configurable capability provided by a plugin. Actions
+provide parameter schemas and metadata, and can dispatch one or more Operations.
+An Action may be available through multiple Dashboard workflows depending on
+its tags, compatibility, and other selection criteria.</p>
+<p>An <strong>Operation</strong> is an executable task implementation. An instance encapsulates
+the execution lifecycle for a particular run. It may perform signal processing,
+interact with hardware, generate or analyze data, or invoke another software
+tool.</p>
+<p>The Sensor Node runner assigns and tracks Operation IDs, owns the active
+Operation registry, and manages the lifecycle. An Operation instance is not
+necessarily synonymous with all work performed by an Action that calls it.</p>
+</section>
+<section id="action-discovery-and-dispatch">
+<h2>Action Discovery and Dispatch<a class="headerlink" href="#action-discovery-and-dispatch" title="Link to this heading"></a></h2>
+<p>The framework follows a request/result pattern for discovering and starting
+plugin capabilities:</p>
+<ol class="arabic simple">
+<li><p>The Dashboard or another supported requester queries a Sensor Node for
+available plugin Actions.</p></li>
+<li><p>The selected Action’s schema provides configuration information.</p></li>
+<li><p>The requester submits the selected Action and parameters to the node
+through HIPRFISR, or a local node workflow invokes the Action.</p></li>
+<li><p>The Sensor Node resolves the Action in the installed plugin’s
+<code class="docutils literal notranslate"><span class="pre">actions.py</span></code>, checks applicable execution eligibility, and invokes it.</p></li>
+<li><p>The Action can call <code class="docutils literal notranslate"><span class="pre">run_plugin_operation</span></code> with a relative Operation
+script name and parameters. The runner loads the corresponding
+<code class="docutils literal notranslate"><span class="pre">OperationMain</span></code> class from the plugin’s <code class="docutils literal notranslate"><span class="pre">operations/</span></code> directory.</p></li>
+</ol>
+<p>An Action can coordinate several Operations; an Operation can also complete
+quickly without a long-running activity. The plugin determines the behavior
+of the capability, while the runner provides shared execution services.</p>
+</section>
+<section id="lifecycle-and-resources">
+<h2>Lifecycle and Resources<a class="headerlink" href="#lifecycle-and-resources" title="Link to this heading"></a></h2>
+<p>The runner loads the Operation class, obtains its declared resources,
+constructs the instance, and supplies applicable framework callbacks and
+services. Local resource allocation mechanisms can help prevent competing
+Operations from using the same exclusive hardware resources.</p>
+<p>The normal lifecycle includes initialization, setup, execution, stop handling,
+and teardown. The runner publishes per-Operation lifecycle events, including
+Starting, Running, Stopping, and terminal outcomes (Completed, Stopped,
+or Failed), as applicable. The finalizer owns teardown and removal of the
+Operation from the active registry.</p>
+<p>An individual Operation may finish while others continue running.
+Node-wide status summarizes the active Operations rather than assuming
+one Action is the only task on the node. Individual Operation stop requests
+are distinct from stopping all Operations on that node.</p>
+<p>The runner also passes an in-memory execution context separately from the
+normal user parameters (the incoming <code class="docutils literal notranslate"><span class="pre">_fissure_execution_context</span></code> field).
+This context is scoped to the Operation instance; it is not a complete
+persistent provenance system.</p>
+</section>
+<section id="results-and-framework-services">
+<h2>Results and Framework Services<a class="headerlink" href="#results-and-framework-services" title="Link to this heading"></a></h2>
+<p>Operation instances can receive callbacks and shared services for:</p>
+<ul class="simple">
+<li><p>Reporting status, Alerts, and native Detections.</p></li>
+<li><p>Reporting SOI and Target updates and Action Recommendations.</p></li>
+<li><p>Returning structured Inspection results.</p></li>
+<li><p>Requesting the Sensor Node’s current position snapshot.</p></li>
+<li><p>Registering managed outputs through the local ArtifactManager.</p></li>
+<li><p>Emitting explicit CoT messages when appropriate.</p></li>
+</ul>
+<p>These mechanisms allow compatible workflows to share their output through
+existing framework paths. The relationship between specific outputs and
+SOIs, Targets, or Artifacts depends on the capability, not simply the
+presence of a callback.</p>
+</section>
+<section id="automation">
+<h2>Automation<a class="headerlink" href="#automation" title="Link to this heading"></a></h2>
+<p>Actions can provide automation at several levels:</p>
+<ul class="simple">
+<li><p>An Action may coordinate multiple Operations internally.</p></li>
+<li><p>Dashboard workflows such as Sequential Actions can initiate successive
+Actions through the framework.</p></li>
+<li><p>Sensor Node Autorun can execute a configured playlist locally and manage
+its associated activities without requiring each step to be initiated by
+the Dashboard.</p></li>
+</ul>
+<p>The supported scheduling, detector conditions, and controls differ between
+these mechanisms. Refer to the corresponding User Guide workflows for their
+configuration and usage.</p>
+</section>
+<section id="local-and-remote-execution">
+<h2>Local and Remote Execution<a class="headerlink" href="#local-and-remote-execution" title="Link to this heading"></a></h2>
+<p>Hardware-facing execution takes place on the selected Sensor Node. A local
+node shares the computer with the Dashboard but remains a separate runtime.
+A remote node has its own software installation, hardware, paths, and
+display environment.</p>
+<p>Some Dashboard tools operate on locally available files using processing
+utilities instead of dispatching an Action. The local-versus-distributed
+boundary should be determined by the specific workflow.</p>
+<p>Managed outputs intended for another computer must be requested or moved
+through the applicable file-transfer workflow rather than opened using a
+path that exists only on the Sensor Node.</p>
+</section>
+<section id="execution-source-files">
+<h2>Execution Source Files<a class="headerlink" href="#execution-source-files" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/utils/plugin.py</span></code> (plugin discovery, metadata, and compatibility).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Plugins/ADS-B/actions.py</span></code> and <code class="docutils literal notranslate"><span class="pre">operations/</span></code> (representative
+Action-to-Operation separation).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Sensor_Node/SensorNode.py</span></code>: <code class="docutils literal notranslate"><span class="pre">plugin_action</span></code>,
+<code class="docutils literal notranslate"><span class="pre">run_plugin_operation</span></code>, <code class="docutils literal notranslate"><span class="pre">stop_plugin_operation</span></code>, Operation lifecycle,
+and local Autorun scheduler.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/utils/plugins/operations.py</span></code> and <code class="docutils literal notranslate"><span class="pre">operations_gr.py</span></code>
+(Operation base and GNU Radio helpers).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Sensor_Node/utils/resources.py</span></code> (resource allocation).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/ActionRecovery.py</span></code> (Dashboard lifecycle
+reconciliation).</p></li>
+</ul>
+<p>See <a class="reference internal" href="../plugins.html"><span class="doc">Plugins, Actions &amp; Operations</span></a> and the repository’s
+<a class="reference external" href="https://github.com/ainfosec/FISSURE/blob/Python3/docs/ai/plugins.md">plugin guidance</a>
+for capability development.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="information_model.html" class="btn btn-neutral float-left" title="Core Information Model" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="artifacts.html" class="btn btn-neutral float-right" title="Artifact Management" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

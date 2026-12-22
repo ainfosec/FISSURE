@@ -1,0 +1,230 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extending Framework Services &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Testing and Engineering Validation" href="validation.html" />
+    <link rel="prev" title="Dashboard Development" href="dashboard.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../development.html">Development</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="contributing.html">Contributing to FISSURE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ai_assisted.html">AI-Assisted Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dashboard.html">Dashboard Development</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Extending Framework Services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html">Testing and Engineering Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation.html">Writing Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../development.html">Development</a></li>
+      <li class="breadcrumb-item active">Extending Framework Services</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/development/framework_services.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="extending-framework-services">
+<h1>Extending Framework Services<a class="headerlink" href="#extending-framework-services" title="Link to this heading"></a></h1>
+<p>Plugins are the preferred extension mechanism for new node
+capabilities. Some work nevertheless belongs to a shared
+framework service: common state, transport, Artifact
+management, reusable Library or hardware access, hub-hosted
+integration, or an operator workflow used across many plugins.</p>
+<section id="locate-the-existing-path">
+<h2>Locate the Existing Path<a class="headerlink" href="#locate-the-existing-path" title="Link to this heading"></a></h2>
+<p>Start with the existing consumer and trace its current call chain.
+For example, plugin Action discovery involves:</p>
+<ul class="simple">
+<li><p>The Dashboard’s <code class="docutils literal notranslate"><span class="pre">queryPluginActions()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">queryPluginActionSchema()</span></code> backend methods.</p></li>
+<li><p>Corresponding callbacks in <code class="docutils literal notranslate"><span class="pre">HiprFisrCallbacks.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">SensorNodeCallbacks.py</span></code>, which route the request to the
+relevant node and discover compatible actions/schemas.</p></li>
+<li><p>The matching result callbacks and UI population code.</p></li>
+</ul>
+<p>Plugin Operation execution uses the Action dispatch path and
+<code class="docutils literal notranslate"><span class="pre">SensorNode.run_plugin_operation()</span></code>. Lifecycle and state
+updates follow the existing callback paths, including
+<code class="docutils literal notranslate"><span class="pre">pluginOperationState()</span></code>; use the per-operation stop request,
+not a separate global execution flag.</p>
+<p>See <a class="reference internal" href="../architecture/communications.html"><span class="doc">Communications and Data Flow</span></a> and
+<a class="reference internal" href="../plugins/operations.html"><span class="doc">Operations</span></a> for the detailed boundaries.</p>
+<p>A new shared message or record should have clear ownership,
+identity, schema, validation and consumers. Reuse the existing
+messages and callbacks before creating additional framework
+primitives. Consider how the state behaves with more than one
+node, with the Dashboard disconnected, and when an Operation
+completes while another Operation remains active.</p>
+</section>
+<section id="shared-data-and-persistence">
+<h2>Shared Data and Persistence<a class="headerlink" href="#shared-data-and-persistence" title="Link to this heading"></a></h2>
+<p>The information model distinguishes Sensor Nodes, SOIs, Targets,
+Detections, Artifacts, Findings, Alerts and Recommendations.
+Choose the record that expresses the result rather than
+introducing a parallel data type with nearly identical meaning.</p>
+<p>For evidence and generated files, use the Artifact system,
+including its owner and operation identity, managed file paths,
+metadata and transfer services. Observe the distinction between
+a local stored Artifact, hub-tracked metadata and a downloaded
+Dashboard cache. Review the active execution-context plan
+before changing provenance fields.</p>
+<p>For Library data, use <code class="docutils literal notranslate"><span class="pre">fissure/utils/library.py</span></code> and the
+existing cache and database paths. The shared database dump
+<code class="docutils literal notranslate"><span class="pre">db/fissure_db_dump.backup</span></code> provides distributed seed data.
+Schema changes should account for deployment, migration,
+initialization and cache refresh, not just the active database
+on a developer workstation.</p>
+<p>Protocol Discovery uses the Library’s declarative packet
+formats independently of Packet Crafter layouts. Before adding
+a rule or definition, inspect its validator and consumers.
+Preserve the distinction between measured bits, structural
+matches and independently validated protocol evidence.
+See <a class="reference internal" href="../user_guide/signal_analysis/protocol_discovery/index.html"><span class="doc">Protocol Discovery</span></a>
+and the subsystem’s AI guidance.</p>
+</section>
+<section id="external-information-sources">
+<h2>External Information Sources<a class="headerlink" href="#external-information-sources" title="Link to this heading"></a></h2>
+<p>A Listening Post can be used when a capability’s natural
+execution location is HIPRFISR and its purpose is persistent
+ingestion of external information. It is distinct from an
+Operation owned by a Sensor Node.</p>
+<p>The hub’s <code class="docutils literal notranslate"><span class="pre">fissure/ListeningPosts/</span></code> package contains
+a base interface, factory, manager and source-specific
+implementations. Use the manager’s lifecycle, persisted
+definitions and result processing. Consider failure recovery,
+automatic startup/shutdown and how incoming messages map
+to existing FISSURE records.</p>
+<p>An external program may also use the backend communications
+interface. The repository includes
+<code class="docutils literal notranslate"><span class="pre">examples/external_component.py</span></code> and its README, which
+illustrate an optional DEALER client using FISSURE addressing,
+heartbeat and message mechanisms against a running HIPRFISR.
+The example uses the configured backend address (normally
+local IPC) unless given a host.</p>
+<p>The example documents the current internal wire protocol,
+not a stable public SDK or universally available integration
+API. Passing a TCP address to the client does not create
+a corresponding TCP listener on the server. Review
+authentication, authorized callbacks and network boundaries
+before exposing any integration outside the local environment.</p>
+</section>
+<section id="installer-and-hardware-contributions">
+<h2>Installer and Hardware Contributions<a class="headerlink" href="#installer-and-hardware-contributions" title="Link to this heading"></a></h2>
+<p>The installer entries in <code class="docutils literal notranslate"><span class="pre">Installer/OS/</span></code> are grouped by OS,
+software purpose and default selection. Deployment presets
+in <code class="docutils literal notranslate"><span class="pre">Installer/Modes/</span></code> select named entries. A change to an
+entry name or selection can affect headless, role-specific
+and container installations.</p>
+<p>A dependency needed only for one plugin can often be scoped
+to that package’s setup or the relevant optional installer item.
+Do not install unnecessary dependencies on every Dashboard
+or headless hub. Preserve compatibility with the target
+Python/GNU Radio maintenance versions and host-versus-container
+responsibilities.</p>
+<p>Hardware integration requires more than a label in
+<code class="docutils literal notranslate"><span class="pre">fissure/utils/hardware.py</span></code>: verify discovery, configured
+device identity, Action compatibility, device access and the
+actual workflow implementation. Exclude unavailable combinations
+from capability discovery or handle them clearly at runtime.</p>
+<p>For instructions about new plugin graph families, see
+<a class="reference internal" href="../plugins/hardware_flowgraphs.html"><span class="doc">Hardware and GNU Radio Code</span></a>. For installation behavior
+and platform details, see <a class="reference internal" href="../installation.html"><span class="doc">Installation &amp; Getting Started</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dashboard.html" class="btn btn-neutral float-left" title="Dashboard Development" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="validation.html" class="btn btn-neutral float-right" title="Testing and Engineering Validation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

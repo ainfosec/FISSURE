@@ -1,0 +1,399 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tactical &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Signal Analysis" href="signal_analysis/index.html" />
+    <link rel="prev" title="Dashboard Controls" href="dashboard_controls.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Tactical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal_analysis/index.html">Signal Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../operation.html">User Guide</a></li>
+      <li class="breadcrumb-item active">Tactical</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/user_guide/tactical.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="tactical">
+<h1>Tactical<a class="headerlink" href="#tactical" title="Link to this heading"></a></h1>
+<p>The Tactical workspace provides a shared operational view of Sensor Nodes,
+Targets, observations, SOIs, Artifacts, and alerts. It combines a map with
+node-specific and ecosystem-wide controls for monitoring state, examining
+context, and invoking configured plugin Actions.</p>
+<p>Tactical contains three main areas: <strong>Node</strong>, <strong>Targets</strong>, and <strong>Ecosystem</strong>.
+These share a Tactical Map while providing different record selections and
+execution contexts.</p>
+<section id="tactical-map">
+<h2>Tactical Map<a class="headerlink" href="#tactical-map" title="Link to this heading"></a></h2>
+<p>The Tactical Map presents map tiles and overlays for Sensor Nodes,
+Targets, Detections, SOIs, and Alerts when valid location information is
+available. Markers can be selected to open or highlight associated details.
+For nearby overlapping markers, the map can provide a selection menu so the
+operator can choose the desired record.</p>
+<section id="map-packs">
+<h3>Map Packs<a class="headerlink" href="#map-packs" title="Link to this heading"></a></h3>
+<p>Map packs contain locally available tiles and a manifest describing their
+coverage and zoom levels. They are stored in <code class="docutils literal notranslate"><span class="pre">map_data/</span></code> on the Dashboard
+computer. A demonstration map pack is included in the repository.</p>
+<ul class="simple">
+<li><p>Choose an available map pack from the selector.</p></li>
+<li><p><strong>Refresh</strong> reloads the list of available packs.</p></li>
+<li><p><strong>Download</strong> opens the map pack creation dialog. Provide a name,
+geographic bounds, and desired zoom levels. The dialog can estimate the
+number of tiles before downloading an OpenStreetMap pack.</p></li>
+<li><p><strong>Delete</strong> removes the selected local pack after confirmation.</p></li>
+</ul>
+<p>The map uses available local tile data for its selected pack, allowing
+the Dashboard to display a prepared map without repeatedly fetching
+its background tiles. Map coverage and zoom depend on the pack contents.
+Downloading a new pack requires network access to the tile source.</p>
+<p>The map can be panned using its graphics view and zoomed through the supported
+zoom levels using the mouse wheel or zoom slider. Changing map packs preserves
+and replots applicable overlays from the current Tactical records.</p>
+<p><strong>Detection Labels</strong> and <strong>Target Labels</strong> control the labels drawn with
+those marker types. <strong>Show CE Rings</strong> controls the display of available
+Target circular-error/uncertainty rings.</p>
+<p>Not every record has valid coordinates. The presence of a Detection or
+other record in a table does not necessarily mean that a map pin is available.</p>
+</section>
+</section>
+<section id="node">
+<h2>Node<a class="headerlink" href="#node" title="Link to this heading"></a></h2>
+<p>The Node area provides information and controls for a single Tactical node.
+Select a Sensor Node marker on the map or double-click a node in the
+Ecosystem roster to view its details.</p>
+<p>The node card displays its callsign, UUID, and status. The node can be made
+the Dashboard-selected Sensor Node by using the card’s selection control
+when the node is connected. Simply viewing the node’s Tactical details
+does not immediately change the Dashboard-selected Sensor Node.</p>
+<p>This area includes node-specific plugin controls, along with Detections,
+SOIs, Targets, and Artifacts.</p>
+<section id="single-node-actions">
+<h3>Single-Node Actions<a class="headerlink" href="#single-node-actions" title="Link to this heading"></a></h3>
+<p>To access a configured Action on the currently viewed Tactical node:</p>
+<ol class="arabic simple">
+<li><p><strong>Query</strong> requests the node’s available plugins.</p></li>
+<li><p>Choose a plugin and click <strong>Select</strong> to retrieve its Actions.</p></li>
+<li><p>Choose an Action and click <strong>Customize</strong> to retrieve its parameter schema.</p></li>
+<li><p>Review the generated parameter controls and enter applicable values.</p></li>
+<li><p><strong>Start</strong> sends the Action request to that node.</p></li>
+</ol>
+<p>The widgets are generated from the returned schema and can include text
+fields, choices, integer/floating-point inputs, and boolean controls.
+Parameters and capabilities depend on the selected plugin, Action, node,
+and hardware. An available Action must still be valid for its actual
+execution environment.</p>
+<p>Each launch carries an Operation ID for lifecycle tracking. The node can
+run multiple compatible Operations, and the corresponding status and
+results are returned through the framework.</p>
+<p>Use <strong>Stop Action…</strong> to control running Operations. See
+<a class="reference internal" href="#tactical-stopping-actions"><span class="std std-ref">Stopping Actions</span></a> below.</p>
+</section>
+<section id="node-media">
+<h3>Node Media<a class="headerlink" href="#node-media" title="Link to this heading"></a></h3>
+<p>The Node area provides audio and video receiver shortcuts for the selected
+Tactical node. The video shortcut invokes the Base plugin’s supported video
+streaming Action and launches a receiver using the node’s network address.
+The audio shortcut opens a local receiver and invokes the corresponding
+Base audio streaming Action.</p>
+<p>These controls require the relevant streaming dependencies, available
+media devices, network connectivity, and compatible Base plugin capability.
+They do not imply that the media data travels through the Artifact or
+normal command channel.</p>
+</section>
+<section id="node-detections">
+<h3>Node Detections<a class="headerlink" href="#node-detections" title="Link to this heading"></a></h3>
+<p>The Detections table displays the observations associated with the viewed
+node. The visible columns summarize frequency (MHz), power, and observation
+time. Select a row to inspect the supporting detail fields supplied by the
+observation source.</p>
+<p>Details can vary by plugin or detector. An observation can carry an identity,
+signal characteristics, timestamps, node information, location, or other
+detector-specific data. An observation without a valid location can still
+appear in the table.</p>
+<p>The table supports plotting available locations and removing individual
+displayed records through its context controls.</p>
+<p>Two explicit actions allow an observation to be incorporated into longer-lived
+framework context:</p>
+<ul class="simple">
+<li><p><strong>Promote to SOI</strong> sends the selected Detection record to HIPRFISR to
+establish signal-investigation context.</p></li>
+<li><p><strong>Promote to Target</strong> sends it to HIPRFISR to establish context about an
+entity of interest.</p></li>
+</ul>
+<p>Promotion is separate from merely viewing a Detection or plotting it on
+the map.</p>
+</section>
+<section id="node-sois">
+<h3>Node SOIs<a class="headerlink" href="#node-sois" title="Link to this heading"></a></h3>
+<p>The SOIs table displays signal records associated with the viewed node,
+including frequency, status, and time.</p>
+<p>Select a record to inspect its signal information and associated evidence.
+Depending on the data available, the operator can view Artifact links,
+Detection snapshots, classification information, and analysis history.</p>
+<p><strong>Download Evidence</strong> downloads or reuses the associated verified Artifacts,
+builds a fresh local SOI evidence folder, and opens that folder. <strong>Promote to Target</strong> initiates the workflow
+for creating a Target from the selected SOI, including relevant identity
+and context. The underlying SOI investigation remains distinct from the
+Target record.</p>
+<p>Signal investigation can be continued in the Signal Analysis workspace
+(see <a class="reference internal" href="signal_analysis/index.html"><span class="doc">Signal Analysis</span></a>). SOI table/context controls can change
+which SOIs are displayed in Tactical.</p>
+</section>
+<section id="node-associated-targets">
+<h3>Node-associated Targets<a class="headerlink" href="#node-associated-targets" title="Link to this heading"></a></h3>
+<p>The Targets subtab presents the available Tactical Targets relative to the
+viewed node, including displayed distance, type, and state. The distance
+requires valid positions for both the node and the Target. <strong>Refresh Targets</strong>
+refreshes the visible Target IDs from the Dashboard’s Tactical records; when
+the table is empty, it repopulates from all current Tactical Targets.</p>
+<p>Selecting a row displays available details. Map context controls can plot
+a valid location, and additional details can be opened in the Targets &amp;
+Actions workspace.</p>
+<p><strong>Query Actions</strong> uses the selected Target, the viewed Tactical node, and
+the selected node plugin to request applicable Target-associated Actions.
+It does not itself execute an Action. The subsequent selection and
+customization determine the configured capability.</p>
+</section>
+<section id="node-artifacts">
+<h3>Node Artifacts<a class="headerlink" href="#node-artifacts" title="Link to this heading"></a></h3>
+<p>The Artifacts table lists available managed outputs attributed to the viewed
+node. Select a row to see its name, type, source, time, file manifest, and
+other metadata where present.</p>
+<ul class="simple">
+<li><p><strong>Refresh</strong> requests current Artifact information for the node.</p></li>
+<li><p><strong>Download</strong> opens the existing verified Dashboard cache when available,
+or requests the managed Artifact files through the shared transfer system.
+The completed download can be opened in the local file browser.</p></li>
+<li><p>Context controls provide row and display management.</p></li>
+</ul>
+<p>Removing an Artifact row or clearing the Tactical Artifact table changes
+the local Tactical display/cache. It does not remove the originating files
+or delete the Artifact from the hub’s tracker. Refresh can reload known
+Artifacts.</p>
+<p>See <a class="reference internal" href="../architecture/artifacts.html"><span class="doc">Artifact Management</span></a> for storage and transfer details.</p>
+</section>
+</section>
+<section id="targets-overview">
+<h2>Targets Overview<a class="headerlink" href="#targets-overview" title="Link to this heading"></a></h2>
+<p>The main Tactical <strong>Targets</strong> area provides a system-wide view of the entities
+known to the Dashboard. It displays ID, type, and update time alongside the
+details for a selected record.</p>
+<ul class="simple">
+<li><p><strong>Refresh Targets</strong> retrieves current Target information from the hub.</p></li>
+<li><p>Select or plot a Target with available position information to see its
+map context. A plotted record and its authoritative hub state are
+different objects.</p></li>
+<li><p><strong>Query Actions</strong> uses the selected Target and the node/plugin currently
+chosen in the Node area. The Node controls then expose the returned
+Action choices.</p></li>
+<li><p><strong>Download Data</strong> requests available Target-associated data through the
+Target data controller.</p></li>
+<li><p>The Target detail context menu can expose a source SOI relationship and
+supporting information where available.</p></li>
+</ul>
+<p>The <strong>Geolocate</strong> control requests a supported geolocation session for the
+selected Target. The hub coordinates eligible node capabilities and
+associated observations. While a session is active, the control can become
+<strong>Stop Geolocate</strong>. Supported geolocation depends on the Target, installed
+plugin Actions, sensor configuration, position availability, and
+measurement conditions.</p>
+<p><strong>Search Similar Targets</strong> is an option passed to the geolocation workflow.
+When enabled, the Dashboard supplies the relevant visible Target IDs from
+its Targets &amp; Actions table rather than silently including every hub record.
+The capability must support the associated workflow.</p>
+<p>Available location quality information can be displayed on the map, including
+CE rings when present. Location estimates are not guaranteed ground truth.</p>
+<p>The Tactical context-menu row deletion and clearing controls manage the
+displayed Target records; they are not equivalent to a command that removes
+the authoritative Target from HIPRFISR.</p>
+<p>For entity context, associated history, and recommendations, refer to
+<a class="reference internal" href="targets_actions.html"><span class="doc">Targets &amp; Actions</span></a>.</p>
+</section>
+<section id="ecosystem">
+<h2>Ecosystem<a class="headerlink" href="#ecosystem" title="Link to this heading"></a></h2>
+<p>The Ecosystem area provides a system-wide node roster, multi-node execution
+controls, and an alert table. The roster displays each node’s callsign,
+status, version, and last-seen time.</p>
+<p>Use row selection to choose nodes, <strong>Select All</strong> to select the visible
+roster, and <strong>Unselect</strong> to clear selection. The refresh-status control
+requests status updates for the applicable selected nodes. Double-click
+a node to view its details; the roster context menu also provides a
+Pan to Node option.</p>
+<section id="multi-node-actions">
+<h3>Multi-Node Actions<a class="headerlink" href="#multi-node-actions" title="Link to this heading"></a></h3>
+<p>The Ecosystem Action controls use the first selected roster row as the
+reference node when requesting plugin information, Action lists, or
+parameter schemas.</p>
+<ol class="arabic simple">
+<li><p>Choose the relevant group of nodes.</p></li>
+<li><p>Click <strong>Query</strong>, select the desired plugin, and click <strong>Select</strong>.</p></li>
+<li><p>Choose an Action and use <strong>Customize</strong> to configure its input parameters.</p></li>
+<li><p>Click <strong>Execute</strong> to request execution on the selected nodes.</p></li>
+</ol>
+<p>The reference node’s available Actions and schema do not certify that every
+selected node has the same hardware, plugins, or resources. Verify the
+selected nodes’ capability compatibility before execution.</p>
+<p>Each selected node remains responsible for its own execution and resource
+allocation. Individual results and execution states are associated with
+their originating nodes.</p>
+</section>
+<section id="alerts">
+<h3>Alerts<a class="headerlink" href="#alerts" title="Link to this heading"></a></h3>
+<p>The Ecosystem alert table summarizes event type, time, and message.
+Select an alert to inspect its detail information. Where an alert has a
+defined location, it can be plotted or selected on the Tactical Map.
+Alert context controls can manage the displayed observations without
+requiring the operator to remove underlying SOI or Target context.</p>
+</section>
+</section>
+<section id="stopping-actions">
+<span id="tactical-stopping-actions"></span><h2>Stopping Actions<a class="headerlink" href="#stopping-actions" title="Link to this heading"></a></h2>
+<p>Tactical tracks Operations by node UID and Operation ID so that actions can
+be stopped independently rather than treating a node as a single task.</p>
+<p>For a single connected node, <strong>Stop Action…</strong> requests a fresh Activity
+snapshot. If exactly one verified Operation can be stopped, the control
+requests its stop directly. If several are active, the Stop Actions
+dialog provides a selection.</p>
+<p>For the Ecosystem, <strong>Stop Actions…</strong> opens the dialog for the selected
+nodes. The dialog displays Node, Plugin, Action, State, and Operation ID.</p>
+<ul class="simple">
+<li><p><strong>Refresh</strong> retrieves current Activity snapshots.</p></li>
+<li><p><strong>Stop Selected Actions</strong> requests stops for the selected individual
+Operations.</p></li>
+<li><p><strong>Stop All Actions on Selected Nodes</strong> explicitly requests stopping
+Operations on the chosen nodes; it is not a stop-all command for every
+node in the system.</p></li>
+<li><p><strong>Close</strong> dismisses the dialog.</p></li>
+</ul>
+<p>Operation state can be uncertain when connectivity is lost. The Dashboard
+reconciles active Operations with fresh snapshots when connectivity permits.
+A stop request does not by itself prove that execution has terminated.</p>
+</section>
+<section id="tactical-implementation-references">
+<h2>Tactical Implementation References<a class="headerlink" href="#tactical-implementation-references" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">UI/dashboard.ui</span></code> (Tactical workspace controls).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/TacticalTabSlots.py</span></code> (map selection, node,
+Target, ecosystem, promotion, Action, media, and context menu workflows).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/UI_Components/TacticalMapView.py</span></code>
+(local tile rendering and map overlays).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/UI_Components/Qt5.py</span></code>: <code class="docutils literal notranslate"><span class="pre">DownloadMapPackDialog</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Backend.py</span></code> (Tactical command requests).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/callbacks/DashboardCallbacks.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">HiprFisrCallbacks.py</span></code> (node state, record handling, and result forwarding).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/SoiEvidenceController.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">TargetDataController.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">ArtifactTransferController.py</span></code>
+(associated data workflows).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/ActionRecovery.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">fissure/Sensor_Node/SensorNode.py</span></code> (execution lifecycle and recovery).</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dashboard_controls.html" class="btn btn-neutral float-left" title="Dashboard Controls" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="signal_analysis/index.html" class="btn btn-neutral float-right" title="Signal Analysis" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

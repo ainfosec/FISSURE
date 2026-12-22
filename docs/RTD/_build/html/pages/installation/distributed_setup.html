@@ -1,0 +1,323 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distributed System Setup &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Apptainer Deployment" href="apptainer.html" />
+    <link rel="prev" title="First FISSURE Session" href="first_session.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="platforms.html">Platforms and Deployment Roles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="native_install.html">Native Linux Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="first_session.html">First FISSURE Session</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Distributed System Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="apptainer.html">Apptainer Deployment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="windows_wsl.html">Windows 11 Through WSL2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">Installation Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../installation.html">Installation &amp; Getting Started</a></li>
+      <li class="breadcrumb-item active">Distributed System Setup</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/installation/distributed_setup.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="distributed-system-setup">
+<h1>Distributed System Setup<a class="headerlink" href="#distributed-system-setup" title="Link to this heading"></a></h1>
+<p>A distributed deployment uses a HIPRFISR hub as the shared coordinator.
+Dashboards and Sensor Nodes connect to the hub; the hub mediates
+framework tasking, observations and Artifact transfers.</p>
+<section id="prepare-the-hub">
+<h2>Prepare the Hub<a class="headerlink" href="#prepare-the-hub" title="Link to this heading"></a></h2>
+<p>Install the HIPRFISR mode or another mode containing its required
+database and runtime dependencies. Start its configured PostgreSQL
+service and ensure the database is initialized. For a native hub:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>fissure-hiprfisr
+</pre></div>
+</div>
+<p>The generated Ubuntu 24.04 launcher starts
+<code class="docutils literal notranslate"><span class="pre">fissure/Server/__main__.py</span> <span class="pre">--remote</span></code>. The remote server exposes the
+Dashboard-facing TCP endpoints and does not require a Dashboard
+to remain connected.</p>
+<p>The hub loads the framework YAML settings; configuration behavior is
+described below. If TAK integration is desired, configure it on the
+hub using <a class="reference internal" href="../hardware/tak.html"><span class="doc">TAK and CoT Interoperability</span></a>.</p>
+</section>
+<section id="connection-endpoints">
+<h2>Connection Endpoints<a class="headerlink" href="#connection-endpoints" title="Link to this heading"></a></h2>
+<p>The following ports are important for an IP deployment. Use
+network/firewall rules that restrict each service to the machines
+and networks authorized to access it.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 26.0%" />
+<col style="width: 46.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Hub service</p></th>
+<th class="head"><p>Default/fixed TCP ports</p></th>
+<th class="head"><p>Used by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Dashboard frontend</p></td>
+<td><p>5051, 5052 (defaults)</p></td>
+<td><p>Dashboard heartbeat and message channels.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sensor Node router</p></td>
+<td><p>6100, 6101 (fixed)</p></td>
+<td><p>Sensor Node heartbeat and message channels.</p></td>
+</tr>
+<tr class="row-even"><td><p>Artifact transfer</p></td>
+<td><p>6102 (fixed)</p></td>
+<td><p>Dedicated binary data path used during Artifact transfers.</p></td>
+</tr>
+<tr class="row-odd"><td><p>PostgreSQL</p></td>
+<td><p>5431 (example external port)</p></td>
+<td><p>Database access on the hub; depends on Compose/environment
+configuration. Not a Sensor Node or Dashboard control port.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The Dashboard frontend ports depend on the hub launch arguments.
+Sensor Node port values are passed directly in
+<code class="docutils literal notranslate"><span class="pre">SensorNode.initialize_comms()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">HiprFisr.initialize_comms()</span></code>; changing a YAML port field alone
+does not reconfigure these sockets. Local sessions use IPC for local
+control communication. See <a class="reference internal" href="../architecture/communications.html"><span class="doc">Communications and Data Flow</span></a>
+for the message paths.</p>
+<p>Remote GUI presentation, TAK and media streaming can use additional
+connections. See <a class="reference internal" href="../hardware.html"><span class="doc">Hardware &amp; Integrations</span></a> for those integration-specific
+requirements.</p>
+</section>
+<section id="network-certificates">
+<h2>Network Certificates<a class="headerlink" href="#network-certificates" title="Link to this heading"></a></h2>
+<p>The <strong>Network Certificates</strong> installer item generates ZeroMQ CURVE
+keys. Generate a matching key set and distribute only the required
+files to trusted machines. Preserve the directory structure under
+<code class="docutils literal notranslate"><span class="pre">FISSURE/certificates/</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Key material used by the communication code</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HIPRFISR</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">server/server.key_secret</span></code> for the server identity;
+authorized client public keys under <code class="docutils literal notranslate"><span class="pre">clients/</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>IP Sensor Node and Dashboard</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">clients/client_0.key_secret</span></code> for the client identity;
+<code class="docutils literal notranslate"><span class="pre">server/server.key</span></code> to identify the hub.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The listener and Artifact-transfer clients load the named client and
+server files, while the hub configures its authenticator from the
+client key directory. The standard launcher and certificates use
+the same default client key filename on IP clients.</p>
+<p>Keep secret keys private and distribute public keys and required
+client credentials through a trusted channel. A generated default
+common-client identity is not per-operator authorization. Use an
+appropriate trust boundary around the deployment.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">CertificateGenerator</span></code> initializes its directory by
+deleting the existing certificate tree. Back it up before key
+regeneration and coordinate the replacement across connected
+components. Do not publish the secret files in a repository,
+screenshot or support bundle.</p>
+</div>
+</section>
+<section id="configure-the-sensor-node">
+<h2>Configure the Sensor Node<a class="headerlink" href="#configure-the-sensor-node" title="Link to this heading"></a></h2>
+<p>Install FISSURE on each remote machine using the SensorNode mode or a
+tailored selection with the dependencies it needs. Where a workflow
+uses a repository-relative file or shared script path, consistent
+checkout locations can reduce path problems.</p>
+<p>Edit <code class="docutils literal notranslate"><span class="pre">YAML/Sensor_Node_Config/default.yaml</span></code> on the remote node.
+Under the top-level <code class="docutils literal notranslate"><span class="pre">Sensor</span> <span class="pre">Node</span></code> mapping, review:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33.0%" />
+<col style="width: 67.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nickname</span></code></p></td>
+<td><p>Human-readable name distinct from the reserved Local Sensor Node.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">network_type</span></code></p></td>
+<td><p>Set to <code class="docutils literal notranslate"><span class="pre">IP</span></code> for the TCP workflow described here.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hiprfisr_ip_address</span></code></p></td>
+<td><p>Address the node uses to reach the hub.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node_ip_address</span></code></p></td>
+<td><p>Address reported in the Dashboard; <code class="docutils literal notranslate"><span class="pre">auto</span></code> attempts
+to discover the route IP used to reach HIPRFISR.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hardware</span></code></p></td>
+<td><p>Device records and default hardware references for this node.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gps</span></code></p></td>
+<td><p>Position source, reporting interval and related settings.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">autorun</span></code>, <code class="docutils literal notranslate"><span class="pre">autorun_delay_seconds</span></code></p></td>
+<td><p>Enable the default playlist at node startup and its start delay.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Logging and heartbeat settings</p></td>
+<td><p>Node reporting and runtime diagnostics.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Remove example hardware and position values or replace them with
+verified node-specific settings. Install matching network credentials
+and start the node:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>fissure-sensor-node
+</pre></div>
+</div>
+<p>The remote node reads its YAML at startup. The Dashboard’s local-node
+launcher uses the local execution flag; that path sets the node’s
+nickname to Local Sensor Node and uses IPC instead.</p>
+<p>The <strong>Auto-Launch Sensor Node</strong> installer item can configure login-time
+startup on applicable graphical Linux installations. The Ubuntu 24.04
+native recipe writes a desktop autostart entry and launches the node
+in a terminal. This is not a general system service that starts
+before graphical login.</p>
+</section>
+<section id="connect-the-operator-client">
+<h2>Connect the Operator Client<a class="headerlink" href="#connect-the-operator-client" title="Link to this heading"></a></h2>
+<p>Start <code class="docutils literal notranslate"><span class="pre">fissure</span></code> on the Dashboard machine using compatible network
+keys. In the status bar choose <strong>Remote</strong> and the TCP connection
+option, enter the reachable hub address and frontend heartbeat and
+message ports (normally 5051 and 5052), then connect.</p>
+<p>Once the initial session loads, select the appropriate connected
+Sensor Node. Review its current identity and hardware settings,
+then test a simple Action such as the software-only check in
+<a class="reference internal" href="first_session.html"><span class="doc">First FISSURE Session</span></a>.</p>
+</section>
+<section id="framework-configuration-files">
+<h2>Framework Configuration Files<a class="headerlink" href="#framework-configuration-files" title="Link to this heading"></a></h2>
+<p>The main settings are <code class="docutils literal notranslate"><span class="pre">YAML/fissure_config.yaml</span></code> and
+<code class="docutils literal notranslate"><span class="pre">YAML/User</span> <span class="pre">Configs/default.yaml</span></code>. The loader in
+<code class="docutils literal notranslate"><span class="pre">fissure/utils/common.py</span></code> reads the main settings and chooses
+the default profile if <code class="docutils literal notranslate"><span class="pre">remember_configuration</span></code> is false.
+Set persistent default values in the appropriate profile;
+saved runtime configuration is written to <code class="docutils literal notranslate"><span class="pre">fissure_config.yaml</span></code>
+when remembering configuration is enabled. Changes to files on disk
+should be evaluated with the relevant process restarted.</p>
+<p>Sensor Nodes use their own <code class="docutils literal notranslate"><span class="pre">YAML/Sensor_Node_Config/default.yaml</span></code>.
+Global UI, network and TAK settings are not a replacement for
+node-specific hardware, network and GPS definitions.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="first_session.html" class="btn btn-neutral float-left" title="First FISSURE Session" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="apptainer.html" class="btn btn-neutral float-right" title="Apptainer Deployment" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

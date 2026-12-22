@@ -1,26 +1,26 @@
+
+
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" data-content_root="../">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Operation &mdash; FISSURE  documentation</title>
+  <title>User Guide &mdash; FISSURE  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
   
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
-  
-        <script src="../_static/documentation_options.js?v=5929fcd5"></script>
-        <script src="../_static/doctools.js?v=9a2dae69"></script>
-        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Development" href="development.html" />
-    <link rel="prev" title="Components" href="components.html" /> 
+    <link rel="next" title="Dashboard Controls" href="user_guide/dashboard_controls.html" />
+    <link rel="prev" title="Repository Structure" href="architecture/repository_structure.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -42,108 +42,25 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hardware.html">Hardware</a></li>
-<li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Operation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#start-up-procedures">Start-Up Procedures</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#sensor-node-buttons">Sensor Node Buttons</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#sensor-node-configuration-window">Sensor Node Configuration Window</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/tactical.html">Tactical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/signal_analysis/index.html">Signal Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/log.html">Log Workspace</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#menu-items">Menu Items</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#lessons">Lessons</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#standalone-flow-graphs">Standalone Flow Graphs</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#tools">Tools</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#options">Options</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#view">View</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#automation-tab">Automation Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#manual">Manual</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#discovery-disabled">Discovery (Disabled)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#target-disabled">Target (Disabled)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#custom-disabled">Custom (Disabled)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#tsi-tab">TSI Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#detector-sweep">Detector/Sweep</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#conditioner-future">Conditioner (Future)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#feature-extractor-future">Feature Extractor (Future)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#classifier-future">Classifier (Future)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#pd-tab">PD Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#status">Status</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#demodulation">Demodulation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#bit-slicing">Bit Slicing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#data-viewer">Data Viewer</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#dissectors">Dissectors</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#sniffer">Sniffer</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#crc-calculator">CRC Calculator</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#attack-tab">Attack Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#single-stage">Single-Stage</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#multi-stage">Multi-Stage</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#fuzzing-fields">Fuzzing (Fields)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#fuzzing-variables">Fuzzing (Variables)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#history">History</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#packet-crafter">Packet Crafter</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#iq-data-tab">IQ Data Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#record">Record</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#playback">Playback</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#inspection">Inspection</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#crop">Crop</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#convert">Convert</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#append">Append</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#transfer">Transfer</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#timeslot">Timeslot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#overlap">Overlap</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#resample">Resample</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#ofdm">OFDM</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#normalize">Normalize</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#viewer">Viewer</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#archive-tab">Archive Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#download">Download</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#replay">Replay</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#sensor-nodes-tab">Sensor Nodes Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#autorun">Autorun</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#file-navigation">File Navigation</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#library-tab">Library Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#browse">Browse</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#gallery">Gallery</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#search-library">Search Library</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#remove">Remove</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#add">Add</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#log-tab">Log Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#system-log">System Log</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#session-notes">Session Notes</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#status-bar">Status Bar</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#triggers">Triggers</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#configuration">Configuration</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#trigger-list">Trigger List</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#attack-list">Attack List</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hardware.html">Hardware &amp; Integrations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="development.html">Development</a></li>
-<li class="toctree-l1"><a class="reference internal" href="about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Reference &amp; Resources</a></li>
 </ul>
 
         </div>
@@ -160,7 +77,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Operation</li>
+      <li class="breadcrumb-item active">User Guide</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/pages/operation.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -170,971 +87,81 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="operation">
-<h1>Operation<a class="headerlink" href="#operation" title="Link to this heading">¶</a></h1>
-<p>FISSURE is meant for people of all skill levels. Students or beginners can navigate through lessons and tutorials on how to interact with various wireless technologies. The User Dashboard offers friendly visual aids that demonstrate the RF device assessment process from start to finish. Beginners can also evade the hurdle that is traditionally associated with installing open-source tools - as the installer consists of a list of checkboxes for installing programs and dependencies. Meanwhile developers, educators, and researchers can use the framework for their daily tasks or to expose their cutting-edge solutions to a wider audience. Future development will draw heavily from feedback and interaction with the open-source community.</p>
-<section id="start-up-procedures">
-<h2>Start-Up Procedures<a class="headerlink" href="#start-up-procedures" title="Link to this heading">¶</a></h2>
-<ol class="arabic simple">
-<li><p>Open a terminal and enter <cite>fissure</cite></p></li>
-<li><p>Attach hardware and assign to components using the sensor node buttons (see below)</p></li>
-<li><p>Launch a local sensor node or connect to a remote sensor node</p></li>
-<li><p>Click the “Start” button to kick off automation and access remaining tabs</p></li>
-<li><p>Click the “Start” buttons for individual components such as TSI or PD to start specific operations</p></li>
-</ol>
-<section id="sensor-node-buttons">
-<h3>Sensor Node Buttons<a class="headerlink" href="#sensor-node-buttons" title="Link to this heading">¶</a></h3>
-<p>The sensor node buttons at the top of the Dashboard are used for configuring one local sensor or multiple remote sensor nodes. To start, click the “New Sensor Node” button to view the sensor node configuration window. Following configuration, the sensor node button will display the nickname of the sensor node. Repeat the same steps to connect up to five sensor nodes. Use the sensor node configuration window to delete a sensor node. Right-click a sensor node button to select an active sensor node. Selection is necessary to dictate where messages originating from the Dashboard will go to, to display the available hardware options throughout the Dashboard, and to update the information in statusbar at the bottom of the Dashboard.</p>
-<img alt="../_images/hardware_buttons.png" src="../_images/hardware_buttons.png" />
-</section>
-<section id="sensor-node-configuration-window">
-<h3>Sensor Node Configuration Window<a class="headerlink" href="#sensor-node-configuration-window" title="Link to this heading">¶</a></h3>
-<p>The Sensor Node Configuration window is opened after clicking on a sensor node button. The window will display the settings of an existing sensor node or allow the user to configure a new sensor node. The “Sensor Node Topology” section provides the option to choose local or remote as well as enter nicknames, locations, and notes for a sensor node. A local sensor node will run sensor_node.py on the same computer as the Dashboard. The remote option requires the IP address, DEALER port, and PUB port of the remote sensor node in order to connect. The “Ping” button will ping the IP address in the terminal to determine if the sensor node address is reachable. The connect button will establish the HIPRFISR connections to the remote sensor node. If the “Recall Settings on Connect” checkbox is checked, the saved settings from the sensor node configuration file will populate items in the Sensor Node Configuration window. The fields and tables in the window are used by the Dashboard to pull information for a sensor node and keep track of network connections.</p>
-<img alt="../_images/hardware_configuration_local.png" src="../_images/hardware_configuration_local.png" />
-<p>The “Mass Hardware Scan” window allows the user to select multiple radio types that are assumed to be connected to the sensor node computer. The “Autoscan” button will perform localized hardware scans for each type selected and return the results in the “Scan Results” section. Table rows that do not contain hardware details indicate scans that were unsuccessful. The “Manual Entry” button will forgo the localized scan and add a new row to the “Scan Results” table. Once a row is created, the user can manually type in hardware details or use the “Probe” or “Guess” buttons to help populate relevant columns in the table.</p>
-<p>Each row in the “Scan Results” table can be added to the “Default Hardware Assignments” table. This table is what is used to save the sensor node hardware information and limit what can be accessed in each tab/component in FISSURE. Individual hardware selection for any FISSURE operation is done using comboboxes throughout the Dashboard.</p>
-<p>The “Import” and “Export” buttons will translate the sensor node configuration information to/from a YAML file. The “Apply” will save the sensor node information. The “Delete” button will disconnect and remove a sensor node that has already been saved. Be sure to disconnect from a sensor node that has not had its settings saved with the “Apply” button prior to clicking the “Cancel” button.</p>
-</section>
-</section>
-<section id="menu-items">
-<h2>Menu Items<a class="headerlink" href="#menu-items" title="Link to this heading">¶</a></h2>
-<section id="lessons">
-<h3>Lessons<a class="headerlink" href="#lessons" title="Link to this heading">¶</a></h3>
-<p>Lessons are included in FISSURE to help summarize technologies and provide practical examples for performing various tasks. The numbered lessons are created by FISSURE developers and the lower section contains public links to relevant lesson material found on the internet. Please inform the developers of any new lesson material or edits to existing material you may have.</p>
-<p>The following is a summary of the lessons included in the menu:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Lesson Name</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Lesson 1: OpenBTS</p></td>
-<td><p>Describes OpenBTS; provides installation steps; example configurations; and example commands for OpenBTS, Asterisk, and SIM programming.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Lesson 2: Lua Dissectors</p></td>
-<td><p>Details Lua Wireshark dissectors, provides reference material, and walks through the FISSURE tabs for creating dissectors and using them in the Sniffer tab.</p></td>
-</tr>
-<tr class="row-even"><td><p>Lesson 3: Sound eXchange</p></td>
-<td><p>Lists many sox commands for working with audio files.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Lesson 4: ESP Boards</p></td>
-<td><p>Contains examples for programming and using ESP boards for different RF technologies.</p></td>
-</tr>
-<tr class="row-even"><td><p>Lesson 5: Radiosonde Tracking</p></td>
-<td><p>Provides reference material relating to radiosondes and steps for tracking and posting to Sondehub.org</p></td>
-</tr>
-<tr class="row-odd"><td><p>Lesson 6: RFID</p></td>
-<td><p>Contains extensive details into RFID, NFC, readers, antennas, modules, development kits, tags, and standards. Example Proxmark3 commands are included as well as for other RFID software.</p></td>
-</tr>
-<tr class="row-even"><td><p>Lesson 7: Data Types</p></td>
-<td><p>Describes data type definitions for GNU Radio and Python.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Lesson 8: Custom GNU Radio Blocks</p></td>
-<td><p>Provides background into creating Custom GNU Radio blocks with example commands and code snippets. Needs to be updated for newer GNU Radio versions.</p></td>
-</tr>
-<tr class="row-even"><td><p>Lesson 9: TPMS</p></td>
-<td><p>Contains reference material and example software programs for receiving and transmitting TPMS messages.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Lesson 10: Ham Radio Exams</p></td>
-<td><p>Summarizes the minimum actions needs to take an exam for a license in the United States.</p></td>
-</tr>
-<tr class="row-even"><td><p>Lesson 11: Wi-Fi Tools</p></td>
-<td><p>Provides example commands for several common Wi-Fi software tools.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Lesson 12:</p></td>
-<td><p>Shows an example of creating a bootable USB image of a Linux environment to isolate FISSURE for classroom activities or similar events.</p></td>
-</tr>
-<tr class="row-even"><td><p>PySDR</p></td>
-<td><p>The go-to guide for SDR and DSP using Python.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Software Defined Radio with HackRF</p></td>
-<td><p>Practical videos for a good introduction to software-defined radio.</p></td>
-</tr>
-<tr class="row-even"><td><p>GNU Radio Tutorials</p></td>
-<td><p>Official location for GNU Radio tutorials.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Programming Software Defined Radio w/GNU Radio</p></td>
-<td><p>Presentation video by Bastian Bloessl towards the end.</p></td>
-</tr>
-<tr class="row-even"><td><p>Learn SDR</p></td>
-<td><p>Harvey Mudd College videos on several topics.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Complex To Real</p></td>
-<td><p>Tutorials on digital communications engineering.</p></td>
-</tr>
-<tr class="row-even"><td><p>cemaxecuter YouTube</p></td>
-<td><p>A video for everything featuring software on DragonOS.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Iceman YouTube</p></td>
-<td><p>Videos on RFID and Proxmark3.</p></td>
-</tr>
-<tr class="row-even"><td><p>Hideo Okawara’s Mixed Signal Lecture Series</p></td>
-<td><p>Contains several files with code examples on many DSP topics.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="standalone-flow-graphs">
-<h3>Standalone Flow Graphs<a class="headerlink" href="#standalone-flow-graphs" title="Link to this heading">¶</a></h3>
-<p>Standalone flow graph menu items are commonly used GNU Radio flow graphs that are not accessed anywhere else within the FISSURE Dashboard. These files can be edited and retain their previous states without impacting any of the FISSURE operations. The flow graphs are contained in the <code class="docutils literal notranslate"><span class="pre">./Flow</span> <span class="pre">Graph</span> <span class="pre">Library/maint-3.10/Standalone</span> <span class="pre">Flow</span> <span class="pre">Graphs</span></code> folder. New items can be added by editing the menu in QtDesigner and connecting the menu object to a new slot.</p>
-</section>
-<section id="tools">
-<h3>Tools<a class="headerlink" href="#tools" title="Link to this heading">¶</a></h3>
-<p>The Tools menu contains software, reference material, calculators, maps, and links across many technical areas. These menu items are intended to be a list of commonly used tools that support FISSURE-related topics. Many of the tools will open a terminal and provide an example command for the operator to edit and adjust to their needs.</p>
-</section>
-<section id="options">
-<h3>Options<a class="headerlink" href="#options" title="Link to this heading">¶</a></h3>
-<p>The Options menu contains items for configuring FISSURE. The “All Options” menu item opens a list of active settings that are spawned from <code class="docutils literal notranslate"><span class="pre">./YAML/User</span> <span class="pre">Configs/default.yaml</span></code> or <code class="docutils literal notranslate"><span class="pre">./YAML/fissure_config.yaml</span></code> on startup (<em>default.yaml</em> if remember configuration is off). Applying the changed settings in this window will update the local settings dictionaries used by the FISSURE components. The “Load Configuration” item is designed to import a YAML file with custom values but following the same format as <em>default.yaml</em>. The “Save Configuration” item will save the settings to a YAML file. The “Remember Configuration” item will save the settings to <em>fissure_config.yaml</em> on exit and recall those values on startup. The “Auto Connect HIPRFISR” will automatically start the HIPRFISR, TSI, and PD components on the local computer. This is the most common way to configure FISSURE. The HIPRFISR has the potential to be run on a separate network address to someday support new types of connections.</p>
-</section>
-<section id="view">
-<h3>View<a class="headerlink" href="#view" title="Link to this heading">¶</a></h3>
-<p>The View menu contains options to toggle the stylesheets in support of light, dark, and custom modes. The “Random” option exists for inspiration. The “Custom Mode” item will open a dialog that allows the user to change individual colors defined in the stylesheets. The “Autofill” options will display what the default values are for the light and dark modes to make adjustments easier.</p>
-</section>
-</section>
-<section id="automation-tab">
-<h2>Automation Tab<a class="headerlink" href="#automation-tab" title="Link to this heading">¶</a></h2>
-<ol class="arabic simple">
-<li><p>Select Automation Mode</p></li>
-</ol>
-<section id="manual">
-<h3>Manual<a class="headerlink" href="#manual" title="Link to this heading">¶</a></h3>
-<p>User confirms all phases and can edit parameters</p>
-</section>
-<section id="discovery-disabled">
-<h3>Discovery (Disabled)<a class="headerlink" href="#discovery-disabled" title="Link to this heading">¶</a></h3>
-<p>Mostly automated, system chooses which signals to target and process</p>
-</section>
-<section id="target-disabled">
-<h3>Target (Disabled)<a class="headerlink" href="#target-disabled" title="Link to this heading">¶</a></h3>
-<p>User-defined specifications, only pursue targets fitting certain criteria</p>
-<ol class="arabic simple">
-<li><p>Select target protocol</p></li>
-<li><p>Configure SOI auto-select criteria (optional)</p></li>
-<li><p>Lock search band (optional)</p></li>
-<li><p>Check RF hardware connections</p></li>
-<li><p>Click Start</p></li>
-</ol>
-</section>
-<section id="custom-disabled">
-<h3>Custom (Disabled)<a class="headerlink" href="#custom-disabled" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>User creates any combination of settings</p></li>
-</ol>
-</section>
-</section>
-<section id="tsi-tab">
-<h2>TSI Tab<a class="headerlink" href="#tsi-tab" title="Link to this heading">¶</a></h2>
-<section id="detector-sweep">
-<h3>Detector/Sweep<a class="headerlink" href="#detector-sweep" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Click Start</p></li>
-<li><p>Add search bands to table</p></li>
-<li><p>Adjust Advanced Settings</p></li>
-<li><p>Click Update TSI Configuration</p></li>
-<li><p>Blacklist frequency ranges</p></li>
-<li><p>View detected signals</p></li>
-<li><p>Search signals by frequency in library</p></li>
-</ol>
-</section>
-<section id="conditioner-future">
-<h3>Conditioner (Future)<a class="headerlink" href="#conditioner-future" title="Link to this heading">¶</a></h3>
-<p>Tune, filter, separate, record, isolate</p>
-</section>
-<section id="feature-extractor-future">
-<h3>Feature Extractor (Future)<a class="headerlink" href="#feature-extractor-future" title="Link to this heading">¶</a></h3>
-<p>Select AI/ML technique, acquire feature set</p>
-</section>
-<section id="classifier-future">
-<h3>Classifier (Future)<a class="headerlink" href="#classifier-future" title="Link to this heading">¶</a></h3>
-<p>Choose AI/ML models, classify protocols/emitters, compare results</p>
-</section>
-</section>
-<section id="pd-tab">
-<h2>PD Tab<a class="headerlink" href="#pd-tab" title="Link to this heading">¶</a></h2>
-<section id="status">
-<h3>Status<a class="headerlink" href="#status" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Start Protocol Discovery (PD)</p></li>
-</ol>
-</section>
-<section id="demodulation">
-<h3>Demodulation<a class="headerlink" href="#demodulation" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Search library for flow graphs</p></li>
-<li><p>Start demodulation flow graph</p></li>
-</ol>
-</section>
-<section id="bit-slicing">
-<h3>Bit Slicing<a class="headerlink" href="#bit-slicing" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Search for preambles</p></li>
-<li><p>Slice buffer by preamble</p></li>
-<li><p>Determine field delineations</p></li>
-</ol>
-</section>
-<section id="data-viewer">
-<h3>Data Viewer<a class="headerlink" href="#data-viewer" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Enter binary or hex data, perform binary operations</p></li>
-<li><p>Fill Protocol Matching table, apply against protocols in library</p></li>
-<li><p>Manually send hex data to PD buffer for analysis</p></li>
-</ol>
-</section>
-<section id="dissectors">
-<h3>Dissectors<a class="headerlink" href="#dissectors" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Create Lua sissectors for new packet types</p></li>
-<li><p>Follow lesson on Lua dissectors</p></li>
-<li><p>Click Update Wireshark to copy all FISSURE dissectors to Wireshark folder</p></li>
-</ol>
-</section>
-<section id="sniffer">
-<h3>Sniffer<a class="headerlink" href="#sniffer" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Start demodulation flow graph with sniffer sink</p></li>
-<li><p>Launch sniffer flow graph created for packet type</p></li>
-<li><p>Manually send data to sniffer port</p></li>
-</ol>
-</section>
-<section id="crc-calculator">
-<h3>CRC Calculator<a class="headerlink" href="#crc-calculator" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Enter hex, select configuration, calculate CRC</p></li>
-<li><p>Enter two messages with known CRCs, find polynomial</p></li>
-</ol>
-</section>
-</section>
-<section id="attack-tab">
-<h2>Attack Tab<a class="headerlink" href="#attack-tab" title="Link to this heading">¶</a></h2>
-<section id="single-stage">
-<h3>Single-Stage<a class="headerlink" href="#single-stage" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Select protocol, modulation type, hardware combination</p></li>
-<li><p>Double-click attack in tree widget</p></li>
-<li><p>Configure attack variables</p></li>
-<li><p>Start Attack</p></li>
-<li><p>Apply changes while running flow graphs</p></li>
-</ol>
-</section>
-<section id="multi-stage">
-<h3>Multi-Stage<a class="headerlink" href="#multi-stage" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Double-click attack in tree widget or click Add button</p></li>
-<li><p>Adjust durations and reorder attacks</p></li>
-<li><p>Click Generate</p></li>
-<li><p>Adjust variables, Save, Load, select Repeat</p></li>
-<li><p>Click Start</p></li>
-</ol>
-</section>
-<section id="fuzzing-fields">
-<h3>Fuzzing (Fields)<a class="headerlink" href="#fuzzing-fields" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Choose fuzzing Fields attack (if available)</p></li>
-<li><p>Choose protocol subcategory</p></li>
-<li><p>Check fields, select type, enter limits</p></li>
-<li><p>Start Attack</p></li>
-</ol>
-</section>
-<section id="fuzzing-variables">
-<h3>Fuzzing (Variables)<a class="headerlink" href="#fuzzing-variables" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Choose fuzzing Variables attack</p></li>
-<li><p>Load flow graph</p></li>
-<li><p>Select variable</p></li>
-<li><p>Start Attack</p></li>
-</ol>
-</section>
-<section id="history">
-<h3>History<a class="headerlink" href="#history" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>View attack history, delete rows</p></li>
-</ol>
-</section>
-<section id="packet-crafter">
-<h3>Packet Crafter<a class="headerlink" href="#packet-crafter" title="Link to this heading">¶</a></h3>
-<p><strong>Packet Editor</strong></p>
-<ol class="arabic simple">
-<li><p>Select protocol and packet type</p></li>
-<li><p>Edit field values</p></li>
-<li><p>Calculate CRC (when applicable)</p></li>
-<li><p>Assemble message</p></li>
-<li><p>Construct packet sequence</p></li>
-<li><p>Save sequence to file</p></li>
-</ol>
-<p><strong>Scapy</strong></p>
-<ol class="arabic simple">
-<li><p>Put wireless interface in monitor mode</p></li>
-<li><p>Select 802.11x and packet type</p></li>
-<li><p>Edit field values</p></li>
-<li><p>Click Load Data</p></li>
-<li><p>Click Refresh, enter interval, choose interface</p></li>
-<li><p>Click Start</p></li>
-</ol>
-</section>
-</section>
-<section id="iq-data-tab">
-<h2>IQ Data Tab<a class="headerlink" href="#iq-data-tab" title="Link to this heading">¶</a></h2>
-<section id="record">
-<h3>Record<a class="headerlink" href="#record" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Assign device to IQ hardware button</p></li>
-<li><p>Adjust settings in reference to applicable GNU Radio sinks</p></li>
-<li><p>Record signals to IQ file(s)</p></li>
-</ol>
-</section>
-<section id="playback">
-<h3>Playback<a class="headerlink" href="#playback" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Configure settings or copy Record settings</p></li>
-<li><p>Click Play</p></li>
-</ol>
-</section>
-<section id="inspection">
-<h3>Inspection<a class="headerlink" href="#inspection" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Double-click flow graph or click Load, Start</p></li>
-<li><p>Adjust variables in GUI</p></li>
-</ol>
-</section>
-<section id="crop">
-<h3>Crop<a class="headerlink" href="#crop" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Double-click IQ file in Viewer</p></li>
-<li><p>Enter name for cropped IQ file</p></li>
-<li><p>Adjust Start/End samples in Viewer</p></li>
-<li><p>Click Crop</p></li>
-</ol>
-</section>
-<section id="convert">
-<h3>Convert<a class="headerlink" href="#convert" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Choose input file, name output file</p></li>
-<li><p>Select file types</p></li>
-<li><p>Click Convert</p></li>
-</ol>
-</section>
-<section id="append">
-<h3>Append<a class="headerlink" href="#append" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Choose/enter file 1, file 2, output file</p></li>
-<li><p>Check Null to append samples to the front or end</p></li>
-<li><p>Click Append</p></li>
-</ol>
-</section>
-<section id="transfer">
-<h3>Transfer<a class="headerlink" href="#transfer" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Copy folders or files to new locations</p></li>
-</ol>
-</section>
-<section id="timeslot">
-<h3>Timeslot<a class="headerlink" href="#timeslot" title="Link to this heading">¶</a></h3>
-<p>Makes copies of a message at regular intervals</p>
-<ol class="arabic simple">
-<li><p>Choose input file with zeros before and after signal</p></li>
-<li><p>Adjust sample rate, period, and number of copies</p></li>
-<li><p>Click Pad Data</p></li>
-</ol>
-</section>
-<section id="overlap">
-<h3>Overlap<a class="headerlink" href="#overlap" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Plot data, store data, shift data, add data together</p></li>
-</ol>
-</section>
-<section id="resample">
-<h3>Resample<a class="headerlink" href="#resample" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Select input file, specify output file, choose rates, resample</p></li>
-</ol>
-</section>
-<section id="ofdm">
-<h3>OFDM<a class="headerlink" href="#ofdm" title="Link to this heading">¶</a></h3>
-<p>Experimental</p>
-</section>
-<section id="normalize">
-<h3>Normalize<a class="headerlink" href="#normalize" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Select input file, speciy output file, choose min/max, normalize</p></li>
-</ol>
-</section>
-<section id="viewer">
-<h3>Viewer<a class="headerlink" href="#viewer" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Choose data folder</p></li>
-<li><p>Double-click/Load File to read data</p></li>
-<li><p>Plot All, plot range, click End to detect last sample</p></li>
-<li><p>Use toolbar to zoom, pan, save</p></li>
-<li><p>Click Cursor, select two points on plot, Get Range</p></li>
-<li><p>Use functions and analysis buttons</p></li>
-<li><p>Click gear icon to adjust options</p></li>
-</ol>
-</section>
-</section>
-<section id="archive-tab">
-<h2>Archive Tab<a class="headerlink" href="#archive-tab" title="Link to this heading">¶</a></h2>
-<section id="download">
-<h3>Download<a class="headerlink" href="#download" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Select row in Online Archive table</p></li>
-<li><p>Click Download</p></li>
-<li><p>Plot or delete</p></li>
-</ol>
-</section>
-<section id="replay">
-<h3>Replay<a class="headerlink" href="#replay" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Double-click downloaded file or press Add button</p></li>
-<li><p>Build and configure playlist</p></li>
-<li><p>Check Repeat, click Start</p></li>
-</ol>
-</section>
-</section>
-<section id="sensor-nodes-tab">
-<h2>Sensor Nodes Tab<a class="headerlink" href="#sensor-nodes-tab" title="Link to this heading">¶</a></h2>
-<p>The Dashboard Sensor Nodes tab contains operations for the active sensor node (right-click). These operations include building autorun playlists and file navigation for computers running the sensor nodes.</p>
-<section id="autorun">
-<h3>Autorun<a class="headerlink" href="#autorun" title="Link to this heading">¶</a></h3>
-<img alt="../_images/autorun1.png" src="../_images/autorun1.png" />
-<p><strong>Description</strong></p>
-<p>The Autorun tab is used to build, view, transfer, and initiate autorun playlists on the actively selected sensor node. The autorun feature consists of executing a playlist comprised of single-stage and multi-stage attack scripts. Each item is run simultaneously in their own thread to take advantage of more than one radio peripheral connected to the sensor node at a time. The sensor node has the option to run these playlists without interaction from the FISSURE Dashboard if the “autorun” field is set in the sensor node configuration <cite>default.yaml</cite> file.</p>
-<p><strong>Adding, Removing, Viewing Items</strong></p>
-<p>Playlist items can be added through the Single-Stage and Multi-Stage attack tabs. For Single-Stage attacks, load the attack by double-clicking the Attack Template and fill out the variable values for the attack. Click the “Add to Autorun” button to copy the attack details over to the playlist table. For Multi-Stage attacks, add the attacks and click “Generate” as normal. Click the “Add to Autorun” button to copy the multi-stage attack details over to the playlist table.</p>
-<p>To remove a playlist item, select a row and click the “Remove” button. To view a playlist item as a single-stage or multi-stage attack, click the “View” button. Attack details cannot be edited in the playlist table.</p>
-<p><strong>Configuration</strong></p>
-<p>Playlists can have a delayed start time and date. Clicking the “Delay Start” checkbox will enable the feature. The playlist will execute immediately if unchecked. Each playlist item can have its own delayed start time if the “Delay” checkbox is checked. The value is ignored if unchecked. The timeout option for an item is used to stop the thread after so many seconds. Playlist items can finish before the timeout value depending on the nature of the script. Item threads will not repeat themselves unless the repeat option is set. A negative timeout value will cause an item to run indefinitely. The “Start” button will execute the contents of the table. Clicking the “Stop” button will end the playlist on the sensor node.</p>
-<p><strong>Import &amp; Export</strong></p>
-<p>The “Export” and “Import” buttons are used to save and load playlists. The export feature allows the user to save a playlist to a YAML file. This file can copied directly to a sensor node to replace the <cite>/Autorun_Playlists/default.yaml</cite> file used for the autorun feature. The import feature will populate the playlist table from an exported YAML file. The “Existing Playlists” combobox is used to recall local playlists saved on the Dashboard computer in the <cite>/Sensor Nodes/Autorun_Playlists/ folder</cite>.</p>
-<p><strong>Overwriting Default Playlist</strong></p>
-<p>The “Overwrite Default Playlist” button will transfer the contents of the table and overwrite the <cite>/Autorun_Playlists/default.yaml</cite> file located on the sensor node.</p>
-</section>
-<section id="file-navigation">
-<h3>File Navigation<a class="headerlink" href="#file-navigation" title="Link to this heading">¶</a></h3>
-<img alt="../_images/file_navigation1.png" src="../_images/file_navigation1.png" />
-<p><strong>Sensor Node</strong></p>
-<p>The “Sensor Node” frame displays file information inside folders on the the actively selected sensor node. The user can delete files or folders and download them to the Dashboard computer. Folders are compressed into a .zip file prior to the transfer.</p>
-<p><strong>Local</strong></p>
-<p>The “Local” frame is used to select where downloaded files will saved. The folder used for downloading is the value in the combobox and not a folder selected in the tree. Selected files in the tree can be deleted and unzipped. Certain file extensions such as .txt can be opened using the view button. Custom viewing capabilities will be added for more file extensions to do operations like signal plotting. Small files can be transferred over the network and saved to the currently selected sensor node folder in the combobox. Large files are not supported at this time.</p>
-</section>
-</section>
-<section id="library-tab">
-<h2>Library Tab<a class="headerlink" href="#library-tab" title="Link to this heading">¶</a></h2>
-<section id="browse">
-<h3>Browse<a class="headerlink" href="#browse" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Choose FISSURE YAML file</p></li>
-<li><p>Look at the contents</p></li>
-</ol>
-</section>
-<section id="gallery">
-<h3>Gallery<a class="headerlink" href="#gallery" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Select protocol</p></li>
-<li><p>Click through pictures</p></li>
-</ol>
-</section>
-<section id="search-library">
-<h3>Search Library<a class="headerlink" href="#search-library" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Enter information for signals of interest (SOIs)</p></li>
-<li><p>Enter data values for messages in library</p></li>
-<li><p>Choose the checkboxes to use during search</p></li>
-<li><p>Search Library</p></li>
-</ol>
-</section>
-<section id="remove">
-<h3>Remove<a class="headerlink" href="#remove" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Select Protocol</p></li>
-<li><p>Choose types to remove from library</p></li>
-<li><p>Click associated Remove button</p></li>
-</ol>
-</section>
-<section id="add">
-<h3>Add<a class="headerlink" href="#add" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Create new protocol</p></li>
-<li><p>Add modulation type, packet type, signal of interest, statistics, demodulation flow graph, and attacks to existing protocol</p></li>
-</ol>
-</section>
-</section>
-<section id="log-tab">
-<h2>Log Tab<a class="headerlink" href="#log-tab" title="Link to this heading">¶</a></h2>
-<section id="system-log">
-<h3>System Log<a class="headerlink" href="#system-log" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Filter messages to view from log, click Refresh</p></li>
-</ol>
-</section>
-<section id="session-notes">
-<h3>Session Notes<a class="headerlink" href="#session-notes" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Make notes and save attack history, system log, and session notes</p></li>
-</ol>
-</section>
-</section>
-<section id="status-bar">
-<h2>Status Bar<a class="headerlink" href="#status-bar" title="Link to this heading">¶</a></h2>
-</section>
-<section id="triggers">
-<h2>Triggers<a class="headerlink" href="#triggers" title="Link to this heading">¶</a></h2>
-<section id="configuration">
-<h3>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h3>
-<p>Triggers are scripts that loop indefinitely until a condition is statisfied and are used to delay the start of transmission of electromagnetic effects for single-stage attacks, multi-stage attacks, archive replay, and autorun playlists. In each of those tabs a “Triggers” section can be found as shown below for the Single-Stage attack tab.</p>
-<img alt="../_images/trigger2.png" src="../_images/trigger2.png" />
-<p>Clicking the “Edit” button will open the following dialog for selecting and configuring triggers.</p>
-<img alt="../_images/trigger1.png" src="../_images/trigger1.png" />
-<p>Choose the category and trigger from the comboboxes. Enter values into the user interface widgets specific to the trigger. Click “Add” to select a trigger. Multiple triggers can be selected and will be run simultaneously. Once the first trigger is complete, the remaining triggers will end and the subsequent action will be executed. Select a trigger from the table and click “Remove” to delete it. Click “OK” to save the triggers.</p>
-</section>
-<section id="trigger-list">
-<h3>Trigger List<a class="headerlink" href="#trigger-list" title="Link to this heading">¶</a></h3>
-<p>The following is a list of triggers integrated into FISSURE. To create new triggers refer to <a class="reference internal" href="development.html#creating-triggers"><span class="std std-ref">Creating Triggers</span></a>.</p>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 17.6%" />
-<col style="width: 17.6%" />
-<col style="width: 17.6%" />
-<col style="width: 17.6%" />
-<col style="width: 29.4%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Category</p></th>
-<th class="head"><p>Trigger Name</p></th>
-<th class="head"><p>Script Name</p></th>
-<th class="head"><p>Hardware/Requirements</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Acoustic</p></td>
-<td><p>Sound Threshold</p></td>
-<td><p>sound_threshold.py</p></td>
-<td><p>Microphone</p></td>
-<td><p>Activates once a custom audio threshold is reached on the active computer microphone</p></td>
-</tr>
-<tr class="row-odd"><td><p>Environmental</p></td>
-<td><p>Sunrise/Sunset</p></td>
-<td><p>sunrise_sunset.py</p></td>
-<td><p>Internet Connection</p></td>
-<td><p>Checks for sunrise and sunset time using “%S” and “%s” returns from wttr.in</p></td>
-</tr>
-<tr class="row-even"><td><p>Environmental</p></td>
-<td><p>Temperature</p></td>
-<td><p>temperature.py</p></td>
-<td><p>Internet Connection</p></td>
-<td><p>Compares the temperature in a location to a value using wttr.in</p></td>
-</tr>
-<tr class="row-odd"><td><p>Environmental</p></td>
-<td><p>Weather</p></td>
-<td><p>weather.py</p></td>
-<td><p>Internet Connection</p></td>
-<td><p>Checks for rain, snow/sleet, clear, cloudy/fog in a city using keywords found in the “%C” returns from wttr.in</p></td>
-</tr>
-<tr class="row-even"><td><p>Environmental</p></td>
-<td><p>Wind</p></td>
-<td><p>wind.py</p></td>
-<td><p>Internet Connection</p></td>
-<td><p>Checks for wind speeds above a threshold using “%w” returns from wttr.in</p></td>
-</tr>
-<tr class="row-odd"><td><p>Filesystem</p></td>
-<td><p>File Modified</p></td>
-<td><p>file_modified.py</p></td>
-<td><p>None</p></td>
-<td><p>Waits for a file to be modified</p></td>
-</tr>
-<tr class="row-even"><td><p>Filesystem</p></td>
-<td><p>Folder Modified</p></td>
-<td><p>folder_modified.py</p></td>
-<td><p>None</p></td>
-<td><p>Waits for a folder to change the number of files it contains</p></td>
-</tr>
-<tr class="row-odd"><td><p>Networking</p></td>
-<td><p>Webserver Curl</p></td>
-<td><p>webserver_curl.py</p></td>
-<td><p>Network Connection</p></td>
-<td><p>Creates a local webserver that listens for a <cite>curl http://&lt;ip_address&gt;:&lt;port&gt;</cite> command to exit</p></td>
-</tr>
-<tr class="row-even"><td><p>RF</p></td>
-<td><p>Cellular Tower</p></td>
-<td><p>cellular_tower.py</p></td>
-<td><p>RTL2832U</p></td>
-<td><p>Continuously runs “CellSearch” at a specific frequency to find a matching PCI/cell ID for a site</p></td>
-</tr>
-<tr class="row-odd"><td><p>RF</p></td>
-<td><p>Detect SSID</p></td>
-<td><p>detect_ssid.py</p></td>
-<td><p>WLAN Interface (Managed Mode)</p></td>
-<td><p>Looks for a matching SSID name using iwlist for a provided interface</p></td>
-</tr>
-<tr class="row-even"><td><p>RF</p></td>
-<td><p>GPS Line</p></td>
-<td><p>gps_line.py</p></td>
-<td><p>GPS Receiver</p></td>
-<td><p>Checks if current GPS coordinates have crossed either a latitude or longitude threshold (N-S/E-W line)</p></td>
-</tr>
-<tr class="row-odd"><td><p>RF</p></td>
-<td><p>GPS Point</p></td>
-<td><p>gps_point.py</p></td>
-<td><p>GPS Receiver</p></td>
-<td><p>Checks current GPS coordinates until they are a specified distance from a point</p></td>
-</tr>
-<tr class="row-even"><td><p>RF</p></td>
-<td><p>Plane Spotting</p></td>
-<td><p>plane_spotting.py</p></td>
-<td><p>RTL2832U</p></td>
-<td><p>Looks for an ICAO in dump1090 stdout from an RTL dongle</p></td>
-</tr>
-<tr class="row-odd"><td><p>RF</p></td>
-<td><p>Power Threshold</p></td>
-<td><p>power_threshold.py</p></td>
-<td><p>USRP B2x0</p></td>
-<td><p>Looks for a signal above a power threshold at a specified frequency. Reuses the TSI fixed detector flow graphs without the GUI.</p></td>
-</tr>
-<tr class="row-even"><td><p>RF</p></td>
-<td><p>RDS Keyword</p></td>
-<td><p>rds_keyword.py</p></td>
-<td><p>USRP B2x0</p></td>
-<td><p>Looks for a keyword in the RDS printed from gr-rds for a radio station</p></td>
-</tr>
-<tr class="row-odd"><td><p>RF</p></td>
-<td><p>X10 Demod</p></td>
-<td><p>x10_demod.py</p></td>
-<td><p>USRP B2x0</p></td>
-<td><p>Demodulates X10 signals for a USRP B210 and checks the flow graph stdout for matching text</p></td>
-</tr>
-<tr class="row-even"><td><p>Time</p></td>
-<td><p>Sensor Node Time</p></td>
-<td><p>sensor_node_time.py</p></td>
-<td><p>None</p></td>
-<td><p>Waits for date/time to elapse</p></td>
-</tr>
-<tr class="row-odd"><td><p>Time</p></td>
-<td><p>Timer</p></td>
-<td><p>timer.py</p></td>
-<td><p>None</p></td>
-<td><p>Waits for N seconds after trigger script start</p></td>
-</tr>
-<tr class="row-even"><td><p>Visual</p></td>
-<td><p>Motion Detector</p></td>
-<td><p>motion_detector.py</p></td>
-<td><p>Camera</p></td>
-<td><p>Checks for motion using the default camera</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="attack-list">
-<h2>Attack List<a class="headerlink" href="#attack-list" title="Link to this heading">¶</a></h2>
-<p>The following is a list of attacks in the FISSURE library and displayed in the Attack tab. Attacks are hardware dependent and may not be present for all hardware types. The developers welcome new scripts/flow graphs for converting existing attacks to the missing hardware types.</p>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 41.7%" />
-<col style="width: 58.3%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Attack Name</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>802.11x - ARP Poisoning</p></td>
-<td><p>Generates Scapy ARP messages that continuously cycle through the last octet of the source IP address.</p></td>
-</tr>
-<tr class="row-odd"><td><p>802.11x - Beacon Flood</p></td>
-<td><p>Generates Scapy beacons with unqiue MAC addresses that increase sequentially.</p></td>
-</tr>
-<tr class="row-even"><td><p>802.11x - Beacon Frame</p></td>
-<td><p>Generates the same Scapy beacon continuously.</p></td>
-</tr>
-<tr class="row-odd"><td><p>802.11x - CTS Frame</p></td>
-<td><p>Generates Scapy CTS frames.</p></td>
-</tr>
-<tr class="row-even"><td><p>802.11x - DIR-815 Exploit</p></td>
-<td><p>While in monitor mode, injects a command via SSDP to a vulnerable UPnP device. Same as “UDP to AP QoS” in Packet Crafter.</p></td>
-</tr>
-<tr class="row-odd"><td><p>802.11x - Deauthentication Frame</p></td>
-<td><p>Generates Scapy deauthentication frames with reason=7.</p></td>
-</tr>
-<tr class="row-even"><td><p>802.11x - ICMP</p></td>
-<td><p>Generates a Scapy ICMP packet and transmits it periodically.</p></td>
-</tr>
-<tr class="row-odd"><td><p>802.11x - LAND</p></td>
-<td><p>Transmits a Scapy TCP SYN spoofed packet where the source and destination IPs and ports are identical. This can cause the target to repeatedly send replies to itself and possibly lead to a crash. (Local Area Network Denial)</p></td>
-</tr>
-<tr class="row-even"><td><p>802.11x - Probe Request Frame</p></td>
-<td><p>Transmits a Scapy probe request on repeat.</p></td>
-</tr>
-<tr class="row-odd"><td><p>802.11x - Relay</p></td>
-<td><p>Relays Wifi signals from one frequency to another.</p></td>
-</tr>
-<tr class="row-even"><td><p>802.11x - SYN Flood</p></td>
-<td><p>Transmits Scapy TCP SYN messages with random source IP addresses to consume resources on the target.</p></td>
-</tr>
-<tr class="row-odd"><td><p>802.11x - Smurf</p></td>
-<td><p>Transmits Scapy ICMP request messages to all network hosts to make their responses overwhelm the target server.</p></td>
-</tr>
-<tr class="row-even"><td><p>802.11x - TP-Link Archer A7 Exploit</p></td>
-<td><p>While joined to the network, executes a command placed in a file on the device using a UDP exploit. Use quotes with spaces. Single-use, requires reboot.</p></td>
-</tr>
-<tr class="row-odd"><td><p>802.11x - TP-Link Archer A7 Reboot</p></td>
-<td><p>While joined to the network, executes a reboot command on the device using a single UDP message.</p></td>
-</tr>
-<tr class="row-even"><td><p>802.11x - UDP Hole Punch Server</p></td>
-<td><p>Responds to UDP messages containing the magic string. Observe the responses in Wireshark to map IP addresses and ports. See wifi_tx UDP Mapper.</p></td>
-</tr>
-<tr class="row-odd"><td><p>802.11x - UDP Replay PCAP</p></td>
-<td><p>Replays the UDP from a .pcap file with udpreplay while connected to a network.</p></td>
-</tr>
-<tr class="row-even"><td><p>802.11x - wifi_tx ARP Poisoning</p></td>
-<td><p>Generates ARP messages that continuously cycle through the last octet of the source IP address. Messages are placed in UDP data and sent to a wifi_tx.py UDP port.</p></td>
-</tr>
-<tr class="row-odd"><td><p>802.11x - wifi_tx Beacon</p></td>
-<td><p>Generates Beacon frames with a custom SSID and MAC address. Beacon data is sent to the wifi_tx.py UDP port which needs to be connected to the mac_in of the WiFi PHY Hier block.</p></td>
-</tr>
-<tr class="row-even"><td><p>802.11x - wifi_tx ICMP</p></td>
-<td><p>Generates ICMP messages. Messages are placed in UDP data and sent to a wifi_tx.py UDP port.</p></td>
-</tr>
-<tr class="row-odd"><td><p>802.11x - wifi_tx LAND</p></td>
-<td><p>Transmits a TCP SYN spoofed packet where the source and destination IPs and ports are identical. This can cause the target to repeatedly send replies to itself and possibly lead to a crash. Messages are placed in UDP data and sent to a wifi_tx.py UDP port.</p></td>
-</tr>
-<tr class="row-even"><td><p>802.11x - wifi_tx SYN Flood</p></td>
-<td><p>Generates TCP SYN messages with random source IP addresses to consume resources on the target. Messages are placed in UDP data and sent to a wifi_tx.py UDP port.</p></td>
-</tr>
-<tr class="row-odd"><td><p>802.11x - wifi_tx Smurf</p></td>
-<td><p>Transmits Scapy ICMP request messages to all network hosts to make their responses overwhelm the target server.</p></td>
-</tr>
-<tr class="row-even"><td><p>802.11x - wifi_tx UDP ARP Poisoning</p></td>
-<td><p>Generates UDP messages with different source addresses to fill up the target ARP table. Messages are placed in UDP data and sent to a wifi_tx.py UDP port.</p></td>
-</tr>
-<tr class="row-odd"><td><p>802.11x - wifi_tx UDP Crafter</p></td>
-<td><p>Generates UDP messages. Messages are placed in UDP data and sent to a wifi_tx.py UDP port.</p></td>
-</tr>
-<tr class="row-even"><td><p>802.11x - wifi_tx UDP Crafter QoS</p></td>
-<td><p>Generates UDP messages. Messages are placed in UDP data and sent to a wifi_tx.py UDP port.</p></td>
-</tr>
-<tr class="row-odd"><td><p>802.11x - wifi_tx UDP File</p></td>
-<td><p>Reads in bytes of data and puts it in a UDP payload. Messages are placed in UDP data and sent to a wifi_tx.py UDP port.</p></td>
-</tr>
-<tr class="row-even"><td><p>802.11x - wifi_tx UDP Mapper</p></td>
-<td><p>Transmits LLC/SNAP/IP/UDP data to wifi_tx with the server as the source to map a network for IP addresses and ports.</p></td>
-</tr>
-<tr class="row-odd"><td><p>802.11x - wifi_tx UDP PCAP</p></td>
-<td><p>Reads in a .pcap file, not .pcapng, and transmits UDP data line by line to a wifi_tx port with altered UDP addresses.</p></td>
-</tr>
-<tr class="row-even"><td><p>Bluetooth Classic - btrx</p></td>
-<td><p>Executes the btrx command for monitoring Bluetooth at a specified frequency and sample rate.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Bluetooth Low Energy - ble_dump</p></td>
-<td><p>Runs ble_dump.py and creates a pipe to Wireshark for dumping BLE packets.</p></td>
-</tr>
-<tr class="row-even"><td><p>Bluetooth Low Energy - btrx</p></td>
-<td><p>Executes the btrx command for monitoring Bluetooth at a specified frequency, gain, and sample rate.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Clapper Plus - Transmit</p></td>
-<td><p>Generates a signal that is similar to one of two buttons on a Clapper Plus remote control.</p></td>
-</tr>
-<tr class="row-even"><td><p>DECT - Audio Sink</p></td>
-<td><p>Plays DECT audio using gr-dect2 blocks.</p></td>
-</tr>
-<tr class="row-odd"><td><p>DECT - CW</p></td>
-<td><p>Jams DECT with a CW signal.</p></td>
-</tr>
-<tr class="row-even"><td><p>DECT - File Sink</p></td>
-<td><p>Records a DECT payload to a file.</p></td>
-</tr>
-<tr class="row-odd"><td><p>DECT - File Sink IQ</p></td>
-<td><p>Records DECT IQ signals captured through a power squelch to a file.</p></td>
-</tr>
-<tr class="row-even"><td><p>DECT - From File</p></td>
-<td><p>Modulates a previously-recorded DECT packet.</p></td>
-</tr>
-<tr class="row-odd"><td><p>DECT - Gaussian</p></td>
-<td><p>Jams DECT with a Gaussian noise source.</p></td>
-</tr>
-<tr class="row-even"><td><p>DECT - Simple Replay</p></td>
-<td><p>Relays a DECT signal to another frequency.</p></td>
-</tr>
-<tr class="row-odd"><td><p>DECT - Wireshark</p></td>
-<td><p>Captures DECT signals and pipes the messages to Wireshark.</p></td>
-</tr>
-<tr class="row-even"><td><p>DSRC - From File</p></td>
-<td><p>Sends raw binary data to wifi_tx UDP port.</p></td>
-</tr>
-<tr class="row-odd"><td><p>DSRC - wifi_tx Generator</p></td>
-<td><p>Generates DSRC messages using a coordinate file and a key file. Messages are sent to a wifi_tx UDP port.</p></td>
-</tr>
-<tr class="row-even"><td><p>Ethernet - DIR-815 Exploit</p></td>
-<td><p>While in monitor mode, injects a command via SSDP to a vulnerable UPnP device. Same as “UDP to AP QoS” in Packet Crafter.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Ethernet - MAC Flooding</p></td>
-<td><p>Floods the local network with random MAC addresses causing some switches to fail and potentially facilitate hub style sniffing.</p></td>
-</tr>
-<tr class="row-even"><td><p>Ethernet - TP-Link Archer A7 Exploit</p></td>
-<td><p>While joined to the network, executes a command placed in a file on the device using a UDP exploit. Use quotes with spaces. Single-use, requires reboot.</p></td>
-</tr>
-<tr class="row-odd"><td><p>FM Radio - Audio Sink</p></td>
-<td><p>Plays FM radio audio.</p></td>
-</tr>
-<tr class="row-even"><td><p>FM Radio - CW</p></td>
-<td><p>Jams FM radio stations with a CW signal.</p></td>
-</tr>
-<tr class="row-odd"><td><p>FM Radio - File Sink</p></td>
-<td><p>Records a set amount of FM data to a file while playing the audio.</p></td>
-</tr>
-<tr class="row-even"><td><p>FM Radio - From File</p></td>
-<td><p>Transmits FM data from a file on a loop.</p></td>
-</tr>
-<tr class="row-odd"><td><p>FM Radio - From Wav File</p></td>
-<td><p>Converts a .wav file to an FM signal.</p></td>
-</tr>
-<tr class="row-even"><td><p>FM Radio - Gaussian</p></td>
-<td><p>Jams FM with a Gaussian noise source.</p></td>
-</tr>
-<tr class="row-odd"><td><p>FM Radio - Simple Replay</p></td>
-<td><p>Relays filtered FM signals to another frequency.</p></td>
-</tr>
-<tr class="row-even"><td><p>Garage Door - Cycle</p></td>
-<td><p>Cycles through DIP switch combinations sequentially.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Garage Door - Transmit</p></td>
-<td><p>Simulates a remote control button press for one DIP switch value.</p></td>
-</tr>
-<tr class="row-even"><td><p>General - IQ Playback Repeat</p></td>
-<td><p>Replays an IQ file on repeat.</p></td>
-</tr>
-<tr class="row-odd"><td><p>General - IQ Playback Single</p></td>
-<td><p>Replays an IQ file once.</p></td>
-</tr>
-<tr class="row-even"><td><p>General - IQ Record</p></td>
-<td><p>Records an IQ file for a specified number of samples.</p></td>
-</tr>
-<tr class="row-odd"><td><p>General - IQ Record Squelch</p></td>
-<td><p>Records an IQ file for a specified number of samples following a power squelch.</p></td>
-</tr>
-<tr class="row-even"><td><p>General - Instantaneous Frequency</p></td>
-<td><p>Test attack for flow graphs with GUIs.</p></td>
-</tr>
-<tr class="row-odd"><td><p>General - OOK Transmit</p></td>
-<td><p>Generates custom on-off keying signals with repeating bursts at regular intervals.</p></td>
-</tr>
-<tr class="row-even"><td><p>General - Sleep</p></td>
-<td><p>Sleeps for a duration.</p></td>
-</tr>
-<tr class="row-odd"><td><p>HD Radio - Naughty String Injection</p></td>
-<td><p>Inject naughty strings into the artist or song title in HD Radio from a JSON file. Specify ‘title’ or ‘artist’ to direct the injection process.</p></td>
-</tr>
-<tr class="row-even"><td><p>Mode S - Dump1090 Interactive</p></td>
-<td><p>Runs dump1090 in interactive mode. Go to: <a class="reference external" href="http://127.0.0.1:8081">http://127.0.0.1:8081</a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Mode S - Dump1090 Raw File</p></td>
-<td><p>Executes the “./dump1090 –raw &gt; ascii_file.txt” command to save ASCII data (*8dc051daf82300020049b8c711c4) to a file.</p></td>
-</tr>
-<tr class="row-even"><td><p>Mode S - Dump1090 Raw Network</p></td>
-<td><p>Executes the “./dump1090 –raw | nc 127.0.0.1 55555” command to transfer ASCII data (*8dc051daf82300020049b8c711c4) over a network.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Mode S - Fields</p></td>
-<td><p>Flow graph for fuzzing fields in Mode S messages at a regular interval.</p></td>
-</tr>
-<tr class="row-even"><td><p>Mode S  - From File</p></td>
-<td><p>Transmits ADSB binary data supplied from a file.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Mode S - dump978 uat2text</p></td>
-<td><p>Executes the “rtl_sdr -d 0 -f 978000000 -s 2083334 -g 48 - | ./dump978 | ./uat2text” command to decode 978 MHz UAT messages into a readable format.</p></td>
-</tr>
-<tr class="row-even"><td><p>Mode S - gr-adsb Brief</p></td>
-<td><p>Prints formatted decoded ADSB data (gr-adsb) originating from an SDR (2 MS/s) to stdout with the brief option selected.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Mode S - gr-adsb To Webserver</p></td>
-<td><p>Forwards formatted decoded ADSB data (gr-adsb) originating from an SDR (2 MS/s) to a webserver (<a class="reference external" href="tcp://127.0.0.1:5001">tcp://127.0.0.1:5001</a>) over ZMQ.</p></td>
-</tr>
-<tr class="row-even"><td><p>Mode S - gr-adsb Verbose</p></td>
-<td><p>Prints formatted decoded ADSB data (gr-adsb) originating from an SDR (2 MS/s) to stdout with the verbose option selected.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Mode S - gr-adsb Webserver</p></td>
-<td><p>Forwards formatted decoded ADSB data (gr-adsb) originating from an IQ file to a webserver (<a class="reference external" href="tcp://127.0.0.1:5001">tcp://127.0.0.1:5001</a>) over ZMQ.</p></td>
-</tr>
-<tr class="row-even"><td><p>Morse Code - File</p></td>
-<td><p>Generates Morse Code for one user-provided message and writes the IQ samples to file. The audio will stop when the message is complete.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Morse Code - Transmit</p></td>
-<td><p>Generates Morse Code for one user-provided message and transmits the signal. The audio will stop when the message done transmitting.</p></td>
-</tr>
-<tr class="row-even"><td><p>RDS - Fields</p></td>
-<td><p>Flow graph for fuzzing fields in RDS messages at a regular interval.</p></td>
-</tr>
-<tr class="row-odd"><td><p>RDS - File Source</p></td>
-<td><p>Replays RDS data on repeat supplied from a file. No audio is added.</p></td>
-</tr>
-<tr class="row-even"><td><p>SimpliciTI - Access Point DoS</p></td>
-<td><p>Replays data that will create a denial of service at the access point.</p></td>
-</tr>
-<tr class="row-odd"><td><p>SimpliciTI - Add Node</p></td>
-<td><p>Replays data from an add node message.</p></td>
-</tr>
-<tr class="row-even"><td><p>SimpliciTI - CW</p></td>
-<td><p>Jams SimpliciTI with a CW signal.</p></td>
-</tr>
-<tr class="row-odd"><td><p>SimpliciTI - Fields</p></td>
-<td><p>Flow graph for fuzzing SimpliciTI message fields at a regular interval.</p></td>
-</tr>
-<tr class="row-even"><td><p>SimpliciTI - From File</p></td>
-<td><p>Replays message data supplied from a file.</p></td>
-</tr>
-<tr class="row-odd"><td><p>SimpliciTI - Gaussian</p></td>
-<td><p>Jams SimpliciTI with a Gaussian noise source.</p></td>
-</tr>
-<tr class="row-even"><td><p>SimpliciTI - Unlink Node</p></td>
-<td><p>Replays an unlink node message supplied from a file.</p></td>
-</tr>
-<tr class="row-odd"><td><p>TPMS - Receive</p></td>
-<td><p>Decodes TPMS signals (only one format) and prints the output.</p></td>
-</tr>
-<tr class="row-even"><td><p>TPMS - Transmit</p></td>
-<td><p>Transmits TPMS signals periodically.</p></td>
-</tr>
-<tr class="row-odd"><td><p>X10 - Decode</p></td>
-<td><p>Decodes X10 signals and prints the output.</p></td>
-</tr>
-<tr class="row-even"><td><p>X10 - Fields</p></td>
-<td><p>Flow graph for fuzzing X10 message fields at a regular interval.</p></td>
-</tr>
-<tr class="row-odd"><td><p>X10 - Off</p></td>
-<td><p>Transmits an off message for a RadioShack Plug’n power outlet switch.</p></td>
-</tr>
-<tr class="row-even"><td><p>X10 - On</p></td>
-<td><p>Transmits an on message for a RadioShack Plug’n power outlet switch.</p></td>
-</tr>
-<tr class="row-odd"><td><p>ZWAVE - Color List</p></td>
-<td><p>Cycles through a list of colors built into the message_generator_pdu block. Tested against a Monoprice Z-Wave Plus RGB Smart Bulb.</p></td>
-</tr>
-<tr class="row-even"><td><p>ZWAVE - Off</p></td>
-<td><p>Transmits an off message for a Monoprice Z-Wave Plus RGB Smart Bulb.</p></td>
-</tr>
-<tr class="row-odd"><td><p>ZWAVE - On</p></td>
-<td><p>Transmits an on message for a Monoprice Z-Wave Plus RGB Smart Bulb.</p></td>
-</tr>
-<tr class="row-even"><td><p>ZWAVE - Random Colors</p></td>
-<td><p>Randomly generates a new RGB value for each message. Tested against a Monoprice Z-Wave Plus RGB Smart Bulb.</p></td>
-</tr>
-<tr class="row-odd"><td><p>ZWAVE - Receive</p></td>
-<td><p>Decodes Z-Wave messages and prints the output. Tested against a Monoprice Z-Wave Plus RGB Smart Bulb.</p></td>
-</tr>
-<tr class="row-even"><td><p>ZWAVE - Transmit</p></td>
-<td><p>Transmits a Z-Wave message (default is a red light). Tested against a Monoprice Z-Wave Plus RGB Smart Bulb.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
+  <section id="user-guide">
+<h1>User Guide<a class="headerlink" href="#user-guide" title="Link to this heading"></a></h1>
+<p>The user guide explains the FISSURE Dashboard and how to use its workspaces.
+The available controls depend on the connected components, selected Sensor
+Node, plugin capabilities, hardware configuration, and input data.</p>
+<p>The Dashboard can connect to a local or remote HIPRFISR. Once connected,
+it provides a shared environment for working with distributed Sensor Nodes,
+Signals of Interest (SOIs), Targets, Detections, and managed Artifacts.</p>
+<p>Begin with Dashboard Controls for session and node configuration. The
+following workspace guides describe the purpose, controls, workflows, and
+outputs of individual features.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/dashboard_controls.html">Dashboard Controls</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/dashboard_controls.html#dashboard-session">Dashboard Session</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/dashboard_controls.html#top-bar">Top Bar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/dashboard_controls.html#selecting-a-sensor-node">Selecting a Sensor Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/dashboard_controls.html#configuring-a-sensor-node">Configuring a Sensor Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/dashboard_controls.html#menu-bar">Menu Bar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/dashboard_controls.html#workspace-navigation">Workspace Navigation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/dashboard_controls.html#dashboard-implementation-references">Dashboard Implementation References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/tactical.html">Tactical</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/tactical.html#tactical-map">Tactical Map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/tactical.html#node">Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/tactical.html#targets-overview">Targets Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/tactical.html#ecosystem">Ecosystem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/tactical.html#stopping-actions">Stopping Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/tactical.html#tactical-implementation-references">Tactical Implementation References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/signal_analysis/index.html">Signal Analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/signal_analysis/index.html#a-typical-investigation">A Typical Investigation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/targets_actions.html">Targets &amp; Actions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/targets_actions/targets.html">Targets Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/targets_actions/single_action.html">Single Action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/targets_actions/sequential_actions.html">Sequential Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/targets_actions/fuzzing.html">Fuzzing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/targets_actions/scapy.html">Scapy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/targets_actions/listening_posts.html">Listening Posts Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/sensor_nodes.html">Sensor Nodes Workspace</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/sensor_nodes/activity.html">Node Activity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/sensor_nodes/autorun.html">Autorun</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/sensor_nodes/file_navigation.html">File Navigation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/sensor_nodes/plugins.html">Node Plugin Management</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/library_workspace.html">Library Workspace</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/library/browse.html">Library Browse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/library/gallery.html">Gallery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/library/packet_crafter.html">Packet Crafter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/library/archive.html">Archive</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide/log.html">Log Workspace</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/log.html#reading-and-filtering">Reading and Filtering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/log.html#session-notes-and-export">Session Notes and Export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/log.html#log-implementation">Log Implementation</a></li>
+</ul>
+</li>
+</ul>
+</div>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="components.html" class="btn btn-neutral float-left" title="Components" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="development.html" class="btn btn-neutral float-right" title="Development" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="architecture/repository_structure.html" class="btn btn-neutral float-left" title="Repository Structure" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="user_guide/dashboard_controls.html" class="btn btn-neutral float-right" title="Dashboard Controls" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

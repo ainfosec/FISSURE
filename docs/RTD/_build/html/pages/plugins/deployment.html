@@ -1,0 +1,243 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plugin Deployment and Setup &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Developing a Plugin Capability" href="examples.html" />
+    <link rel="prev" title="Hardware and GNU Radio Code" href="hardware_flowgraphs.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="package_structure.html">Plugin Packaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="actions.html">Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operations.html">Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="framework_results.html">Framework Callbacks and Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware_flowgraphs.html">Hardware and GNU Radio Code</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Plugin Deployment and Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html">Developing a Plugin Capability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="catalog.html">Included Plugin Catalog</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+      <li class="breadcrumb-item active">Plugin Deployment and Setup</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/plugins/deployment.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="plugin-deployment-and-setup">
+<h1>Plugin Deployment and Setup<a class="headerlink" href="#plugin-deployment-and-setup" title="Link to this heading"></a></h1>
+<p>Plugins execute from the installed plugin directory on the Sensor Node.
+When the Hub and the node are different computers, transferring an
+Action request alone is not enough to provide the implementation.
+The framework supports separate package inventory, package deployment
+and external setup operations.</p>
+<section id="inventory-and-versioning">
+<h2>Inventory and Versioning<a class="headerlink" href="#inventory-and-versioning" title="Link to this heading"></a></h2>
+<p>The manifest reader in <code class="docutils literal notranslate"><span class="pre">fissure/utils/plugin.py</span></code> obtains the package
+name, manifest name, version, description, setup-hook presence,
+cleanup flag, required packages and applicable manifest errors.
+HIPRFISR and the selected IP Sensor Node independently report their
+installed package directories. The Dashboard combines those inventories
+into the Plugins tab.</p>
+<p>Keep the version updated when changes need to be distributed. Matching
+version strings and Ready setup status indicate package-management
+readiness, not comprehensive validation of the implementation. This
+is separate from whether a user-facing Action is compatible with a
+given radio and selected workflow.</p>
+</section>
+<section id="safe-package-deployment">
+<h2>Safe Package Deployment<a class="headerlink" href="#safe-package-deployment" title="Link to this heading"></a></h2>
+<p>Deployment through the Plugins tab requests Hub-to-node package
+transfer. The Hub assembles a ZIP, records its size and SHA-256 and
+coordinates transfer to the selected destination. The node stages and
+validates the package and installs it into its plugin directory.
+Package handling includes path validation, safe extraction and
+replacement handling with backup/restore on applicable errors.
+Symbolic links are not accepted in package creation/extraction.</p>
+<p>Package replacement and external setup are distinct stages. The
+package replacement helper does not itself install external shared
+system dependencies. The framework checks declared plugin dependencies;
+a package requiring plugins that are not deployed on the node fails
+deployment rather than silently copying their implementations.
+The applicable node-side lifecycle checks block package operations
+when active or dependent work would conflict.</p>
+<p>Plugin management is supported on online IP Sensor Nodes. A node that
+does not support this management path cannot be assumed to accept a
+package through the ordinary command channel. See
+<a class="reference internal" href="../user_guide/sensor_nodes/plugins.html"><span class="doc">Node Plugin Management</span></a> for the operator workflow.</p>
+</section>
+<section id="setup-hook-contract">
+<h2>Setup Hook Contract<a class="headerlink" href="#setup-hook-contract" title="Link to this heading"></a></h2>
+<p>A plugin’s <code class="docutils literal notranslate"><span class="pre">setup.py</span></code> can be executed with one of three operation
+arguments: <code class="docutils literal notranslate"><span class="pre">check</span></code>, <code class="docutils literal notranslate"><span class="pre">install</span></code>, or <code class="docutils literal notranslate"><span class="pre">cleanup</span></code>. The helper
+<code class="docutils literal notranslate"><span class="pre">run_plugin_setup</span></code> runs it as a subprocess on the deploying
+computer with the Python interpreter and a bounded wait, captures
+output and uses the exit status to report the setup result.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 23.0%" />
+<col style="width: 30.0%" />
+<col style="width: 47.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Hook</p></th>
+<th class="head"><p>Exit code</p></th>
+<th class="head"><p>Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>check</p></td>
+<td><p>0</p></td>
+<td><p>Ready</p></td>
+</tr>
+<tr class="row-odd"><td><p>check</p></td>
+<td><p>1</p></td>
+<td><p>Setup Required</p></td>
+</tr>
+<tr class="row-even"><td><p>check</p></td>
+<td><p>Other nonzero</p></td>
+<td><p>Setup Failed</p></td>
+</tr>
+<tr class="row-odd"><td><p>install</p></td>
+<td><p>0 / nonzero</p></td>
+<td><p>Successful setup / Setup Failed</p></td>
+</tr>
+<tr class="row-even"><td><p>cleanup</p></td>
+<td><p>0 / nonzero</p></td>
+<td><p>Successful plugin-owned cleanup / Cleanup Failed</p></td>
+</tr>
+</tbody>
+</table>
+<p>A package without an external setup hook is treated as not needing
+external setup by the setup helper. Several packages provide a no-op
+setup template, for example <code class="docutils literal notranslate"><span class="pre">Plugins/Base/setup.py</span></code>.</p>
+<p>Prefer a safe no-op setup hook until actual plugin-owned dependencies
+and installation requirements have been explicitly reviewed.
+Do not silently install packages, change driver/udev settings,
+modify global Python environments or provision host services merely
+because a plugin uses an external tool.</p>
+<p>If setup is required, make the check accurate and non-destructive;
+make install idempotent and limit it to the necessary plugin-owned
+resources. The <strong>Repair Setup</strong> control provides the framework route
+to rerun applicable installation/setup. Record errors clearly so
+an operator can distinguish an unready environment from an Action
+or algorithm problem.</p>
+</section>
+<section id="removal-and-dependency-safety">
+<h2>Removal and Dependency Safety<a class="headerlink" href="#removal-and-dependency-safety" title="Link to this heading"></a></h2>
+<p>Removing a plugin deletes the deployed package through the node’s
+package-management path. Optional cleanup must be explicitly
+enabled by the plugin manifest and supported by its setup hook.
+Never remove shared host dependencies merely because one plugin
+uses them, since other plugins or applications may depend on them.</p>
+<p>The Node callback checks for other deployed packages that declare
+the selected plugin in their <code class="docutils literal notranslate"><span class="pre">required_plugins</span></code> list and blocks
+removal in that case. Confirm the actual package and dependent
+workflow before removal.</p>
+<p>The relevant code is <code class="docutils literal notranslate"><span class="pre">fissure/utils/plugin.py</span></code> for package
+creation, staging, validation, deployment and setup;
+<code class="docutils literal notranslate"><span class="pre">fissure/callbacks/HiprFisrCallbacks.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">fissure/callbacks/SensorNodeCallbacks.py</span></code> for coordinated
+deployment; and <code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/SensorNodesPluginsTabSlots.py</span></code>
+for operator inventory and controls. Deploy only trusted packages:
+their code and setup hooks execute on the applicable host.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="hardware_flowgraphs.html" class="btn btn-neutral float-left" title="Hardware and GNU Radio Code" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="examples.html" class="btn btn-neutral float-right" title="Developing a Plugin Capability" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

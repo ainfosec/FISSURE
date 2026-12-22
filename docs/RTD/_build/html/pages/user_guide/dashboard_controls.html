@@ -1,0 +1,321 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Controls &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Tactical" href="tactical.html" />
+    <link rel="prev" title="User Guide" href="../operation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tactical.html">Tactical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal_analysis/index.html">Signal Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../operation.html">User Guide</a></li>
+      <li class="breadcrumb-item active">Dashboard Controls</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/user_guide/dashboard_controls.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="dashboard-controls">
+<h1>Dashboard Controls<a class="headerlink" href="#dashboard-controls" title="Link to this heading"></a></h1>
+<p>The Dashboard provides the main interface for connecting to the framework,
+selecting and configuring a Sensor Node, and navigating FISSURE’s workspaces.</p>
+<section id="dashboard-session">
+<h2>Dashboard Session<a class="headerlink" href="#dashboard-session" title="Link to this heading"></a></h2>
+<p>The status bar provides the connection controls for HIPRFISR. Depending on
+the configured startup behavior, the Dashboard can start a local session
+automatically or prompt for a session.</p>
+<ul class="simple">
+<li><p><strong>Local</strong> starts a HIPRFISR process on the same computer and connects the
+Dashboard to it.</p></li>
+<li><p><strong>Remote</strong> provides an address and protocol selection. TCP connections
+require the address and heartbeat/message ports of the running HIPRFISR.
+The dialog also supports an IPC connection to a local running server.</p></li>
+<li><p><strong>Connect</strong> attempts to establish the requested session.</p></li>
+<li><p><strong>Disconnect</strong> disconnects the Dashboard from the server.</p></li>
+<li><p><strong>Shut Down</strong> requests server shutdown; this is different from detaching
+the Dashboard from a running server.</p></li>
+</ul>
+<p>The main workspace controls depend on successful session initialization and
+retrieval of the Library cache. The status area indicates the connection
+state. A connection to HIPRFISR does not by itself indicate that any Sensor
+Node is connected.</p>
+<p>See <a class="reference internal" href="../installation.html"><span class="doc">Installation &amp; Getting Started</span></a> for deployment and startup, and
+<a class="reference internal" href="../architecture/communications.html"><span class="doc">Communications and Data Flow</span></a> for the transport architecture.</p>
+</section>
+<section id="top-bar">
+<h2>Top Bar<a class="headerlink" href="#top-bar" title="Link to this heading"></a></h2>
+<p>Three cards above the workspace tabs provide access to Sensor Node controls.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Control</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Launch Local Node</p></td>
+<td><p>Start a separate local Sensor Node process. When running, the
+control becomes Stop Local Node.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Select Sensor Node</p></td>
+<td><p>Open a list of nodes known to HIPRFISR and choose the node to use
+in selected-node-dependent Dashboard workflows.</p></td>
+</tr>
+<tr class="row-even"><td><p>Selected node card</p></td>
+<td><p>Display the selected node’s identity and address and open its
+configuration dialog.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Stopping the local node terminates its process and removes its corresponding
+registry entry. It does not shut down HIPRFISR.</p>
+<p>Choosing a node from the Tactical map or Ecosystem roster can display its
+details without changing the Dashboard-selected Sensor Node. Use the
+Tactical Node card’s selected-node control to establish that context.</p>
+</section>
+<section id="selecting-a-sensor-node">
+<h2>Selecting a Sensor Node<a class="headerlink" href="#selecting-a-sensor-node" title="Link to this heading"></a></h2>
+<p>The <strong>Select Sensor Node</strong> dialog lists nodes reported by the hub, including
+nickname, UUID, IP information, assigned ID, last seen time, and connection
+status.</p>
+<ol class="arabic simple">
+<li><p>Click <strong>Refresh</strong> when a connected node is not yet listed or information
+needs updating.</p></li>
+<li><p>Select the desired connected node.</p></li>
+<li><p>Click <strong>Select</strong> to request its current settings.</p></li>
+</ol>
+<p>Once the node returns its settings, the Dashboard establishes the selected
+node context and refreshes hardware-dependent controls. A disconnected
+node cannot establish a new selected-node context. If a previously selected
+node subsequently loses connectivity, its cached settings can remain
+available for display; this does not make that node available for execution.</p>
+<p>The Dashboard stores the selected node UID, address, and settings. Individual
+workspaces may also have their own selected records or execution context.</p>
+</section>
+<section id="configuring-a-sensor-node">
+<h2>Configuring a Sensor Node<a class="headerlink" href="#configuring-a-sensor-node" title="Link to this heading"></a></h2>
+<p>Click the selected node card to open the configuration dialog.</p>
+<p>The dialog displays node information, including nickname, location description,
+notes, and reported configuration. It provides access to Hardware, Local
+Actions, and Remote Actions areas.</p>
+<p>Hardware configuration is particularly important because many workflows use
+the node’s declared hardware configuration to discover suitable capabilities
+and populate hardware selection controls.</p>
+<section id="hardware-configuration">
+<h3>Hardware Configuration<a class="headerlink" href="#hardware-configuration" title="Link to this heading"></a></h3>
+<p>The Hardware area contains a scan-results table and a configured-hardware
+table. Hardware rows include hardware type, UID, name, serial number, network
+interface, IP address, daughterboard, notes, and category where applicable.</p>
+<p>To populate the configuration:</p>
+<ol class="arabic simple">
+<li><p>Use <strong>Auto Scan</strong> to request supported hardware scans.</p></li>
+<li><p>Inspect the scan results. <strong>Guess</strong> and <strong>Probe</strong> provide device-specific
+identification or additional information where supported.</p></li>
+<li><p>Add applicable results with <strong>Add Selected</strong> or <strong>Add All</strong>, or create
+an entry using <strong>Manual Entry</strong>.</p></li>
+<li><p>Review the configured-hardware rows and edit applicable fields. Specify a
+default SDR and Wi-Fi adapter where applicable.</p></li>
+<li><p>Click <strong>Apply</strong> to send the updated node settings and refresh
+hardware-dependent Dashboard controls.</p></li>
+</ol>
+<p>The configured-hardware table records the hardware available for selection;
+adding an entry does not install a driver or establish that a specific
+device works with every Action. The configuration serializer currently
+organizes SDR and Wi-Fi adapter entries with UIDs and category-specific
+defaults.</p>
+</section>
+<section id="node-diagnostics">
+<h3>Node Diagnostics<a class="headerlink" href="#node-diagnostics" title="Link to this heading"></a></h3>
+<p>Remote Actions provide supported IP-based node-management and diagnostic
+controls, including connectivity checks, GPS beacon control, system
+information, and network-interface information. The dialog also includes
+supported local-management controls.</p>
+<p>Availability depends on the selected node and communications configuration.
+Some actions change node state or require additional OS permissions.
+Use administrative controls only on systems you are authorized to manage.</p>
+</section>
+</section>
+<section id="menu-bar">
+<h2>Menu Bar<a class="headerlink" href="#menu-bar" title="Link to this heading"></a></h2>
+<p>The menu bar provides global configuration, reference materials, and access
+to installed software.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Menu</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>File</p></td>
+<td><p>Load or save configuration, remember configuration, and exit.</p></td>
+</tr>
+<tr class="row-odd"><td><p>View</p></td>
+<td><p>Configure color mode and interface scale factor.</p></td>
+</tr>
+<tr class="row-even"><td><p>Options</p></td>
+<td><p>Access the application’s global settings through All Options.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standalone</p></td>
+<td><p>Open supplied standalone software and flow graph examples.</p></td>
+</tr>
+<tr class="row-even"><td><p>Tools</p></td>
+<td><p>Access integrated third-party applications, terminal-based tools,
+receiver utilities, reference information, and web resources.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Lessons</p></td>
+<td><p>Open included educational materials.</p></td>
+</tr>
+<tr class="row-even"><td><p>Help</p></td>
+<td><p>Access framework help, reference material, and project resources.</p></td>
+</tr>
+<tr class="row-odd"><td><p>TAK</p></td>
+<td><p>Access supported TAK connection, server, and CoT-related workflows.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Menu entries that launch other software depend on the relevant installation,
+dependencies, hardware, and operating system. Not all of these entries are
+Sensor Node Actions: a menu-launched tool may execute on the Dashboard
+computer and have its own software interface.</p>
+</section>
+<section id="workspace-navigation">
+<h2>Workspace Navigation<a class="headerlink" href="#workspace-navigation" title="Link to this heading"></a></h2>
+<p>The six workspace tabs are Tactical, Signal Analysis, Targets &amp; Actions,
+Sensor Nodes, Library, and Log. Each exposes its own controls and
+uses the shared framework state where appropriate.</p>
+<p>Some controls are disabled until the required node, record, file, Action,
+or hardware is selected. When a workspace is unavailable, first check the
+Dashboard-to-HIPRFISR session and the relevant selected-node state.</p>
+</section>
+<section id="dashboard-implementation-references">
+<h2>Dashboard Implementation References<a class="headerlink" href="#dashboard-implementation-references" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">UI/FissureDashboard.ui</span></code> (main window and menus).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">UI/dashboard.ui</span></code> (Dashboard workspace and top bar definitions).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">UI/node_select.ui</span></code> and <code class="docutils literal notranslate"><span class="pre">UI/node_configure.ui</span></code> (node dialogs).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/StatusBarSlots.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">UI_Components/StatusBar.py</span></code> (session controls).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/TopBarSlots.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">NodeSelectSlots.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">NodeConfigureSlots.py</span></code> (node selection,
+local node process management, and configuration).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/UI_Components/NodeConfigureDialog.py</span></code>
+(configured hardware and node information).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/MenuBarSlots.py</span></code> (menu operations).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/callbacks/DashboardCallbacks.py</span></code> (settings and node-state
+responses).</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../operation.html" class="btn btn-neutral float-left" title="User Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tactical.html" class="btn btn-neutral float-right" title="Tactical" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

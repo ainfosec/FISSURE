@@ -1,0 +1,255 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Components &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Communications and Data Flow" href="communications.html" />
+    <link rel="prev" title="Framework Architecture" href="../components.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../components.html">Framework Architecture</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">System Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="communications.html">Communications and Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="information_model.html">Core Information Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="execution.html">Execution Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="artifacts.html">Artifact Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_database.html">Library and Database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repository_structure.html">Repository Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../components.html">Framework Architecture</a></li>
+      <li class="breadcrumb-item active">System Components</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/architecture/system_components.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="system-components">
+<h1>System Components<a class="headerlink" href="#system-components" title="Link to this heading"></a></h1>
+<section id="runtime-architecture">
+<h2>Runtime Architecture<a class="headerlink" href="#runtime-architecture" title="Link to this heading"></a></h2>
+<p>The primary components coordinate work without assuming that the Dashboard,
+HIPRFISR, and Sensor Nodes share a filesystem, hardware devices, or operating
+system installation.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Dashboard</span>
+   <span class="n">Frontend</span> <span class="o">/</span> <span class="n">Backend</span>
+            <span class="o">|</span>
+            <span class="o">|</span> <span class="n">Commands</span> <span class="ow">and</span> <span class="n">state</span>
+            <span class="o">|</span>
+<span class="n">HIPRFISR</span> <span class="p">(</span><span class="n">hub</span><span class="p">)</span> <span class="o">--------</span> <span class="n">PostgreSQL</span> <span class="n">Library</span>
+            <span class="o">|</span>  <span class="o">|-------</span> <span class="n">Listening</span> <span class="n">Posts</span>
+            <span class="o">|</span>  <span class="o">|-------</span> <span class="n">TAK</span> <span class="n">integration</span> <span class="p">(</span><span class="n">optional</span><span class="p">)</span>
+            <span class="o">|</span>  <span class="s1">&#39;------- Artifact routing and tracking</span>
+            <span class="o">|</span>
+            <span class="o">|</span> <span class="n">Commands</span><span class="p">,</span> <span class="n">observations</span><span class="p">,</span> <span class="n">node</span> <span class="n">state</span>
+            <span class="o">|</span>
+   <span class="o">+--------+--------+</span>
+   <span class="o">|</span>        <span class="o">|</span>        <span class="o">|</span>
+  <span class="n">Node</span> <span class="n">A</span>   <span class="n">Node</span> <span class="n">B</span>   <span class="n">Node</span> <span class="n">C</span>
+   <span class="o">|</span>
+   <span class="o">+--</span> <span class="n">Hardware</span> <span class="ow">and</span> <span class="n">external</span> <span class="n">tools</span>
+   <span class="o">+--</span> <span class="n">Plugins</span> <span class="o">/</span> <span class="n">Actions</span> <span class="o">/</span> <span class="n">Operations</span>
+   <span class="o">+--</span> <span class="n">GPS</span> <span class="o">/</span> <span class="n">position</span> <span class="ow">and</span> <span class="n">local</span> <span class="n">resources</span>
+   <span class="s1">&#39;-- Local Artifact storage</span>
+</pre></div>
+</div>
+<p>The Artifact binary transfer plane is separate from the command and heartbeat
+paths shown above. See <a class="reference internal" href="communications.html"><span class="doc">Communications and Data Flow</span></a> and <a class="reference internal" href="artifacts.html"><span class="doc">Artifact Management</span></a>.</p>
+</section>
+<section id="dashboard">
+<h2>Dashboard<a class="headerlink" href="#dashboard" title="Link to this heading"></a></h2>
+<p>The Dashboard is the PyQt5 user interface. It displays the operational
+environment, manages user selections, configures and initiates workflows,
+visualizes analytical results, and presents framework state.</p>
+<p>The Dashboard separates its user interface from communications:</p>
+<ul class="simple">
+<li><p>The frontend builds the application, connects signals to slots, manages
+dialogs and plots, and initializes workspace controls.</p></li>
+<li><p>Slot modules handle user interactions. These are organized by workspace or
+functional area.</p></li>
+<li><p>The backend handles the Dashboard’s network connection, heartbeat loop,
+outbound commands, incoming callbacks, and local server process management.</p></li>
+<li><p>Controllers handle specialized presentation and data retrieval, including
+SOI evidence, Target data, and Artifact downloads.</p></li>
+</ul>
+<p>Some analysis tools operate directly on local data in the Dashboard. Hardware
+and plugin execution intended for a Sensor Node is dispatched through the
+framework rather than assuming that the hardware is attached to the Dashboard
+computer.</p>
+<p>The Dashboard maintains UI state and presentation caches, which are distinct
+from HIPRFISR’s authoritative shared SOI, Target, and node records.</p>
+</section>
+<section id="hiprfisr">
+<h2>HIPRFISR<a class="headerlink" href="#hiprfisr" title="Link to this heading"></a></h2>
+<p>HIPRFISR is the central coordination component. It receives requests from the
+Dashboard, addresses the relevant Sensor Nodes, handles returned information,
+and distributes results and state to connected clients.</p>
+<p>Its responsibilities include:</p>
+<ul class="simple">
+<li><p>Managing the Sensor Node registry, logical node identities, connection
+information, and normalized heartbeat-derived state.</p></li>
+<li><p>Routing node commands, plugin queries, execution requests, and results.</p></li>
+<li><p>Maintaining cumulative SOI and Target records during operation.</p></li>
+<li><p>Coordinating Artifact manifest tracking and file transfer routing.</p></li>
+<li><p>Accessing the shared PostgreSQL Library and distributing its cache.</p></li>
+<li><p>Hosting and managing configured Listening Posts.</p></li>
+<li><p>Coordinating supported Target geolocation sessions and optional TAK integration.</p></li>
+</ul>
+<p>HIPRFISR starts its communication services and background tasks independently
+of the Dashboard when launched in remote/headless mode. In local GUI use, the
+Dashboard can start a local HIPRFISR process.</p>
+</section>
+<section id="sensor-nodes">
+<h2>Sensor Nodes<a class="headerlink" href="#sensor-nodes" title="Link to this heading"></a></h2>
+<p>A Sensor Node executes capabilities in the environment where the required
+hardware, software, and local data are available. It is responsible for:</p>
+<ul class="simple">
+<li><p>Maintaining a logical UUID and communicating its runtime state.</p></li>
+<li><p>Managing local hardware resources, position information, and software tools.</p></li>
+<li><p>Discovering installed plugins and responding to Action and schema queries.</p></li>
+<li><p>Executing plugin Operations, tracking individual instances, and handling
+lifecycle and stop requests.</p></li>
+<li><p>Creating and indexing managed Artifacts and notifying HIPRFISR of them.</p></li>
+<li><p>Running configured Autorun workflows.</p></li>
+</ul>
+<p>A local Sensor Node is still a separate runtime. The Dashboard’s Launch Local
+Node control starts a Sensor Node process. Remote Sensor Nodes must have the
+appropriate capabilities installed on their own computers.</p>
+<p>Support for a particular Action depends on installed plugins, their declared
+requirements, node configuration, and available hardware and software.</p>
+</section>
+<section id="listening-posts">
+<h2>Listening Posts<a class="headerlink" href="#listening-posts" title="Link to this heading"></a></h2>
+<p>Listening Posts are hub-hosted external-input integrations, not Sensor Node
+plugin Operations. HIPRFISR owns their saved definitions, runtime services,
+and autostart behavior.</p>
+<p>The runtime factory supports TCP/UDP, ZMQ SUB, Website Poller, Serial Port,
+Filesystem, MQTT, and Meshtastic Listening Posts. These are distinct from
+FISSURE’s command sockets or the Meshtastic Sensor Node transport.</p>
+<p>The Dashboard presents Listening Post configuration and activity under
+Targets &amp; Actions.</p>
+</section>
+<section id="tak-integration">
+<h2>TAK Integration<a class="headerlink" href="#tak-integration" title="Link to this heading"></a></h2>
+<p>HIPRFISR owns the primary TAK client and its connection lifecycle. Supported
+FISSURE data and events can be represented as Cursor on Target (CoT) messages
+for compatible external situational-awareness systems.</p>
+<p>The hub supports auto, manual, and disabled connection modes. Native FISSURE
+state is maintained and forwarded independently of TAK where applicable.
+A TAK Server is not required for the Dashboard to present native node,
+Target, or Detection information.</p>
+<p>External TAK clients are integrations rather than authoritative stores for
+FISSURE’s internal data model.</p>
+</section>
+<section id="component-source-files">
+<h2>Component Source Files<a class="headerlink" href="#component-source-files" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/__main__.py</span></code>, <code class="docutils literal notranslate"><span class="pre">Frontend.py</span></code>, <code class="docutils literal notranslate"><span class="pre">Backend.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Slots/</span></code> (Dashboard runtime and workspace interactions).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/TopBarSlots.py</span></code> (local Sensor Node process).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Server/__main__.py</span></code> and <code class="docutils literal notranslate"><span class="pre">HiprFisr.py</span></code> (hub startup and runtime).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Sensor_Node/SensorNode.py</span></code> (Sensor Node runtime).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/ListeningPosts/manager.py</span></code> and <code class="docutils literal notranslate"><span class="pre">factory.py</span></code> (Listening Post
+definitions, lifecycle, and transport implementations).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/utils/tak_messages.py</span></code> and <code class="docutils literal notranslate"><span class="pre">cot_utils.py</span></code> (TAK-related
+message handling and representation).</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../components.html" class="btn btn-neutral float-left" title="Framework Architecture" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="communications.html" class="btn btn-neutral float-right" title="Communications and Data Flow" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

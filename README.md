@@ -293,31 +293,71 @@ AIS has published several articles covering FISSURE development, demonstrations,
 
 ## Documentation
 
-<p align="center">
-  <a target="_blank" href="https://fissure.readthedocs.io/en/latest/">
-    <img src="docs/Icons/README/documentation_user_manual.png" alt="User Manual" width="110" height="110">
-  </a>
-  <a target="_blank" href="https://fissure.readthedocs.io/en/latest/pages/installation.html">
-    <img src="docs/Icons/README/documentation_installation.png" alt="Installation" width="110" height="110">
-  </a>
-  <a target="_blank" href="https://fissure.readthedocs.io/en/latest/pages/hardware.html">
-    <img src="docs/Icons/README/documentation_hardware.png" alt="Hardware" width="110" height="110">
-  </a>
-  <a target="_blank" href="https://fissure.readthedocs.io/en/latest/pages/components.html">
-    <img src="docs/Icons/README/documentation_components.png" alt="Components" width="110" height="110">
-  </a>
-  <a target="_blank" href="https://fissure.readthedocs.io/en/latest/pages/operation.html">
-    <img src="docs/Icons/README/documentation_operation.png" alt="Operation" width="110" height="110">
-  </a>
-  <a target="_blank" href="https://fissure.readthedocs.io/en/latest/pages/development.html">
-    <img src="docs/Icons/README/documentation_development.png" alt="Development" width="110" height="110">
-  </a>
-  <a target="_blank" href="https://fissure.readthedocs.io/en/latest/pages/about.html">
-    <img src="docs/Icons/README/documentation_credits.png" alt="About and Credits" width="110" height="110">
-  </a>
-</p>
+> [!NOTE]
+> **Documentation updated — December 2026.** Explore the expanded [FISSURE documentation](https://fissure.readthedocs.io/en/latest/), including detailed workflows, framework architecture, plugin development, hardware integrations, and implementation references for developers and AI assistants.
 
-- [FISSURE Documentation](https://fissure.readthedocs.io/en/latest/)
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <a href="https://fissure.readthedocs.io/en/latest/pages/introduction.html">
+        <img src="docs/Icons/README/documentation/introduction.png" width="88" height="88" alt=""><br>
+        <strong>Introduction</strong>
+      </a>
+      <br><sub>What FISSURE does</sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="https://fissure.readthedocs.io/en/latest/pages/installation.html">
+        <img src="docs/Icons/README/documentation/installation.png" width="88" height="88" alt=""><br>
+        <strong>Installation &amp; Getting Started</strong>
+      </a>
+      <br><sub>Set up and launch FISSURE</sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="https://fissure.readthedocs.io/en/latest/pages/components.html">
+        <img src="docs/Icons/README/documentation/architecture.png" width="88" height="88" alt=""><br>
+        <strong>Framework Architecture</strong>
+      </a>
+      <br><sub>Components and data flow</sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="https://fissure.readthedocs.io/en/latest/pages/operation.html">
+        <img src="docs/Icons/README/documentation/user_guide.png" width="88" height="88" alt=""><br>
+        <strong>Dashboard &amp; Workflows</strong>
+      </a>
+      <br><sub>Explore the operator interface</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="25%">
+      <a href="https://fissure.readthedocs.io/en/latest/pages/plugins.html">
+        <img src="docs/Icons/README/documentation/plugins.png" width="88" height="88" alt=""><br>
+        <strong>Plugins, Actions &amp; Operations</strong>
+      </a>
+      <br><sub>Discover and extend capabilities</sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="https://fissure.readthedocs.io/en/latest/pages/hardware.html">
+        <img src="docs/Icons/README/documentation/hardware.png" width="88" height="88" alt=""><br>
+        <strong>Hardware &amp; Integrations</strong>
+      </a>
+      <br><sub>SDRs, sensors, TAK and tools</sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="https://fissure.readthedocs.io/en/latest/pages/development.html">
+        <img src="docs/Icons/README/documentation/development.png" width="88" height="88" alt=""><br>
+        <strong>Development</strong>
+      </a>
+      <br><sub>Contributing and AI-assisted development</sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="https://fissure.readthedocs.io/en/latest/pages/reference.html">
+        <img src="docs/Icons/README/documentation/reference.png" width="88" height="88" alt=""><br>
+        <strong>Reference &amp; Resources</strong>
+      </a>
+      <br><sub>Glossary, source locator and publications</sub>
+    </td>
+  </tr>
+</table>
 
 ## Hardware
 

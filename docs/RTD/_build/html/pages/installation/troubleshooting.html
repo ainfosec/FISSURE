@@ -1,0 +1,246 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation Troubleshooting &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Framework Architecture" href="../components.html" />
+    <link rel="prev" title="Windows 11 Through WSL2" href="windows_wsl.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="platforms.html">Platforms and Deployment Roles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="native_install.html">Native Linux Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="first_session.html">First FISSURE Session</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distributed_setup.html">Distributed System Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="apptainer.html">Apptainer Deployment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="windows_wsl.html">Windows 11 Through WSL2</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Installation Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../installation.html">Installation &amp; Getting Started</a></li>
+      <li class="breadcrumb-item active">Installation Troubleshooting</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/installation/troubleshooting.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="installation-troubleshooting">
+<h1>Installation Troubleshooting<a class="headerlink" href="#installation-troubleshooting" title="Link to this heading"></a></h1>
+<p>Isolate the problem by determining which layer fails: installer,
+Dashboard, hub, node communications, hardware discovery, plugin
+availability, Operation execution, or result transfer.</p>
+<section id="known-conflicts">
+<h2>Known Conflicts<a class="headerlink" href="#known-conflicts" title="Link to this heading"></a></h2>
+<p id="id1">Optional dependencies vary by operating system, GNU Radio
+version, device driver, architecture and installed software. The
+platform-specific program lists determine which recipes appear and
+which are enabled by default. Unchecked items or items whose
+recipes are unavailable should not be treated as supported on
+every system.</p>
+<ul class="simple">
+<li><p>GNU Radio modules and generated graphs must match the actual
+GNU Radio/Python environment. Recompile the graph category or
+plugin graph with the intended runtime if imports, block
+parameters or bindings differ.</p></li>
+<li><p>USB hardware and network-attached SDRs require access to their
+real interfaces, including permissions, firmware and host-level
+driver setup.</p></li>
+<li><p>Installing an out-of-tree module, driver or third-party tool does
+not guarantee its compatibility with another installed version.
+Check that the runtime imports and executes the intended build.</p></li>
+<li><p>Do not mix installations or use <code class="docutils literal notranslate"><span class="pre">sudo</span></code> to work around
+user-path problems. Privileged commands used by supported
+workflows have separate setup requirements.</p></li>
+<li><p>External tools can change their packages, build dependencies
+and download locations; consult the particular installer recipe
+and project instructions if the dependency cannot be installed.</p></li>
+</ul>
+</section>
+<section id="diagnostic-checklist">
+<h2>Diagnostic Checklist<a class="headerlink" href="#diagnostic-checklist" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 68.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>What to inspect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Installer item fails</p></td>
+<td><p>The specific command’s output and <code class="docutils literal notranslate"><span class="pre">Installer/fissure_install.log</span></code>;
+confirm OS selection, disk space, network access, clock and
+package dependencies.</p></td>
+</tr>
+<tr class="row-odd"><td><p>FISSURE command not found</p></td>
+<td><p>Launch script installation in <code class="docutils literal notranslate"><span class="pre">~/.local/bin</span></code> (native)
+or the container’s command path. Start a fresh terminal and
+check the stored checkout location.</p></td>
+</tr>
+<tr class="row-even"><td><p>Dashboard reports another instance</p></td>
+<td><p>Determine whether the process referenced by
+<code class="docutils literal notranslate"><span class="pre">/tmp/fissure.lock</span></code> is still active. Do not run a second
+competing Dashboard or delete an active instance’s lock.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Library cache not ready</p></td>
+<td><p>Hub status, PostgreSQL service, database initialization,
+environment values and credentials. A running Docker service
+does not guarantee the database is initialized.</p></td>
+</tr>
+<tr class="row-even"><td><p>Hub or node will not connect</p></td>
+<td><p>Reachable address, correct channel ports, matching CURVE keys
+and allowed client keys, node launch mode and clock.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Radio not found</p></td>
+<td><p>The executing node’s USB or network connectivity,
+device-specific probe, permissions and hardware entries.</p></td>
+</tr>
+<tr class="row-even"><td><p>Expected Action not displayed</p></td>
+<td><p>Selected node, installed plugins and dependencies, Action tags
+and hardware compatibility, package status and workflow filter.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Action starts but fails</p></td>
+<td><p>Node Activity and logs, actual parameters, selected device,
+operation resources, graph version and tool dependencies.</p></td>
+</tr>
+<tr class="row-even"><td><p>Artifact cannot be downloaded</p></td>
+<td><p>Artifact metadata and stored file, owner node status,
+destination availability, and Artifact transfer channel.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Remote GUI does not appear</p></td>
+<td><p>SSH reachability and authentication, Xpra installation
+on both computers and the intended execution environment.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Useful non-destructive checks on a native Linux host include:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>fissure
+python3<span class="w"> </span>--version
+gnuradio-config-info<span class="w"> </span>--version
+lsusb
+ip<span class="w"> </span>link
+ss<span class="w"> </span>-ltn
+docker<span class="w"> </span>compose<span class="w"> </span>ps
+</pre></div>
+</div>
+<p>Run the database/Compose check from the FISSURE checkout where relevant.
+Some utilities will not be installed in every deployment role.
+Use device-specific commands and diagnostics where the generic
+checks are insufficient.</p>
+</section>
+<section id="runtime-logs-and-reproducibility">
+<h2>Runtime Logs and Reproducibility<a class="headerlink" href="#runtime-logs-and-reproducibility" title="Link to this heading"></a></h2>
+<p>The Log workspace displays framework logs and Sensor Nodes &gt; Activity
+provides the selected node’s operational activity. Start with those
+views and the launch terminals. Review the configured logging
+filenames and levels in <code class="docutils literal notranslate"><span class="pre">YAML/logging.yaml</span></code> and the relevant
+framework/node configuration. See <a class="reference internal" href="../user_guide/log.html"><span class="doc">Log Workspace</span></a> for the
+Dashboard log controls.</p>
+<p>When reporting a problem, specify the source revision, installer OS
+and mode, GNU Radio version, hardware and driver versions, node
+local/remote context, plugin and Action, input parameters and the
+actual failure output. Distinguish a static validation, a
+hardware-independent test and a verified hardware workflow. Remove
+private credentials, keys, sensitive addresses and data before
+publishing a diagnostic bundle.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="windows_wsl.html" class="btn btn-neutral float-left" title="Windows 11 Through WSL2" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../components.html" class="btn btn-neutral float-right" title="Framework Architecture" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,6 +1,25 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
+## 2026-12-21
+
+Overhaul FISSURE documentation and developer guidance
+
+### Added
+
+- Added detailed implementation references and a source-code index to help developers and AI assistants locate and understand framework functionality.
+
+### Changed
+
+- Rebuilt the Read the Docs manual around the current FISSURE architecture, installation procedures, Dashboard workflows, Plugins, Actions, Operations, hardware integrations, and development practices.
+- Regenerated the offline HTML manual to reflect the updated documentation.
+- Refreshed the README documentation section with new navigation icons, direct chapter links, and an announcement of the expanded manual.
+- Integrated the new documentation into AGENTS.md guidance for contributors and AI-assisted development.
+
+### Fixed
+
+- Corrected architectural and Protocol Discovery AI guidance to reflect current component boundaries and analysis capabilities.
+
 ## 2026-12-18
 
 Refresh README and add cyber capabilities briefing

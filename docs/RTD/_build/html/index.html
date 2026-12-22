@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" data-content_root="./">
 <head>
@@ -6,20 +8,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FISSURE - The RF Framework &mdash; FISSURE  documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
-  <!--[if lt IE 9]>
-    <script src="_static/js/html5shiv.min.js"></script>
-  <![endif]-->
-  
-        <script src="_static/documentation_options.js?v=5929fcd5"></script>
-        <script src="_static/doctools.js?v=9a2dae69"></script>
-        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Installation" href="pages/installation.html" /> 
+    <link rel="next" title="Introduction" href="pages/introduction.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -41,14 +41,16 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="pages/installation.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="pages/hardware.html">Hardware</a></li>
-<li class="toctree-l1"><a class="reference internal" href="pages/components.html">Components</a></li>
-<li class="toctree-l1"><a class="reference internal" href="pages/operation.html">Operation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pages/introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pages/installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pages/components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pages/operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pages/plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pages/hardware.html">Hardware &amp; Integrations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pages/development.html">Development</a></li>
-<li class="toctree-l1"><a class="reference internal" href="pages/about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pages/reference.html">Reference &amp; Resources</a></li>
 </ul>
 
         </div>
@@ -76,230 +78,94 @@
            <div itemprop="articleBody">
              
   <section id="fissure-the-rf-framework">
-<h1>FISSURE - The RF Framework<a class="headerlink" href="#fissure-the-rf-framework" title="Link to this heading">¶</a></h1>
-<img alt="_images/logo.png" src="_images/logo.png" />
-<p><a class="reference external" href="https://github.com/ainfosec/FISSURE">https://github.com/ainfosec/FISSURE</a></p>
+<h1>FISSURE - The RF Framework<a class="headerlink" href="#fissure-the-rf-framework" title="Link to this heading"></a></h1>
+<a class="reference internal image-reference" href="_images/fissure_banner.png"><img alt="FISSURE - The RF Framework" class="align-center" src="_images/fissure_banner.png" style="width: 100%;" />
+</a>
 <p><strong>Frequency Independent SDR-based Signal Understanding and Reverse Engineering</strong></p>
-<p>FISSURE is an open-source RF and reverse engineering framework designed for all skill levels with hooks for signal detection and classification, protocol discovery, attack execution, IQ manipulation, vulnerability analysis, automation, and AI/ML. The framework was built to promote the rapid integration of software modules, radios, protocols, signal data, scripts, flow graphs, reference material, and third-party tools. FISSURE is a workflow enabler that keeps software in one location and allows teams to effortlessly get up to speed while sharing the same proven baseline configuration for specific Linux distributions.</p>
-<p>The framework and tools included with FISSURE are designed to detect the presence of RF energy, understand the characteristics of a signal, collect and analyze samples, develop transmit and/or injection techniques, and craft custom payloads or messages. FISSURE contains a growing library of protocol and signal information to assist in identification, packet crafting, and fuzzing. Online archive capabilities exist to download signal files and build playlists to simulate traffic and test systems.</p>
-<p>The friendly Python codebase and user interface allows beginners to quickly learn about popular tools and techniques involving RF and reverse engineering. Educators in cybersecurity and engineering can take advantage of the built-in material or utilize the framework to demonstrate their own real-world applications. Developers and researchers can use FISSURE for their daily tasks or to expose their cutting-edge solutions to a wider audience. As awareness and usage of FISSURE grows in the community, so will the extent of its capabilities and the breadth of the technology it encompasses.</p>
-<section id="project-history">
-<h2>Project History<a class="headerlink" href="#project-history" title="Link to this heading">¶</a></h2>
-<p>FISSURE is a tool suite and RF framework consisting of dedicated Python components networked together for the purpose of RF device assessment and vulnerability analysis. FISSURE stemmed from the need to quickly identify and react to unknown devices or devices operating in unidentified modes in a congested RF environment. Over the years it has grown into an in-house laboratory tool used by AIS for nearly all things RF. In addition to its analysis and protocol cataloguing capabilities, it doubles as a repository for tried-and-true code developed by AIS along with popular third-party open-source software tools frequently used by the community. FISSURE can also be used to reliably stage Linux computers and bypass some of the more complicated software installs.</p>
-<p>FISSURE was released to the public in August 2022 and is continuously growing. While it has an impressive list of capabilities, it has yet to reach its full potential. The framework embodies a robust approach and provides easy-to-use mechanisms for adding content. It is expected to always be in a state of maturation to continuously meet the needs of advancing technology.</p>
-</section>
-<section id="contributing">
-<h2>Contributing<a class="headerlink" href="#contributing" title="Link to this heading">¶</a></h2>
-<p>Suggestions for improving FISSURE are strongly encouraged. If you have any thoughts for new features, design changes, RF protocols, analysis tools, hardware, or targets, please contact Chris Poore via the GitHub Discussions and Issues tabs, the Discord channel, by submitting a pull request, or through email to <a class="reference external" href="mailto:poorec&#37;&#52;&#48;ainfosec&#46;com">poorec<span>&#64;</span>ainfosec<span>&#46;</span>com</a>.</p>
-</section>
-<section id="contacts">
-<h2>Contacts<a class="headerlink" href="#contacts" title="Link to this heading">¶</a></h2>
-<div class="line-block">
-<div class="line">Join the Discord Server: <a class="reference external" href="https://discord.gg/JZDs5sgxcG">https://discord.gg/JZDs5sgxcG</a></div>
-<div class="line">Follow on Twitter: <a class="reference external" href="https://twitter.com/FissureRF">https://twitter.com/FissureRF</a>, &#64;FissureRF, &#64;AinfoSec</div>
-<div class="line">Chris Poore - Assured Information Security, Inc. - <a class="reference external" href="mailto:poorec&#37;&#52;&#48;ainfosec&#46;com">poorec<span>&#64;</span>ainfosec<span>&#46;</span>com</a></div>
-<div class="line">Business Development - Assured Information Security, Inc. - <a class="reference external" href="mailto:bd&#37;&#52;&#48;ainfosec&#46;com">bd<span>&#64;</span>ainfosec<span>&#46;</span>com</a></div>
-</div>
-</section>
-<section id="additional-resources">
-<h2>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">¶</a></h2>
+<p>FISSURE is an open-source framework for RF and cyber experimentation,
+automation, and distributed operations. It connects software-defined radios
+(SDRs), signal processing, protocol analysis, Sensor Nodes, situational
+awareness, and extensible software capabilities in a shared environment.</p>
+<p>FISSURE supports research, education, capability development, and operational
+integration on a single workstation or across networked Sensor Nodes. Its
+plugin architecture integrates RF hardware, software tools, data sources,
+and reusable workflows without requiring changes to the framework core for
+every new capability.</p>
 <ul class="simple">
-<li><p><a class="reference external" href="https://www.ainfosec.com/wp-content/uploads/2022/10/AIS-FISSURE-infosheet.pdf">Info Sheet</a></p></li>
-<li><p><a class="reference external" href="https://www.ainfosec.com/technologies/fissure/">AIS Page</a></p></li>
-<li><p><a class="reference external" href="https://events.gnuradio.org/event/18/contributions/246/attachments/84/164/FISSURE_Poore_GRCon22.pdf">GRCon22 Slides</a></p></li>
-<li><p><a class="reference external" href="https://events.gnuradio.org/event/18/contributions/246/attachments/84/167/FISSURE_Paper_Poore_GRCon22.pdf">GRCon22 Paper</a></p></li>
-<li><p><a class="reference external" href="https://hackaday.io/event/187076-rf-hacking-hack-chat/log/212136-hack-chat-transcript-part-1">Hack Chat Transcript</a></p></li>
+<li><p><strong>Source code:</strong> <a class="reference external" href="https://github.com/ainfosec/FISSURE">GitHub</a></p></li>
+<li><p><strong>Development updates and demonstrations:</strong> <a class="reference external" href="https://www.youtube.com/&#64;FissureRF">FISSURE YouTube channel</a></p></li>
+<li><p><strong>Community:</strong> <a class="reference external" href="https://discord.gg/JZDs5sgxcG">Discord</a></p></li>
 </ul>
-</section>
-<section id="license">
-<h2>License<a class="headerlink" href="#license" title="Link to this heading">¶</a></h2>
-<div class="line-block">
-<div class="line">GPL-3.0</div>
-<div class="line">For license details, see <a class="reference external" href="https://github.com/ainfosec/FISSURE/blob/Python3/LICENSE">LICENSE</a></div>
-</div>
-</section>
-<section id="authors">
-<h2>Authors<a class="headerlink" href="#authors" title="Link to this heading">¶</a></h2>
-<p><strong>Christopher Poore</strong></p>
-<p>Chris Poore is a Senior Reverse Engineer at Assured Information Security in Rome, NY. He has expertise discovering vulnerabilities in wireless systems, gaining access to systems via RF, reverse engineering RF protocols, forensically testing cybersecurity systems, and administering RF collection events. He has been the main figure behind the design and implementation of FISSURE since its inception in 2014. Chris is excited about implementing ideas drawn from the community and taking advantage of increased networking opportunities, so please reach out to him.</p>
+<section id="explore-the-documentation">
+<h2>Explore the Documentation<a class="headerlink" href="#explore-the-documentation" title="Link to this heading"></a></h2>
+<p>Start with the <a class="reference internal" href="pages/introduction.html"><span class="doc">Introduction</span></a> for an overview of the framework,
+or follow <a class="reference internal" href="pages/installation.html"><span class="doc">Installation &amp; Getting Started</span></a> to set up FISSURE. The User Guide covers
+operator workflows, while Framework Architecture and Development explain
+how the components work together and how to extend them.</p>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="pages/installation.html">Installation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="pages/installation.html#requirements">Requirements</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/installation.html#cloning">Cloning</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/installation.html#installer">Installer</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/installation.html#remote-sensor-node-installation">Remote Sensor Node Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/installation.html#uninstalling">Uninstalling</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/installation.html#local-dashboard-usage">Local Dashboard Usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/installation.html#remote-sensor-node-usage">Remote Sensor Node Usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/installation.html#known-conflicts">Known Conflicts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/installation.html#third-party-software">Third-Party Software</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/installation.html#third-party-software-versions">Third-Party Software Versions</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/installation.html#ubuntu-18-04-6">Ubuntu 18.04.6</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/installation.html#ubuntu-20-04-4">Ubuntu 20.04.4</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/installation.html#ubuntu-22-04-1">Ubuntu 22.04.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pages/introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pages/installation.html">Installation &amp; Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="pages/installation/platforms.html">Platforms and Deployment Roles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/installation/native_install.html">Native Linux Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/installation/first_session.html">First FISSURE Session</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/installation/distributed_setup.html">Distributed System Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/installation/apptainer.html">Apptainer Deployment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/installation/windows_wsl.html">Windows 11 Through WSL2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/installation/troubleshooting.html">Installation Troubleshooting</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="pages/components.html">Framework Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="pages/architecture/system_components.html">System Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/architecture/communications.html">Communications and Data Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/architecture/information_model.html">Core Information Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/architecture/execution.html">Execution Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/architecture/artifacts.html">Artifact Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/architecture/library_database.html">Library and Database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/architecture/repository_structure.html">Repository Structure</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="pages/hardware.html">Hardware</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="pages/hardware.html#supported-peripherals">Supported Peripherals</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/hardware.html#supported-sensor-node-hardware">Supported Sensor Node Hardware</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/hardware.html#notes">Notes</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/hardware.html#limesdr-notes">LimeSDR Notes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/hardware.html#new-usrp-x310">New USRP X310</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/hardware.html#updating-hackrf-firmware">Updating HackRF Firmware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pages/operation.html">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="pages/user_guide/dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/user_guide/tactical.html">Tactical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/user_guide/signal_analysis/index.html">Signal Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/user_guide/targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/user_guide/sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/user_guide/library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/user_guide/log.html">Log Workspace</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="pages/plugins.html">Plugins, Actions &amp; Operations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="pages/plugins/package_structure.html">Plugin Packaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/plugins/actions.html">Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/plugins/operations.html">Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/plugins/framework_results.html">Framework Callbacks and Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/plugins/hardware_flowgraphs.html">Hardware and GNU Radio Code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/plugins/deployment.html">Plugin Deployment and Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/plugins/examples.html">Developing a Plugin Capability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/plugins/catalog.html">Included Plugin Catalog</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="pages/components.html">Components</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="pages/components.html#overview">Overview</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/components.html#communications">Communications</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/components.html#library">Library</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/components.html#file-structure">File Structure</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/components.html#supported-protocols">Supported Protocols</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="pages/components.html#dashboard">Dashboard</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/components.html#concepts">Concepts</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/components.html#communication">Communication</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/components.html#modification">Modification</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="pages/components.html#target-signal-identification">Target Signal Identification</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/components.html#protocol-discovery">Protocol Discovery</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/components.html#hiprfisr">HIPRFISR</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/components.html#sensor-nodes">Sensor Nodes</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/components.html#sensor-node-description">Sensor Node Description</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/components.html#sensor-node-networking">Sensor Node Networking</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/components.html#sensor-node-inner-workings">Sensor Node Inner Workings</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/components.html#sensor-node-config-file">Sensor Node Config File</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/components.html#autorun-playlist-format">Autorun Playlist Format</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="pages/operation.html">Operation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="pages/operation.html#start-up-procedures">Start-Up Procedures</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#sensor-node-buttons">Sensor Node Buttons</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#sensor-node-configuration-window">Sensor Node Configuration Window</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="pages/operation.html#menu-items">Menu Items</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#lessons">Lessons</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#standalone-flow-graphs">Standalone Flow Graphs</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#tools">Tools</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#options">Options</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#view">View</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="pages/operation.html#automation-tab">Automation Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#manual">Manual</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#discovery-disabled">Discovery (Disabled)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#target-disabled">Target (Disabled)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#custom-disabled">Custom (Disabled)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="pages/operation.html#tsi-tab">TSI Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#detector-sweep">Detector/Sweep</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#conditioner-future">Conditioner (Future)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#feature-extractor-future">Feature Extractor (Future)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#classifier-future">Classifier (Future)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="pages/operation.html#pd-tab">PD Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#status">Status</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#demodulation">Demodulation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#bit-slicing">Bit Slicing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#data-viewer">Data Viewer</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#dissectors">Dissectors</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#sniffer">Sniffer</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#crc-calculator">CRC Calculator</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="pages/operation.html#attack-tab">Attack Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#single-stage">Single-Stage</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#multi-stage">Multi-Stage</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#fuzzing-fields">Fuzzing (Fields)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#fuzzing-variables">Fuzzing (Variables)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#history">History</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#packet-crafter">Packet Crafter</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="pages/operation.html#iq-data-tab">IQ Data Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#record">Record</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#playback">Playback</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#inspection">Inspection</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#crop">Crop</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#convert">Convert</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#append">Append</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#transfer">Transfer</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#timeslot">Timeslot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#overlap">Overlap</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#resample">Resample</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#ofdm">OFDM</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#normalize">Normalize</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#viewer">Viewer</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="pages/operation.html#archive-tab">Archive Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#download">Download</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#replay">Replay</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="pages/operation.html#sensor-nodes-tab">Sensor Nodes Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#autorun">Autorun</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#file-navigation">File Navigation</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="pages/operation.html#library-tab">Library Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#browse">Browse</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#gallery">Gallery</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#search-library">Search Library</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#remove">Remove</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#add">Add</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="pages/operation.html#log-tab">Log Tab</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#system-log">System Log</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#session-notes">Session Notes</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="pages/operation.html#status-bar">Status Bar</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/operation.html#triggers">Triggers</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#configuration">Configuration</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/operation.html#trigger-list">Trigger List</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="pages/operation.html#attack-list">Attack List</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pages/hardware.html">Hardware &amp; Integrations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="pages/hardware/radios.html">SDRs and Hardware Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/hardware/wireless.html">Wireless and Specialized Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/hardware/position.html">Position Sources and Mesh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/hardware/tak.html">TAK and CoT Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/hardware/external_tools.html">External Applications and GUI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/hardware/media.html">Camera and Audio Integration</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="pages/development.html">Development</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="pages/development.html#built-with">Built With</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/development.html#modifying-dashboard">Modifying Dashboard</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="pages/development.html#qtdesigner">QtDesigner</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/development.html#dashboard-frontend">Dashboard Frontend</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/development.html#signals-and-slots">Signals and Slots</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/development.html#dashboard-backend">Dashboard Backend</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/development.html#callbacks">Callbacks</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/development.html#common-qt-widget-operations">Common Qt Widget Operations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="pages/development.html#generic-input-dialogs">Generic Input Dialogs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/development/contributing.html">Contributing to FISSURE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/development/ai_assisted.html">AI-Assisted Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/development/dashboard.html">Dashboard Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/development/framework_services.html">Extending Framework Services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/development/validation.html">Testing and Engineering Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pages/development/documentation.html">Writing Documentation</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="pages/development.html#style-sheets">Style Sheets</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/development.html#adding-custom-options">Adding Custom Options</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/development.html#attack-flow-graphs">Attack Flow Graphs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/development.html#attack-python-scripts">Attack Python Scripts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/development.html#inspection-flow-graphs">Inspection Flow Graphs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="pages/development.html#creating-triggers">Creating Triggers</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="pages/about.html">About</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="pages/about.html#credits">Credits</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="pages/reference.html">Reference &amp; Resources</a></li>
 </ul>
 </div>
 </section>
@@ -309,7 +175,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="pages/installation.html" class="btn btn-neutral float-right" title="Installation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="pages/introduction.html" class="btn btn-neutral float-right" title="Introduction" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

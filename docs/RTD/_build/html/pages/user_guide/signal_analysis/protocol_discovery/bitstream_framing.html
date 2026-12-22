@@ -1,0 +1,196 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitstream &amp; Framing &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Packet Analysis" href="packet_analysis.html" />
+    <link rel="prev" title="Demodulation" href="demodulation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tactical.html">Tactical</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Signal Analysis</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../sois.html">SOIs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../survey.html">Survey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../detector.html">Detector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../capture.html">Capture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../inspection.html">Inspection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../conditioner.html">Conditioner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features.html">Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../classifier.html">Classifier</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Protocol Discovery</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="demodulation.html">Demodulation</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Bitstream &amp; Framing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="packet_analysis.html">Packet Analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comparison.html">Comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="crc_analysis.html">CRC Analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../iq_data.html">IQ Data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../operation.html">User Guide</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Signal Analysis</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Protocol Discovery</a></li>
+      <li class="breadcrumb-item active">Bitstream &amp; Framing</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/pages/user_guide/signal_analysis/protocol_discovery/bitstream_framing.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="bitstream-framing">
+<h1>Bitstream &amp; Framing<a class="headerlink" href="#bitstream-framing" title="Link to this heading"></a></h1>
+<p>Bitstream &amp; Framing investigates how raw bits may be encoded and organized
+into messages. It can consume recovered bits directly from Demodulation
+or load a local bitstream file.</p>
+<section id="decoding-and-selecting-boundaries">
+<h2>Decoding and Selecting Boundaries<a class="headerlink" href="#decoding-and-selecting-boundaries" title="Link to this heading"></a></h2>
+<p>Select <strong>Demodulation</strong> to load the recovered bits from the preceding
+workspace or choose a local bitstream file. Supported local file handling
+includes common bit and text representations, hexadecimal and binary
+formats. Review the raw bitstream in the overview and detail plots.</p>
+<p>Use <strong>Analyze</strong> with automatic settings or open <strong>Advanced Settings</strong>
+to guide decoding. Available options include:</p>
+<ul class="simple">
+<li><p>Encoding: Auto, Raw / NRZ, NRZI, Manchester, Differential Manchester.</p></li>
+<li><p>Polarity: Auto, Normal, Inverted.</p></li>
+<li><p>Analysis range: Entire Bitstream or Selected Region.</p></li>
+<li><p>Framing method: Auto, OOK Bursts, Sync Pattern, Timing Gaps, Fixed Length.</p></li>
+<li><p>Applicable synchronization pattern, frame length and other limits.</p></li>
+</ul>
+<p>The algorithm can use timing information carried from Demodulation when
+available. Raw file input may not contain those timing observations.
+The local framing utility generates candidate boundaries based on the
+settings and evidence; automatic framing may also use recognizable
+preamble, repeated structure and checksum hypotheses. Such hypotheses
+still need independent packet validation.</p>
+</section>
+<section id="reviewing-extracted-messages">
+<h2>Reviewing Extracted Messages<a class="headerlink" href="#reviewing-extracted-messages" title="Link to this heading"></a></h2>
+<p>Switch between raw and decoded bits, show candidate boundaries and zoom
+to a region. The message table provides start/end information, message
+length, repetition counts, synchronization evidence and a hex preview.
+Choose to see all messages, unique messages or repeated messages.
+The selected message can be examined and copied in hexadecimal, binary
+or ASCII form.</p>
+<p>Use <strong>Open Selected</strong> to append selected observations to Packet Analysis,
+or <strong>Open All</strong> to transfer the full extracted collection, including
+repeated messages. Retaining repeated observations is important when
+evaluating consistency across messages. It is not proof that multiple
+identical observations are independent transmissions from one entity.</p>
+</section>
+<section id="bitstream-framing-implementation">
+<h2>Bitstream &amp; Framing Implementation<a class="headerlink" href="#bitstream-framing-implementation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/TSITabSlots/pd_bitstream_framing.py</span></code> handles
+input, plotting, settings, selected messages, and transfer into Packet
+Analysis. <code class="docutils literal notranslate"><span class="pre">fissure/utils/protocol_bitstream.py</span></code> handles bitstream
+representations and <code class="docutils literal notranslate"><span class="pre">fissure/utils/protocol_framing.py</span></code> implements
+encoding transformations, candidate extraction, timing gaps, sync
+patterns and related framing hypotheses. Analysis uses local arrays and
+retains per-message framing and source context where available.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="demodulation.html" class="btn btn-neutral float-left" title="Demodulation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="packet_analysis.html" class="btn btn-neutral float-right" title="Packet Analysis" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

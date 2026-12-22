@@ -1,0 +1,209 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Targets Workspace &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Single Action" href="single_action.html" />
+    <link rel="prev" title="Targets &amp; Actions" href="../targets_actions.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tactical.html">Tactical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../signal_analysis/index.html">Signal Analysis</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../targets_actions.html">Targets &amp; Actions</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Targets Workspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="single_action.html">Single Action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sequential_actions.html">Sequential Actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fuzzing.html">Fuzzing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scapy.html">Scapy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="listening_posts.html">Listening Posts Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../operation.html">User Guide</a></li>
+          <li class="breadcrumb-item"><a href="../targets_actions.html">Targets &amp; Actions</a></li>
+      <li class="breadcrumb-item active">Targets Workspace</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/pages/user_guide/targets_actions/targets.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="targets-workspace">
+<h1>Targets Workspace<a class="headerlink" href="#targets-workspace" title="Link to this heading"></a></h1>
+<p>Targets provides a focused view of the framework’s entity records.
+The Target collection is shared with Tactical; selecting a Target here
+establishes the context for subsequent Target-oriented workflows within
+Targets &amp; Actions. It can include entities discovered through plugin
+Actions, observations promoted from Detections or SOIs, and other supported
+Target sources.</p>
+<section id="target-details-and-evidence">
+<h2>Target Details and Evidence<a class="headerlink" href="#target-details-and-evidence" title="Link to this heading"></a></h2>
+<p>Search the Target list and select the relevant record, or choose the
+Target in the shared context selector. The <strong>Details</strong> area displays
+available identity, classification, protocol, frequency, location and
+related Artifact information. These fields depend on the source of the
+Target and need not all be present. A Target without a position is still
+a valid entity record.</p>
+<ul class="simple">
+<li><p><strong>Save Notes</strong> submits analyst notes to the Target record.</p></li>
+<li><p><strong>View SOI</strong> opens the related source SOI when an association exists.</p></li>
+<li><p><strong>Copy Target ID</strong> copies the entity’s identifier.</p></li>
+<li><p><strong>Download Data</strong> builds a local folder containing Target data and
+associated available evidence.</p></li>
+</ul>
+<p>Refresh requests a current Target snapshot from HIPRFISR. Use the
+Tactical workspace for the broader map and operational context. The
+Target record represents the available entity information at the time of
+the review; it should not be treated as independently verified identity
+or location.</p>
+</section>
+<section id="target-geolocation">
+<h2>Target Geolocation<a class="headerlink" href="#target-geolocation" title="Link to this heading"></a></h2>
+<p>The Geolocation panel shows available estimates, status, method,
+collection context and measurement observations for the selected Target.
+Where an applicable supported geolocation Action is available, <strong>Start
+Geolocation</strong> requests the geolocation workflow through HIPRFISR; <strong>Stop
+Geolocation</strong> stops the active workflow. The currently selected Sensor
+Node can be supplied as a preferred node.</p>
+<p>For RSSI-based workflows, measurements include observation time, receiving
+node, power, gain, receiver position and measurement status. The view can
+distinguish a collection made by a moving receiver from one using
+multiple nodes and can present geometry and quality information. The
+estimated position depends on available observations, receiver geometry,
+environmental propagation and calibration. A displayed estimate is not
+equivalent to a surveyed ground-truth position.</p>
+</section>
+<section id="recommended-actions">
+<h2>Recommended Actions<a class="headerlink" href="#recommended-actions" title="Link to this heading"></a></h2>
+<p>Plugins and framework workflows can associate Action recommendations
+with a Target. Each recommendation identifies a plugin, Action, reason,
+and applicable proposed parameters. The recommendation is not itself an
+active Operation.</p>
+<p>Select a recommendation and review its reason and parameters. <strong>Stage
+Action</strong> opens Single Action and attempts to stage the specified capability
+and configuration for the selected node. The node must have a compatible
+Action and hardware. Staging prepares a candidate configuration; it does
+not start execution. <strong>Remove</strong> removes the selected recommendation
+from the Target through HIPRFISR.</p>
+</section>
+<section id="target-history">
+<h2>Target History<a class="headerlink" href="#target-history" title="Link to this heading"></a></h2>
+<p>The <strong>History</strong> area records available events with time, event type,
+source and details. Events can include Action execution outcomes,
+entity updates and associated external messages. Select a history entry
+for more information. The history is not a complete packet capture or
+the entire system log.</p>
+</section>
+<section id="targets-implementation">
+<h2>Targets Implementation<a class="headerlink" href="#targets-implementation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/TargetsTabSlots.py</span></code> implements the Target list,
+context selector, detail panels, geolocation view, recommendation
+staging and history. It uses shared Target records from Tactical and
+HIPRFISR, sends note updates via the Target patch interface, and uses
+<code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/TargetDataController.py</span></code> to build the local evidence
+folder. See <a class="reference internal" href="../tactical.html"><span class="doc">Tactical</span></a> and
+<a class="reference internal" href="../../architecture/information_model.html"><span class="doc">Core Information Model</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../targets_actions.html" class="btn btn-neutral float-left" title="Targets &amp; Actions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="single_action.html" class="btn btn-neutral float-right" title="Single Action" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

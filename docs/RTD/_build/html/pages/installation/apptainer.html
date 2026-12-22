@@ -1,0 +1,211 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apptainer Deployment &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Windows 11 Through WSL2" href="windows_wsl.html" />
+    <link rel="prev" title="Distributed System Setup" href="distributed_setup.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="platforms.html">Platforms and Deployment Roles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="native_install.html">Native Linux Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="first_session.html">First FISSURE Session</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distributed_setup.html">Distributed System Setup</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Apptainer Deployment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="windows_wsl.html">Windows 11 Through WSL2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">Installation Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../installation.html">Installation &amp; Getting Started</a></li>
+      <li class="breadcrumb-item active">Apptainer Deployment</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/installation/apptainer.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="apptainer-deployment">
+<h1>Apptainer Deployment<a class="headerlink" href="#apptainer-deployment" title="Link to this heading"></a></h1>
+<p>Apptainer provides a containerized user-space environment for FISSURE.
+The installation is split between host preparation and a writable
+container sandbox. The host provides device interfaces, udev rules,
+drivers, display/audio integration and host-side services such as
+Docker-based PostgreSQL and optional TAK Server.</p>
+<section id="preparing-the-environment">
+<h2>Preparing the Environment<a class="headerlink" href="#preparing-the-environment" title="Link to this heading"></a></h2>
+<p>The primary configuration described by the project is an Ubuntu 24.04
+host with an Ubuntu 24.04 container. Other OS and role combinations
+should be validated separately.</p>
+<p>Clone the Python3 source, then review
+<code class="docutils literal notranslate"><span class="pre">Installer/install_apptainer.sh</span></code>. It contains the sandbox path,
+host and container OS labels, installation mode, and host-component
+flags near the top of the script. The command-line flags enable
+components; several are already enabled by default. Change the
+configuration values if you intend to omit a default-enabled host step.</p>
+<p>For example, after reviewing the defaults:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>FISSURE/Installer
+./install_apptainer.sh<span class="w"> </span>--host-os<span class="w"> </span><span class="s2">&quot;Ubuntu 24.04&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--apptainer-os<span class="w"> </span><span class="s2">&quot;Ubuntu 24.04&quot;</span><span class="w"> </span>--mode<span class="w"> </span>base<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--build-apptainer<span class="w"> </span>--install-host-deps<span class="w"> </span>--install-fissure-cmd
+</pre></div>
+</div>
+<p>The available modes match <a class="reference internal" href="platforms.html"><span class="doc">Platforms and Deployment Roles</span></a>. Run the script with
+<code class="docutils literal notranslate"><span class="pre">--help</span></code> to see device and service options, including UHD,
+RTL-SDR, HackRF, Wi-Fi, Meshtastic, Docker/database, IQEngine,
+TAK Server and Xpra preparation.</p>
+</section>
+<section id="building-and-launching">
+<h2>Building and Launching<a class="headerlink" href="#building-and-launching" title="Link to this heading"></a></h2>
+<p>The build script derives the host FISSURE directory from the
+script’s location, fills a temporary definition file from
+<code class="docutils literal notranslate"><span class="pre">Installer/fissure_apptainer.def</span></code>, and runs the installer inside
+a writable Apptainer sandbox. The default sandbox is
+<code class="docutils literal notranslate"><span class="pre">~/fissure_apptainer</span></code>; the container-side FISSURE checkout is
+<code class="docutils literal notranslate"><span class="pre">/opt/FISSURE</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>A build replaces an existing sandbox at its configured path.
+Back up sandbox-only content first. The host repository and
+database also contain important persistent configuration and data.</p>
+</div>
+<p>The installer generates network keys in the host checkout if the
+expected four certificate files do not exist. It can install
+<code class="docutils literal notranslate"><span class="pre">fissure-apptainer</span></code> under <code class="docutils literal notranslate"><span class="pre">~/.local/bin/</span></code> to enter
+the environment.</p>
+<p>Before using that launcher, check <code class="docutils literal notranslate"><span class="pre">FISSURE_DIR</span></code> and
+<code class="docutils literal notranslate"><span class="pre">FISSURE_MODE</span></code> in the installed script. The launcher template
+contains literal default path and mode values, so these can require
+manual adjustment to match the actual checkout and chosen role.
+Check the sandbox path as well if you changed it during installation.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>fissure-apptainer
+</pre></div>
+</div>
+<p>Inside the environment, use the regular FISSURE launcher for the role:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure</span></code> for the Dashboard.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure-hiprfisr</span></code> for the headless hub.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure-sensor-node</span></code> for a Sensor Node.</p></li>
+</ul>
+<p>For hub-containing modes, the launcher checks the host PostgreSQL
+container and waits for its readiness. The launcher also prepares
+a writable Matplotlib path and binds the host checkout, udev
+information and available graphical/audio sockets into the sandbox.
+Check access to the actual devices, files and services needed by
+the selected Action.</p>
+</section>
+<section id="host-and-container-responsibilities">
+<h2>Host and Container Responsibilities<a class="headerlink" href="#host-and-container-responsibilities" title="Link to this heading"></a></h2>
+<p>Kernel interfaces are provided by the host. A successful container
+build cannot install a missing host kernel driver or provide access
+to a USB device that the host cannot see. Prepare devices and
+permissions on the host, then test access from inside the container.</p>
+<p>The host checkout is bind-mounted over the container’s FISSURE path,
+so code and configuration edits to the host checkout can take effect
+inside the container. Container-installed software and compiled
+dependencies may still need rebuilding or updating if requirements
+change.</p>
+<p>For a Sensor Node setup that should start after graphical login,
+the installer has an <code class="docutils literal notranslate"><span class="pre">--auto-launch-sensor-node</span></code> option.
+Inspect its generated host launch configuration and device bindings.</p>
+<p>Container-specific and host configuration must agree on paths,
+database connections, driver versions and privileges. Use the
+diagnostic output of both environments if an Action does not start.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="distributed_setup.html" class="btn btn-neutral float-left" title="Distributed System Setup" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="windows_wsl.html" class="btn btn-neutral float-right" title="Windows 11 Through WSL2" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

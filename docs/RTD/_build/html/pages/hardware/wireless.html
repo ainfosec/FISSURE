@@ -1,0 +1,186 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireless and Specialized Interfaces &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Position Sources and Mesh" href="position.html" />
+    <link rel="prev" title="SDRs and Hardware Configuration" href="radios.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="radios.html">SDRs and Hardware Configuration</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Wireless and Specialized Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="position.html">Position Sources and Mesh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tak.html">TAK and CoT Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_tools.html">External Applications and GUI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="media.html">Camera and Audio Integration</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../hardware.html">Hardware &amp; Integrations</a></li>
+      <li class="breadcrumb-item active">Wireless and Specialized Interfaces</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/hardware/wireless.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="wireless-and-specialized-interfaces">
+<h1>Wireless and Specialized Interfaces<a class="headerlink" href="#wireless-and-specialized-interfaces" title="Link to this heading"></a></h1>
+<p>Not every RF capability requires a general-purpose SDR. FISSURE
+plugins also use network adapters, Bluetooth interfaces, protocol
+decoders and external hardware. Integration depends on the
+interface visible to the executing Sensor Node and the specific
+Action.</p>
+<section id="wi-fi-adapter-configuration">
+<h2>Wi-Fi Adapter Configuration<a class="headerlink" href="#wi-fi-adapter-configuration" title="Link to this heading"></a></h2>
+<p>Wi-Fi devices use their own registry category under
+<code class="docutils literal notranslate"><span class="pre">Sensor</span> <span class="pre">Node.hardware.wifi_adapters</span></code>. Entries include a
+human-readable <code class="docutils literal notranslate"><span class="pre">radio_name</span></code>, Linux <code class="docutils literal notranslate"><span class="pre">interface</span></code> and
+optional notes. The <code class="docutils literal notranslate"><span class="pre">defaults.wifi_adapter</span></code> value references
+a configured adapter.</p>
+<p>The scanner’s <code class="docutils literal notranslate"><span class="pre">find80211x()</span></code> helper examines wireless interface
+information using <code class="docutils literal notranslate"><span class="pre">iwconfig</span></code>. A listed interface can be
+added to the node configuration, or entered manually. Verify the
+interface name on the node, not the Dashboard machine.</p>
+<p>A monitor-mode workflow requires a compatible adapter, driver and
+permissions, in addition to ordinary network support. An adapter
+that provides the node’s command-and-control network should not
+also be assumed to be available for retuning or mode changes.
+Separate management and specialized sensing interfaces when
+practical.</p>
+<p>The <strong>WiFi</strong> plugin is the main example of interface-based
+wireless integration. Its Actions cover discovery, observations,
+logging and geolocation, including workflows that combine wireless
+measurements with the node’s GPS updates. Interface-specific
+setup and capture utilities are part of the plugin’s runtime
+requirements. The radio measurements are observations, not by
+themselves proof of a device’s real-world location or identity.</p>
+</section>
+<section id="bluetooth-and-protocol-interfaces">
+<h2>Bluetooth and Protocol Interfaces<a class="headerlink" href="#bluetooth-and-protocol-interfaces" title="Link to this heading"></a></h2>
+<p>The Drone Remote ID plugin provides examples of capabilities using
+host Bluetooth interfaces, a monitor-mode Wi-Fi interface, and
+compatible SDR paths. The availability of a mode is dependent on
+its helper utilities, hardware, driver and OS.</p>
+<p>Other plugin examples use protocol-specific decoders, GNU Radio
+implementations and network/file inputs. The included ADS-B,
+AIS, RTL433, APRS, HD-Radio and other packages are summarized in
+<a class="reference internal" href="../plugins/catalog.html"><span class="doc">Included Plugin Catalog</span></a>. Choose the actual Action appropriate
+to the available hardware and input rather than assuming that a
+protocol name implies a specific radio.</p>
+<p>Some recognized device categories, such as Open Sniffer, can be
+represented in hardware configuration without an automatic
+discovery implementation. The framework’s device labels support
+configuration and compatibility checks, whereas the plugin
+determines the executable capability.</p>
+</section>
+<section id="software-installation-and-testing">
+<h2>Software Installation and Testing<a class="headerlink" href="#software-installation-and-testing" title="Link to this heading"></a></h2>
+<p>Install the dependencies for the chosen interface on its
+execution node. The OS-specific installer lists may include
+wireless drivers, specialist software and GNU Radio modules.
+Some require additional packages, firmware, helper programs
+or host-level privileges.</p>
+<p>Confirm the interface is visible and available, that the selected
+workflow receives the expected kind of data, and that the
+interface returns to its intended state when work stops.
+Use authorized test equipment, networks and devices for
+experimentation.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="radios.html" class="btn btn-neutral float-left" title="SDRs and Hardware Configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="position.html" class="btn btn-neutral float-right" title="Position Sources and Mesh" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

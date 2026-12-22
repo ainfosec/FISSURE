@@ -1,0 +1,228 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Development &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Extending Framework Services" href="framework_services.html" />
+    <link rel="prev" title="AI-Assisted Development" href="ai_assisted.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../development.html">Development</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="contributing.html">Contributing to FISSURE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ai_assisted.html">AI-Assisted Development</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Dashboard Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="framework_services.html">Extending Framework Services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html">Testing and Engineering Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation.html">Writing Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../development.html">Development</a></li>
+      <li class="breadcrumb-item active">Dashboard Development</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/development/dashboard.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="dashboard-development">
+<h1>Dashboard Development<a class="headerlink" href="#dashboard-development" title="Link to this heading"></a></h1>
+<p>The Dashboard is a Python/PyQt5 application using Qt Designer UI
+definitions, workspace-oriented slot modules, presentation components
+and an asynchronous communications backend. It is the operator
+interface, not the device execution environment for distributed plugins.</p>
+<section id="ui-definitions-and-layout">
+<h2>UI Definitions and Layout<a class="headerlink" href="#ui-definitions-and-layout" title="Link to this heading"></a></h2>
+<p>The main design files are located in <code class="docutils literal notranslate"><span class="pre">UI/</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">FissureDashboard.ui</span></code> defines the main application window and
+its enclosing controls.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dashboard.ui</span></code> defines the Dashboard workspace screen,
+including workspace widgets, controls and layouts.</p></li>
+<li><p>Individual dialog definitions, such as <code class="docutils literal notranslate"><span class="pre">node_configure.ui</span></code>,
+<code class="docutils literal notranslate"><span class="pre">options.ui</span></code>, <code class="docutils literal notranslate"><span class="pre">detector_selection.ui</span></code> and <code class="docutils literal notranslate"><span class="pre">demod.ui</span></code>,
+define their respective interfaces.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">UI/Icons/</span></code> contains interface imagery.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">UI/Style_Sheets/</span></code> contains the light, dark and custom
+stylesheet files.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/UI_Components/UI_Types.py</span></code> loads Qt
+definitions through <code class="docutils literal notranslate"><span class="pre">uic.loadUiType()</span></code>.
+<code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Frontend.py</span></code> loads the outer window and
+initializes the workspace screen, Dashboard backend, plotting
+components and signals. The application uses Qt Designer XML
+directly rather than requiring generated Python UI code to be
+maintained independently.</p>
+<p>Use Qt Designer to modify a layout or inspect widget properties.
+The current object names are referenced directly by Python
+code, so changing a name requires reviewing its consumers.
+When adding new controls, choose descriptive, workspace-specific
+names that follow the surrounding interface conventions.</p>
+</section>
+<section id="ui-behavior-and-slots">
+<h2>UI Behavior and Slots<a class="headerlink" href="#ui-behavior-and-slots" title="Link to this heading"></a></h2>
+<p>The frontend’s <code class="docutils literal notranslate"><span class="pre">connect_slots()</span></code> function connects Qt signals
+to behavior in <code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/</span></code>. Individual modules
+organize behaviors by workspace and functional area.</p>
+<p>Examples include:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">TacticalTabSlots.py</span></code>, <code class="docutils literal notranslate"><span class="pre">TargetsTabSlots.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ListeningPostsTabSlots.py</span></code> for operational context.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TSITabSlots/</span></code> for Signal Analysis, including separate
+survey, capture, conditioning, inspection and protocol-analysis modules.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SingleActionTabSlots.py</span></code>, <code class="docutils literal notranslate"><span class="pre">SequentialActionTabSlots.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">FuzzingTabSlots.py</span></code> and <code class="docutils literal notranslate"><span class="pre">PacketCrafterTabSlots.py</span></code>
+for operator execution and packet workflows.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SensorNodesTabSlots.py</span></code>, <code class="docutils literal notranslate"><span class="pre">SensorNodesPluginsTabSlots.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">NodeConfigureSlots.py</span></code> and <code class="docutils literal notranslate"><span class="pre">TopBarSlots.py</span></code>
+for node administration and selection.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LibraryTabSlots.py</span></code>, <code class="docutils literal notranslate"><span class="pre">LogTabSlots.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">IQDataTabSlots.py</span></code> for their associated workspaces.</p></li>
+</ul>
+<p>The directory/module names are implementation identifiers;
+use the current Dashboard controls rather than inferring
+their user-facing names from those identifiers.</p>
+<p>Keep Qt widget state and rendering in the relevant slot,
+controller or UI component. Follow the surrounding imports,
+export conventions, Qt/async decorators and function signatures.
+For computation that is independent of the interface, a
+Qt-independent helper in <code class="docutils literal notranslate"><span class="pre">fissure/utils/</span></code> can make testing
+and reuse easier.</p>
+</section>
+<section id="local-data-and-remote-execution">
+<h2>Local Data and Remote Execution<a class="headerlink" href="#local-data-and-remote-execution" title="Link to this heading"></a></h2>
+<p>Some Dashboard analytical tools process locally available data.
+Do not assume every button should dispatch an Operation, or
+that every processing routine should execute in the Dashboard.</p>
+<p>When work is intended to run on the selected node, use the
+existing asynchronous backend and node-specific execution path.
+The Dashboard receives responses through callback handlers
+and displays the resulting records or status. Do not access
+a remote node’s file path as though it were on the Dashboard
+computer. Use the managed Artifact or appropriate file
+navigation/transfer interface.</p>
+<p>Observe separate record identities, selected-node state and
+operation identities. A selection change, late callback or
+unrelated concurrent Action must not update another workflow
+by accident. Review how the existing slot correlates its request,
+node, response and current execution.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Backend.py</span></code> implements the client
+communications interface. <code class="docutils literal notranslate"><span class="pre">fissure/callbacks/DashboardCallbacks.py</span></code>
+handles incoming commands and results. Follow the actual
+message path and use asynchronous calls to preserve the GUI
+event loop. Long-running processing must not block the
+Dashboard’s response, status updates or Stop controls.</p>
+</section>
+<section id="appearance-and-usability">
+<h2>Appearance and Usability<a class="headerlink" href="#appearance-and-usability" title="Link to this heading"></a></h2>
+<p>Use the project’s Light, Dark and Custom themes and existing
+widget/style patterns. Prefer native controls and schema-driven
+parameter widgets when they meet the requirement.</p>
+<ul class="simple">
+<li><p>Show units, allowed values and meaningful default choices.</p></li>
+<li><p>Avoid adding a second control for an existing capability.</p></li>
+<li><p>Provide useful initial, empty, disconnected, busy, success
+and failure states.</p></li>
+<li><p>Preserve readability at supported window sizes and scaling.</p></li>
+<li><p>Check actual widget names, signal connections and refresh
+behavior after editing Designer files or styles.</p></li>
+</ul>
+<p>Use the current application, not just Designer’s static preview,
+to verify the layout, theme and control behavior.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ai_assisted.html" class="btn btn-neutral float-left" title="AI-Assisted Development" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="framework_services.html" class="btn btn-neutral float-right" title="Extending Framework Services" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

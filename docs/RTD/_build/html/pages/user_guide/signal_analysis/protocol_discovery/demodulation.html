@@ -1,0 +1,197 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demodulation &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Bitstream &amp; Framing" href="bitstream_framing.html" />
+    <link rel="prev" title="Protocol Discovery" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tactical.html">Tactical</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Signal Analysis</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../sois.html">SOIs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../survey.html">Survey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../detector.html">Detector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../capture.html">Capture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../inspection.html">Inspection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../conditioner.html">Conditioner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features.html">Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../classifier.html">Classifier</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Protocol Discovery</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Demodulation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bitstream_framing.html">Bitstream &amp; Framing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="packet_analysis.html">Packet Analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comparison.html">Comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="crc_analysis.html">CRC Analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../iq_data.html">IQ Data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../operation.html">User Guide</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Signal Analysis</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Protocol Discovery</a></li>
+      <li class="breadcrumb-item active">Demodulation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/pages/user_guide/signal_analysis/protocol_discovery/demodulation.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="demodulation">
+<h1>Demodulation<a class="headerlink" href="#demodulation" title="Link to this heading"></a></h1>
+<p>Demodulation recovers candidate bits from locally available IQ samples
+using built-in basic OOK/ASK and binary FSK methods. It is an exploratory
+analysis tool for signals whose parameters may not be known, rather than
+a universal receiver for all modulation types.</p>
+<section id="preparing-input-and-estimating-parameters">
+<h2>Preparing Input and Estimating Parameters<a class="headerlink" href="#preparing-input-and-estimating-parameters" title="Link to this heading"></a></h2>
+<p>Choose an optional SOI context, an Artifact or local IQ file, and select
+<strong>Prepare</strong>. Managed files that must be downloaded are prepared for local
+processing. Check the input data type and sample rate. Select the signal
+region of interest rather than assuming all samples in the recording
+belong to one transmission.</p>
+<p>The method choices are:</p>
+<ul class="simple">
+<li><p><strong>Auto (basic OOK/2-FSK trial)</strong>: considers basic OOK and binary FSK
+candidates and estimates which method is supported by the signal.</p></li>
+<li><p><strong>OOK / ASK</strong>: uses the signal magnitude for level and timing analysis.</p></li>
+<li><p><strong>2-FSK</strong>: uses phase/frequency behavior to discriminate binary levels.</p></li>
+</ul>
+<p>Use <strong>Estimate</strong> to estimate applicable signal parameters and
+<strong>Demodulate</strong> to recover a bit candidate. Advanced settings allow
+automatic or manually overridden parameters such as symbol timing,
+threshold and other applicable settings for the method. Use the
+plots to evaluate the recovered candidate; poor timing, frequency
+offset, noise, or incorrect modulation assumptions can cause bit errors.</p>
+</section>
+<section id="interpreting-results">
+<h2>Interpreting Results<a class="headerlink" href="#interpreting-results" title="Link to this heading"></a></h2>
+<p>The signal-region display, symbols, bits, spectrum, spectrogram and
+constellation support examination of the estimated signal behavior.
+The bit representation can be displayed as bits, hexadecimal or ASCII
+with grouping options. Adjust the selection or applicable demodulation
+parameters and compare the new result against the evidence.</p>
+<p>Auto selection is an unverified candidate. Verify the timing and levels,
+and examine subsequent framing or independent protocol checks before
+concluding that the signal was successfully decoded. A phase or amplitude
+pattern alone does not establish the protocol.</p>
+<p>Use <strong>Open in Inspection</strong> for further IQ examination and the
+Bitstream &amp; Framing transfer to investigate the recovered bits without
+requiring a second IQ import.</p>
+</section>
+<section id="demodulation-implementation">
+<h2>Demodulation Implementation<a class="headerlink" href="#demodulation-implementation" title="Link to this heading"></a></h2>
+<p>The Dashboard implementation is
+<code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/TSITabSlots/pd_demodulation.py</span></code>.
+<code class="docutils literal notranslate"><span class="pre">fissure/utils/protocol_demodulation.py</span></code> contains active-region detection,
+timing estimation, OOK/FSK candidate recovery, and retiming of cached
+candidates. The result retains sample positions and analysis context that
+can be carried into framing. These methods run locally on sample arrays,
+not as an independent remote Sensor Node operation.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Protocol Discovery" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="bitstream_framing.html" class="btn btn-neutral float-right" title="Bitstream &amp; Framing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

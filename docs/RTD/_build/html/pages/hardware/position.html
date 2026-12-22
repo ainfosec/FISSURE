@@ -1,0 +1,225 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Position Sources and Mesh &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="TAK and CoT Interoperability" href="tak.html" />
+    <link rel="prev" title="Wireless and Specialized Interfaces" href="wireless.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="radios.html">SDRs and Hardware Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wireless.html">Wireless and Specialized Interfaces</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Position Sources and Mesh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tak.html">TAK and CoT Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_tools.html">External Applications and GUI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="media.html">Camera and Audio Integration</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../hardware.html">Hardware &amp; Integrations</a></li>
+      <li class="breadcrumb-item active">Position Sources and Mesh</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/hardware/position.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="position-sources-and-mesh">
+<h1>Position Sources and Mesh<a class="headerlink" href="#position-sources-and-mesh" title="Link to this heading"></a></h1>
+<p>Sensor Nodes can report location independently of the RF
+observations their Actions produce. The framework uses node
+position as operational context on the Tactical Map and as an
+input to compatible direction-finding and geolocation workflows.</p>
+<section id="position-sources">
+<h2>Position Sources<a class="headerlink" href="#position-sources" title="Link to this heading"></a></h2>
+<p>The node’s <code class="docutils literal notranslate"><span class="pre">gps</span></code> configuration under
+<code class="docutils literal notranslate"><span class="pre">YAML/Sensor_Node_Config/default.yaml</span></code> controls the position
+source, automatic startup, initial position and reporting interval.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 23.0%" />
+<col style="width: 77.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Source</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">saved</span></code></p></td>
+<td><p>Use configured latitude, longitude and altitude for a
+stationary node or controlled test.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gpsd</span></code></p></td>
+<td><p>Obtain receiver fixes from the node’s gpsd service.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Meshtastic</span></code></p></td>
+<td><p>Obtain position from a configured Meshtastic interface.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">internet</span></code></p></td>
+<td><p>Obtain position via Internet-based geolocation; not a
+measured GNSS receiver fix.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The GPS Manager also contains a separate Meshtastic connection
+path for applicable hardware configurations. The source selected
+must match how the node can access the device.</p>
+<p>For a stationary or lab system, set the saved coordinates to
+the intended location. Do not use example coordinates from
+the template as if they were the deployed node’s actual position.
+For a moving node use an appropriate live receiver, monitor fix
+availability and confirm that location updates reach the hub.</p>
+</section>
+<section id="gps-receiver-setup">
+<h2>GPS Receiver Setup<a class="headerlink" href="#gps-receiver-setup" title="Link to this heading"></a></h2>
+<p>Connect the GPS receiver to the Sensor Node and check the
+operating system device name. Install and configure gpsd for
+that device as appropriate to the host. FISSURE’s gpsd path
+expects the service to provide position fixes and an applicable
+serial device to be available; the probe helper checks the
+localhost gpsd socket on port 2947.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">gps_source</span></code> to <code class="docutils literal notranslate"><span class="pre">gpsd</span></code> and review
+<code class="docutils literal notranslate"><span class="pre">gpsd_serial_port</span></code>, <code class="docutils literal notranslate"><span class="pre">gps_autostart</span></code> and
+<code class="docutils literal notranslate"><span class="pre">gps_update_interval_seconds</span></code>. The node GPS Manager maintains
+a live gpsd watch and caches position fixes as they arrive.
+The reporting interval is not necessarily the receiver’s native
+fix acquisition rate.</p>
+<p>When a receiver loses a fix, inspect the node’s reported position,
+source and status before relying on its location for correlation.
+The code in <code class="docutils literal notranslate"><span class="pre">SensorNode.get_current_position_snapshot()</span></code>
+exposes position context to workflows that need the node’s
+current or cached position.</p>
+</section>
+<section id="meshtastic-connectivity">
+<h2>Meshtastic Connectivity<a class="headerlink" href="#meshtastic-connectivity" title="Link to this heading"></a></h2>
+<p>A Meshtastic module can provide a source of GPS data, or a
+separate, low-throughput message path between compatible
+FISSURE components. These roles are distinct.</p>
+<p>For Meshtastic network operation, the node configuration includes
+<code class="docutils literal notranslate"><span class="pre">network_type:</span> <span class="pre">Meshtastic</span></code>, a serial port and serial baud-rate
+setting. The hub’s <code class="docutils literal notranslate"><span class="pre">meshtastic</span></code> configuration includes the
+serial device and an automatic connection option. Set up the
+Meshtastic devices and their authorized network using the
+device’s own configuration tools before connecting FISSURE.</p>
+<p>The framework’s <code class="docutils literal notranslate"><span class="pre">FissureMeshtasticNode</span></code> class uses a
+serial interface, message encoding/decoding and callback
+handling for supported message types. It is not a transparent
+replacement for the entire IP transport. Bulk Artifact transfer,
+general graphical-tool streaming and high-rate sample data
+require an appropriate IP or other data link.</p>
+<p>Avoid assigning gpsd and Meshtastic software to the same serial
+device. Verify user permissions (for example group membership
+and device access rules), serial connectivity and receipt of
+supported framework messages.</p>
+</section>
+<section id="position-and-rf-evidence">
+<h2>Position and RF Evidence<a class="headerlink" href="#position-and-rf-evidence" title="Link to this heading"></a></h2>
+<p>A node position locates the sensor; it does not automatically
+locate the source of an RF signal. FISSURE can combine node
+coordinates with observations and plugin-produced estimates or
+self-reported target coordinates, but the meaning and precision
+of those results depend on the originating method.</p>
+<p>For analysis and geolocation workflows, inspect the source,
+timestamps, measurement context, valid positioning information
+and the associated SOI, Target or Detection. See
+<a class="reference internal" href="../user_guide/tactical.html"><span class="doc">Tactical</span></a> and the Signal Analysis pages in
+<a class="reference internal" href="../operation.html"><span class="doc">User Guide</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="wireless.html" class="btn btn-neutral float-left" title="Wireless and Specialized Interfaces" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tak.html" class="btn btn-neutral float-right" title="TAK and CoT Interoperability" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

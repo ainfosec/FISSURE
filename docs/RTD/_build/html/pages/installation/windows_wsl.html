@@ -1,0 +1,183 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windows 11 Through WSL2 &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Installation Troubleshooting" href="troubleshooting.html" />
+    <link rel="prev" title="Apptainer Deployment" href="apptainer.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="platforms.html">Platforms and Deployment Roles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="native_install.html">Native Linux Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="first_session.html">First FISSURE Session</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distributed_setup.html">Distributed System Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="apptainer.html">Apptainer Deployment</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Windows 11 Through WSL2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">Installation Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../installation.html">Installation &amp; Getting Started</a></li>
+      <li class="breadcrumb-item active">Windows 11 Through WSL2</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/installation/windows_wsl.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="windows-11-through-wsl2">
+<h1>Windows 11 Through WSL2<a class="headerlink" href="#windows-11-through-wsl2" title="Link to this heading"></a></h1>
+<p>FISSURE can run within Windows Subsystem for Linux 2 using a supported
+Linux distribution. The Linux environment runs FISSURE, not a native
+Windows port. WSL2 adds separate graphics, networking and peripheral
+access considerations.</p>
+<section id="set-up-the-linux-guest">
+<h2>Set Up the Linux Guest<a class="headerlink" href="#set-up-the-linux-guest" title="Link to this heading"></a></h2>
+<p>From PowerShell, follow Microsoft’s
+<a class="reference external" href="https://learn.microsoft.com/windows/wsl/install">WSL installation instructions</a>.
+For a new Ubuntu 24.04 guest, for example:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">wsl</span> <span class="p">-</span><span class="n">-list</span> <span class="p">-</span><span class="n">-online</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span> <span class="n">-d</span> <span class="n">Ubuntu</span><span class="p">-</span><span class="n">24</span><span class="p">.</span><span class="n">04</span>
+</pre></div>
+</div>
+<p>Complete the requested reboot and initial Linux user setup. Confirm
+with <code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">-l</span> <span class="pre">-v</span></code> that the distribution uses WSL2.</p>
+<p>Open an Ubuntu terminal and install Git if needed. Clone and install
+FISSURE according to <a class="reference internal" href="native_install.html"><span class="doc">Native Linux Installation</span></a>. Keep the checkout in the
+Linux user’s home filesystem. Launch the Dashboard from the Linux
+terminal using <code class="docutils literal notranslate"><span class="pre">fissure</span></code>, and verify that graphical applications
+can open. If necessary, refer to Microsoft’s
+<a class="reference external" href="https://learn.microsoft.com/windows/wsl/tutorials/gui-apps">Linux GUI application documentation</a>.</p>
+</section>
+<section id="usb-devices">
+<h2>USB Devices<a class="headerlink" href="#usb-devices" title="Link to this heading"></a></h2>
+<p>For USB-connected radios and peripherals, configure device
+passthrough from Windows into WSL2. Microsoft’s
+<a class="reference external" href="https://learn.microsoft.com/windows/wsl/connect-usb">USB device instructions</a>
+describe installing usbipd-win and sharing devices with the Linux VM.
+For usbipd-win 5.x, after installation and with a WSL terminal open:</p>
+<ul class="simple">
+<li><p>In an administrator PowerShell, use <code class="docutils literal notranslate"><span class="pre">usbipd</span> <span class="pre">list</span></code> to find
+the device’s bus ID and <code class="docutils literal notranslate"><span class="pre">usbipd</span> <span class="pre">bind</span> <span class="pre">--busid</span> <span class="pre">BUS_ID</span></code> to share it.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">usbipd</span> <span class="pre">attach</span> <span class="pre">--wsl</span> <span class="pre">--busid</span> <span class="pre">BUS_ID</span></code> to make the shared device
+available to WSL. Replace BUS_ID with the actual identifier.</p></li>
+<li><p>In Linux, use <code class="docutils literal notranslate"><span class="pre">lsusb</span></code> and the applicable radio-specific driver
+utility to verify access.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">usbipd</span> <span class="pre">detach</span> <span class="pre">--busid</span> <span class="pre">BUS_ID</span></code> in PowerShell when finished.</p></li>
+</ul>
+<p>USB sharing makes the device available to the guest rather than
+to Windows applications while attached. The Linux driver and access
+permissions must still work. Recheck attachment after device
+reconnection or a WSL restart.</p>
+</section>
+<section id="other-wsl-considerations">
+<h2>Other WSL Considerations<a class="headerlink" href="#other-wsl-considerations" title="Link to this heading"></a></h2>
+<p>Verify reachability between the hub, Dashboard, Sensor Nodes and
+any external services that need to access the WSL instance. Windows
+and WSL network addresses and firewall settings may differ from
+a native Linux host, particularly for inbound connections.</p>
+<p>A USB peripheral working in Linux does not imply all SDR drivers,
+Wi-Fi monitor-mode interfaces, Docker, system services or streaming
+tools will work in WSL2. Validate the selected hardware and actual
+workflow, and use a native Linux Sensor Node where host integration
+needs direct access that WSL cannot provide.</p>
+<p>If uninstalling a WSL guest, back up its FISSURE data first.
+Unregistering a distribution deletes its Linux filesystem.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="apptainer.html" class="btn btn-neutral float-left" title="Apptainer Deployment" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="troubleshooting.html" class="btn btn-neutral float-right" title="Installation Troubleshooting" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

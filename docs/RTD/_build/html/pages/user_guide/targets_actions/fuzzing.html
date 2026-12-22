@@ -1,0 +1,173 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fuzzing &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Scapy" href="scapy.html" />
+    <link rel="prev" title="Sequential Actions" href="sequential_actions.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tactical.html">Tactical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../signal_analysis/index.html">Signal Analysis</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../targets_actions.html">Targets &amp; Actions</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="targets.html">Targets Workspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="single_action.html">Single Action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sequential_actions.html">Sequential Actions</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Fuzzing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scapy.html">Scapy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="listening_posts.html">Listening Posts Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../operation.html">User Guide</a></li>
+          <li class="breadcrumb-item"><a href="../targets_actions.html">Targets &amp; Actions</a></li>
+      <li class="breadcrumb-item active">Fuzzing</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/pages/user_guide/targets_actions/fuzzing.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="fuzzing">
+<h1>Fuzzing<a class="headerlink" href="#fuzzing" title="Link to this heading"></a></h1>
+<p>Fuzzing provides a structured interface for varying message field values
+during controlled robustness and protocol-behavior testing. It combines
+Library packet-field reference information with a compatible Fuzzing Action
+on a selected Sensor Node. Use this capability only with systems that
+you own or are authorized to test.</p>
+<section id="fuzzing-configuration">
+<h2>Fuzzing Configuration<a class="headerlink" href="#fuzzing-configuration" title="Link to this heading"></a></h2>
+<p>The protocol and packet-type selectors use Library reference definitions
+to display fields, bit lengths, and default values. Field values may be
+displayed in binary or hexadecimal. Restore defaults and the
+representation controls support preparing a consistent baseline packet
+for comparison.</p>
+<p>The field table supports selecting fields for variation and describing
+their range and variation method. The UI supports Random and Sequential
+variation, numeric range validation and a seed setting. The configured
+plan also includes an interval. The selected fields and packet alignment
+must be meaningful for the test definition; the UI does not determine
+automatically which fields are semantically valid. A compatible Action
+determines how to apply the plan and how test messages are produced.</p>
+<p>Hardware selection and Action discovery use the capabilities exposed by
+the selected Sensor Node. <strong>Customize</strong> retrieves the applicable Action
+schema. Use the execution area to monitor status and stop the current
+operation.</p>
+<p>The interface does not by itself provide automated vulnerability
+identification or verify a system’s response. Record independent
+observations and compare them with the intended test conditions to
+evaluate robustness.</p>
+</section>
+<section id="fuzzing-implementation">
+<h2>Fuzzing Implementation<a class="headerlink" href="#fuzzing-implementation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/FuzzingTabSlots.py</span></code> manages Library-driven
+field configuration, validation, Action discovery, schema rendering,
+test-plan construction and execution tracking. The result of plan
+collection is passed to the selected plugin Action together with
+hardware and parameter context. The actual test implementation is a
+plugin responsibility; the Dashboard tracks the operation ID and its
+lifecycle rather than inferring results from node-wide status.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="sequential_actions.html" class="btn btn-neutral float-left" title="Sequential Actions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="scapy.html" class="btn btn-neutral float-right" title="Scapy" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

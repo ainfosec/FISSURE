@@ -1,0 +1,170 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Workspace &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Library Browse" href="library/browse.html" />
+    <link rel="prev" title="Node Plugin Management" href="sensor_nodes/plugins.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tactical.html">Tactical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal_analysis/index.html">Signal Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Library Workspace</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="library/browse.html">Library Browse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="library/gallery.html">Gallery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="library/packet_crafter.html">Packet Crafter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="library/archive.html">Archive</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../operation.html">User Guide</a></li>
+      <li class="breadcrumb-item active">Library Workspace</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/user_guide/library_workspace.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="library-workspace">
+<h1>Library Workspace<a class="headerlink" href="#library-workspace" title="Link to this heading"></a></h1>
+<p>The Library workspace provides shared protocol and signal reference
+material, packet construction, access to archived recordings, and dataset
+tools. These workflows use the framework’s PostgreSQL Library cache and
+supporting files to present reference information; they do not replace
+the native runtime records for current investigations.</p>
+<p>For example, Packet Crafter uses stored packet-field descriptions to
+prepare message data, while Protocol Discovery uses applicable packet
+format definitions to evaluate observations. An entry in the Library
+describes reference data, not proof of a live signal’s identity.</p>
+<p>See <a class="reference internal" href="../architecture/library_database.html"><span class="doc">Library and Database</span></a> for the database and cache
+architecture.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="library/browse.html">Library Browse</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="library/browse.html#viewing-and-managing-reference-records">Viewing and Managing Reference Records</a></li>
+<li class="toctree-l2"><a class="reference internal" href="library/browse.html#library-browse-implementation">Library Browse Implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="library/gallery.html">Gallery</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="library/gallery.html#viewing-protocol-images">Viewing Protocol Images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="library/gallery.html#gallery-implementation">Gallery Implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="library/packet_crafter.html">Packet Crafter</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="library/packet_crafter.html#creating-test-message-data">Creating Test Message Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="library/packet_crafter.html#message-files-and-representations">Message Files and Representations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="library/packet_crafter.html#packet-crafter-implementation">Packet Crafter Implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="library/archive.html">Archive</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="library/archive.html#online-archive">Online Archive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="library/archive.html#archive-replay">Archive Replay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="library/archive.html#dataset-builder">Dataset Builder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="library/archive.html#archive-implementation">Archive Implementation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="sensor_nodes/plugins.html" class="btn btn-neutral float-left" title="Node Plugin Management" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="library/browse.html" class="btn btn-neutral float-right" title="Library Browse" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

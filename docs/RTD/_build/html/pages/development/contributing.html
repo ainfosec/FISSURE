@@ -1,0 +1,230 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contributing to FISSURE &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="AI-Assisted Development" href="ai_assisted.html" />
+    <link rel="prev" title="Development" href="../development.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../development.html">Development</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Contributing to FISSURE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ai_assisted.html">AI-Assisted Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dashboard.html">Dashboard Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="framework_services.html">Extending Framework Services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html">Testing and Engineering Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation.html">Writing Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../development.html">Development</a></li>
+      <li class="breadcrumb-item active">Contributing to FISSURE</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/development/contributing.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="contributing-to-fissure">
+<h1>Contributing to FISSURE<a class="headerlink" href="#contributing-to-fissure" title="Link to this heading"></a></h1>
+<p>FISSURE welcomes contributions ranging from RF and protocol-specific
+capabilities to improved analysis, documentation, testing, hardware
+support, platform compatibility and integration with external systems.</p>
+<section id="choose-the-extension-point">
+<h2>Choose the Extension Point<a class="headerlink" href="#choose-the-extension-point" title="Link to this heading"></a></h2>
+<p>Begin with the intended operator or developer workflow rather than a
+specific implementation language, radio or class.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 66.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>If the contribution adds…</p></th>
+<th class="head"><p>Start with…</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A radio/protocol capability, local calculation on the node,
+tool integration, or automated workflow</p></td>
+<td><p>The <a class="reference internal" href="../plugins.html"><span class="doc">Plugins, Actions &amp; Operations</span></a> package, Action and Operation interfaces.</p></td>
+</tr>
+<tr class="row-odd"><td><p>A new presentation, plot, selection or local analytical tool</p></td>
+<td><p>Dashboard slots and UI components, with reusable
+analysis algorithms kept in Qt-independent utilities.</p></td>
+</tr>
+<tr class="row-even"><td><p>Shared Target, SOI, Detection or other operational behavior</p></td>
+<td><p>The authoritative framework state and message path in
+<a class="reference internal" href="../components.html"><span class="doc">Framework Architecture</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>A new source of externally supplied information</p></td>
+<td><p>The Listening Post architecture for hub-hosted inputs,
+or a Sensor Node plugin when the input belongs to a node.</p></td>
+</tr>
+<tr class="row-even"><td><p>A hardware family</p></td>
+<td><p>Hardware discovery/configuration, compatible Action metadata
+and the relevant plugin’s actual driver/processing code.</p></td>
+</tr>
+<tr class="row-odd"><td><p>A protocol reference or declarative packet format</p></td>
+<td><p>The shared Library, definition validators and evidence
+workflow, rather than an independent runtime catalog.</p></td>
+</tr>
+<tr class="row-even"><td><p>An external graphical tool</p></td>
+<td><p>The curated tool launcher or a plugin GUI Operation with the
+applicable local and remote presentation behavior.</p></td>
+</tr>
+<tr class="row-odd"><td><p>A system dependency, driver or platform setup improvement</p></td>
+<td><p>The OS-specific installer lists, role selections and
+deployment scripts.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Prefer a focused plugin contribution when practical. A new plugin
+usually needs no Dashboard feature-specific page or change to
+HIPRFISR. The existing schema-driven controls, node execution and
+result interfaces make many new capabilities available directly.</p>
+</section>
+<section id="contributor-workflow">
+<h2>Contributor Workflow<a class="headerlink" href="#contributor-workflow" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Fork or clone the repository’s <code class="docutils literal notranslate"><span class="pre">Python3</span></code> branch in a user-owned
+development directory and install the relevant runtime.</p></li>
+<li><p>Read <a class="reference external" href="https://github.com/ainfosec/FISSURE/blob/Python3/AGENTS.md">AGENTS.md</a>,
+the appropriate guidance and active plan, and the working code.</p></li>
+<li><p>Identify the owner of the behavior, parameter data and resulting
+records. Review representative examples from the same capability
+area.</p></li>
+<li><p>Create a focused feature branch and implement the smallest
+appropriate change.</p></li>
+<li><p>Validate the affected workflow, including error and cleanup paths.</p></li>
+<li><p>Update the relevant documentation, tests and change log so another
+developer can reproduce and understand the contribution.</p></li>
+<li><p>Open a pull request with a description of the intended behavior,
+dependencies, relevant screenshots or results, and validation scope.</p></li>
+</ol>
+<p>For example, from a checkout of your fork:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>switch<span class="w"> </span>Python3
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>feature/my-capability
+git<span class="w"> </span>status
+</pre></div>
+</div>
+<p>Inspect the diff before staging the intended files. Commit only
+what belongs to the contribution and push the branch to your fork.
+Do not include local configuration containing private addresses
+or secrets, generated certificates, experimental recordings or
+unrelated build outputs.</p>
+<p>The guide in <a class="reference internal" href="validation.html"><span class="doc">Testing and Engineering Validation</span></a> describes how to distinguish code
+checks, controlled integration tests and hardware verification.</p>
+</section>
+<section id="working-with-the-maintainers">
+<h2>Working With the Maintainers<a class="headerlink" href="#working-with-the-maintainers" title="Link to this heading"></a></h2>
+<p>Use the GitHub
+<a class="reference external" href="https://github.com/ainfosec/FISSURE/discussions">Discussions</a>
+area or project community for early design questions. File a
+<a class="reference external" href="https://github.com/ainfosec/FISSURE/issues">GitHub issue</a>
+for a reproducible defect or focused proposal. Larger architectural
+changes are easier to evaluate if accompanied by a short plan
+explaining the proposed responsibility boundaries, data model and
+expected workflows.</p>
+<p>Maintain compatibility with local and remote Sensor Nodes where
+appropriate. Avoid an unrelated migration simply because a nearby
+implementation could also be improved. For an established plugin,
+consider compatibility with saved playlists, existing Action
+identifiers, deployment and current user-facing parameters.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../development.html" class="btn btn-neutral float-left" title="Development" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ai_assisted.html" class="btn btn-neutral float-right" title="AI-Assisted Development" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

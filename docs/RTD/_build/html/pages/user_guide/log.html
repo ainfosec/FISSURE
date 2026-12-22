@@ -1,0 +1,177 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log Workspace &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Plugins, Actions &amp; Operations" href="../plugins.html" />
+    <link rel="prev" title="Archive" href="library/archive.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tactical.html">Tactical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="signal_analysis/index.html">Signal Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../operation.html">User Guide</a></li>
+      <li class="breadcrumb-item active">Log Workspace</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/user_guide/log.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="log-workspace">
+<h1>Log Workspace<a class="headerlink" href="#log-workspace" title="Link to this heading"></a></h1>
+<p>The Log workspace provides access to the active system log file on the
+Dashboard computer and an editor for taking session notes. It is
+useful for reviewing execution events, diagnosing software issues and
+assembling a record of an investigation or test session.</p>
+<section id="reading-and-filtering">
+<h2>Reading and Filtering<a class="headerlink" href="#reading-and-filtering" title="Link to this heading"></a></h2>
+<p>The system log view reads the file associated with the Dashboard logger’s
+configured file handler. It may contain entries for multiple components
+when they write to the same file, but it is not a central aggregation
+of every remote node’s logs. For a selected node’s recent operational log
+and current activity, use <a class="reference internal" href="sensor_nodes/activity.html"><span class="doc">Node Activity</span></a>.</p>
+<p>The Log tab provides two filter groups and corresponding Refresh controls.</p>
+<ul class="simple">
+<li><p>The exclusion group removes lines matching any checked category.</p></li>
+<li><p>The inclusion group displays lines matching any checked category.</p></li>
+</ul>
+<p>Categories include heartbeats, HIPRFISR, Sensor Node, Dashboard,
+DEBUG, INFO, WARNING and ERROR. The filter implementation matches
+component names, heartbeat text and severity markers in log lines.
+Filters affect the displayed text rather than altering the source file.
+Use the appropriate Refresh control after changing selections.</p>
+<p>If the active logger has no file handler, or its log file is unavailable,
+the workspace reports the problem rather than silently using an unrelated
+file. <strong>Options</strong> opens the Dashboard Options dialog for logging-level
+configuration.</p>
+</section>
+<section id="session-notes-and-export">
+<h2>Session Notes and Export<a class="headerlink" href="#session-notes-and-export" title="Link to this heading"></a></h2>
+<p>Use the Session Notes text area to document relevant decisions,
+observations, test conditions and other context that is not captured
+by the automatic log messages.</p>
+<p>The <strong>Save as</strong> control exports a log file containing the selected
+System Log and/or Session Notes sections. System Log export reads
+the full underlying active log, not just the currently filtered
+display. The export cannot overwrite the active log file through
+this control. The default destination is the Session Logs directory
+under FISSURE’s Logs directory.</p>
+<p>Logs may contain operational details, identifiers, file paths,
+parameter values, or other information that should not be shared
+publicly. Review exports and notes before distributing them.</p>
+</section>
+<section id="log-implementation">
+<h2>Log Implementation<a class="headerlink" href="#log-implementation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/LogTabSlots.py</span></code> resolves the configured
+log path using <code class="docutils literal notranslate"><span class="pre">fissure.utils.get_log_file_path</span></code>, applies
+inclusion/exclusion filtering and exports selected sections.
+Logging configuration and file-handler resolution are implemented
+in <code class="docutils literal notranslate"><span class="pre">fissure/utils/common.py</span></code>. The Dashboard log file remains a
+separate information source from native Detections, SOIs, Targets,
+and managed Artifacts.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="library/archive.html" class="btn btn-neutral float-left" title="Archive" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../plugins.html" class="btn btn-neutral float-right" title="Plugins, Actions &amp; Operations" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

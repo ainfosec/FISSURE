@@ -1,0 +1,216 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plugins, Actions &amp; Operations &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Plugin Packaging" href="plugins/package_structure.html" />
+    <link rel="prev" title="Log Workspace" href="user_guide/log.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="operation.html">User Guide</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Plugins, Actions &amp; Operations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="plugins/package_structure.html">Plugin Packaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/actions.html">Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/operations.html">Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/framework_results.html">Framework Callbacks and Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/hardware_flowgraphs.html">Hardware and GNU Radio Code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/deployment.html">Plugin Deployment and Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/examples.html">Developing a Plugin Capability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/catalog.html">Included Plugin Catalog</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Plugins, Actions &amp; Operations</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/pages/plugins.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="plugins-actions-operations">
+<h1>Plugins, Actions &amp; Operations<a class="headerlink" href="#plugins-actions-operations" title="Link to this heading"></a></h1>
+<p>FISSURE’s extensibility is centered on plugins. A plugin packages related
+capabilities, their execution implementations, and the supporting files
+they require. A plugin can expose multiple Actions, and Actions can launch
+one or more Operations. The Action interface allows the framework to
+discover and configure capabilities without building a separate graphical
+interface for each new implementation.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/actions_operations_automation.png"><img alt="FISSURE diagram contrasting a focused Action and coordinated execution of multiple Operations." src="../_images/actions_operations_automation.png" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">A focused Action can launch an Operation, while an Action can also
+coordinate more complex workflows through several Operations.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>A capability can be reused from different Dashboard workspaces, supported
+external interfaces, or node-owned automation when its metadata and
+execution context allow it. Operations run on Sensor Nodes, use the
+framework’s lifecycle and shared data services, and may interact with
+hardware, external tools, local files or other authorized data sources.</p>
+<p>These pages explain how the plugin system is implemented and how to
+develop a plugin that integrates with it. The examples are intended for
+understanding the framework, not a substitute for validating the actual
+hardware or software dependencies on the executing node.</p>
+<p>See <a class="reference internal" href="architecture/execution.html"><span class="doc">Execution Architecture</span></a> for the system-wide execution
+architecture and <a class="reference internal" href="user_guide/sensor_nodes/plugins.html"><span class="doc">Node Plugin Management</span></a> for operator
+plugin management. The repository’s
+<a class="reference external" href="https://github.com/ainfosec/FISSURE/blob/Python3/docs/ai/plugins.md">plugin development guidance</a>
+contains additional implementation conventions and validated lessons.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="plugins/package_structure.html">Plugin Packaging</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="plugins/package_structure.html#plugin-directory-structure">Plugin Directory Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/package_structure.html#package-identity">Package Identity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/package_structure.html#plugin-example-locations">Plugin Example Locations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="plugins/actions.html">Actions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="plugins/actions.html#discovery-and-configuration">Discovery and Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/actions.html#action-schema">Action Schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/actions.html#tags-and-workflow-membership">Tags and Workflow Membership</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/actions.html#reserved-execution-context-tags">Reserved Execution Context Tags</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/actions.html#hardware-compatibility-and-dispatch">Hardware Compatibility and Dispatch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/actions.html#delegating-existing-actions">Delegating Existing Actions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="plugins/operations.html">Operations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="plugins/operations.html#operation-interface">Operation Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/operations.html#execution-on-the-sensor-node">Execution on the Sensor Node</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/operations.html#lifecycle-and-stop-handling">Lifecycle and Stop Handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/operations.html#operation-source-files">Operation Source Files</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="plugins/framework_results.html">Framework Callbacks and Results</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="plugins/framework_results.html#standard-framework-interfaces">Standard Framework Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/framework_results.html#callback-data-contracts">Callback Data Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/framework_results.html#managed-artifact-creation">Managed Artifact Creation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/framework_results.html#inspection-results">Inspection Results</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="plugins/hardware_flowgraphs.html">Hardware and GNU Radio Code</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="plugins/hardware_flowgraphs.html#hardware-selection">Hardware Selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/hardware_flowgraphs.html#runtime-resources">Runtime Resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/hardware_flowgraphs.html#gnu-radio-version-and-graph-layout">GNU Radio Version and Graph Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/hardware_flowgraphs.html#graph-and-external-program-lifecycle">Graph and External Program Lifecycle</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="plugins/deployment.html">Plugin Deployment and Setup</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="plugins/deployment.html#inventory-and-versioning">Inventory and Versioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/deployment.html#safe-package-deployment">Safe Package Deployment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/deployment.html#setup-hook-contract">Setup Hook Contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/deployment.html#removal-and-dependency-safety">Removal and Dependency Safety</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="plugins/examples.html">Developing a Plugin Capability</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="plugins/examples.html#example-action">Example Action</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/examples.html#example-operation">Example Operation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/examples.html#reviewing-the-task-in-fissure">Reviewing the Task in FISSURE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/examples.html#existing-examples-to-inspect">Existing Examples to Inspect</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/examples.html#plugin-validation">Plugin Validation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="plugins/catalog.html">Included Plugin Catalog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="plugins/catalog.html#core-and-example-packages">Core and Example Packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/catalog.html#rf-and-protocol-packages">RF and Protocol Packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/catalog.html#other-signal-and-media-analysis">Other Signal and Media Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins/catalog.html#source-and-capability-details">Source and Capability Details</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="user_guide/log.html" class="btn btn-neutral float-left" title="Log Workspace" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="plugins/package_structure.html" class="btn btn-neutral float-right" title="Plugin Packaging" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

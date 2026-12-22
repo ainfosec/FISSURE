@@ -11,7 +11,7 @@ This is not intended to duplicate class-by-class code documentation. Inspect the
 FISSURE is designed around several broad principles:
 
 - The Dashboard is an operator interface, not the execution environment for remote RF work.
-- HIPRFISR is the central coordination hub between clients, Sensor Nodes, specialized backend services, shared state, TAK, and other integrations.
+- HIPRFISR is the central coordination hub between the Dashboard, Sensor Nodes, shared state, TAK, Listening Posts, and other integrations.
 - Sensor Nodes own hardware-facing execution and plugin Operations.
 - Plugins should extend the framework rather than create parallel execution, messaging, lifecycle, or data-model systems.
 - Structured results should move through existing FISSURE callbacks and shared data types.
@@ -33,12 +33,9 @@ The main runtime architecture is:
                                PAIR / ZMQ
                                     |
                                     v
-+----------------+        +---------+----------+        +----------------+
-| Protocol       |<------>|                    |<------>| Target Signal  |
-| Discovery      | DEALER |      HIPRFISR      | DEALER | Identification|
-| (specialized)  |/ROUTER |       Hub          |/ROUTER | (specialized) |
-+----------------+        |                    |        +----------------+
-                          |                    |
+                          +---------+----------+
+                          |      HIPRFISR      |
+                          |         Hub        |
                           +---------+----------+
                                     |
                     ROUTER / DEALER command + heartbeat
@@ -119,8 +116,6 @@ It should be treated as the central routing and aggregation point between:
 
 - Dashboard clients;
 - Sensor Nodes;
-- Protocol Discovery;
-- Target Signal Identification;
 - TAK;
 - Listening Posts;
 - Artifact transfer services;
@@ -202,28 +197,13 @@ For example, Operations should use injected callbacks such as:
 
 The Sensor Node then applies normal framework behavior and forwards results to HIPRFISR.
 
-## Specialized Backend Components
+## Signal Analysis and Optional Backend Integrations
 
-FISSURE still contains specialized backend components such as:
+Signal Analysis is a Dashboard workspace. Protocol Discovery is implemented by its Dashboard slot modules and Qt-independent protocol analysis utilities. Hardware-facing capabilities use the selected Sensor Node and the plugin Action/Operation execution path.
 
-- Protocol Discovery (`PD`);
-- Target Signal Identification (`TSI`).
+The hub retains a backend ROUTER interface for applicable integrations. `examples/external_component.py` illustrates an optional external DEALER client. It is not automatically started by FISSURE and does not establish a stable public API.
 
-These connect to HIPRFISR through the backend ROUTER/DEALER path and maintain their own heartbeat/message loops.
-
-They are valid parts of the current architecture, but they should not automatically be treated as the extension point for every new signal-analysis capability.
-
-Modern FISSURE development increasingly uses:
-
-- plugins;
-- Actions;
-- Operations;
-- shared framework callbacks;
-- Dashboard Signal Analysis workflows.
-
-Before adding logic to PD or TSI, confirm that the capability truly belongs in that specialized service rather than in a plugin Operation or reusable framework service.
-
-Do not refactor legacy components merely because newer plugin-based patterns exist unless the task specifically calls for that migration.
+Choose the extension point based on responsibility: Dashboard presentation and local analysis, reusable processing utilities, node-executed plugin Operations, or hub-level coordination and integration. Inspect the applicable source before making a framework change.
 
 ## Communications Model
 
@@ -242,7 +222,7 @@ sender
   -> framework/state/UI action
 ```
 
-This pattern is used throughout Dashboard, HIPRFISR, Sensor Node, PD, and TSI communications.
+This pattern is used throughout Dashboard, HIPRFISR, and Sensor Node communications.
 
 ### Preserve Existing Message Paths
 
@@ -625,7 +605,7 @@ If a new feature needs large-file movement, first determine whether it should us
 
 ## Library and Database Data
 
-HIPRFISR hosts the database-backed library/cache path used by the Dashboard and specialized components.
+HIPRFISR hosts the database-backed library/cache path used by the Dashboard.
 
 The Dashboard requests a cached representation of the library through HIPRFISR rather than treating the UI as the database owner.
 
@@ -771,10 +751,6 @@ Plugin Operation
         capability-specific runtime logic
         hardware/tool interaction
         plugin-specific generated results
-
-PD / TSI
-    own:
-        their specialized processing responsibilities
 
 TAK
     receives:
@@ -982,7 +958,6 @@ Instead:
 Examples of transition areas may include:
 
 - older built-in flow-graph execution versus plugin Operations;
-- specialized PD/TSI services versus newer Signal Analysis/plugin workflows;
 - evolving provenance/execution context;
 - legacy record shapes that are still accepted for compatibility.
 

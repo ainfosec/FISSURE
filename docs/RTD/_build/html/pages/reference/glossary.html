@@ -1,0 +1,315 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FISSURE Glossary &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Implementation Locator" href="source_index.html" />
+    <link rel="prev" title="Reference &amp; Resources" href="../reference.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">FISSURE Glossary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="source_index.html">Implementation Locator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="publications.html">Publications and Demonstrations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="community.html">Learning, Community and Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../about.html">About and Credits</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../reference.html">Reference &amp; Resources</a></li>
+      <li class="breadcrumb-item active">FISSURE Glossary</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/reference/glossary.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="fissure-glossary">
+<h1>FISSURE Glossary<a class="headerlink" href="#fissure-glossary" title="Link to this heading"></a></h1>
+<p>This glossary describes terminology as used in FISSURE.
+Refer to the linked chapters for the full workflow or implementation
+contract. Some words have broader meanings in other RF and cyber
+software.</p>
+<section id="framework-and-execution-terms">
+<h2>Framework and Execution Terms<a class="headerlink" href="#framework-and-execution-terms" title="Link to this heading"></a></h2>
+<dl class="simple glossary">
+<dt id="term-Dashboard">Dashboard<a class="headerlink" href="#term-Dashboard" title="Link to this term"></a></dt><dd><p>FISSURE’s operator interface. The frontend presents and manages
+UI state; the backend communicates with HIPRFISR. See
+<a class="reference internal" href="../architecture/system_components.html"><span class="doc">System Components</span></a>.</p>
+</dd>
+<dt id="term-HIPRFISR-Hub">HIPRFISR (Hub)<a class="headerlink" href="#term-HIPRFISR-Hub" title="Link to this term"></a></dt><dd><p>FISSURE’s central coordination component. It maintains shared
+state, routes node commands and results, handles Artifact
+tracking, distributes the Library cache and hosts integrations.
+It can run headlessly.</p>
+</dd>
+<dt id="term-Sensor-Node">Sensor Node<a class="headerlink" href="#term-Sensor-Node" title="Link to this term"></a></dt><dd><p>The local or remote runtime responsible for device access,
+plugin Operations, GPS/location context, resources and local
+Artifact storage.</p>
+</dd>
+<dt id="term-Node-UID">Node UID<a class="headerlink" href="#term-Node-UID" title="Link to this term"></a></dt><dd><p>A logical identifier for a Sensor Node. Distinct from a
+connection-specific transport identity, an assigned short ID,
+nickname or reported network address.</p>
+</dd>
+<dt id="term-Plugin">Plugin<a class="headerlink" href="#term-Plugin" title="Link to this term"></a></dt><dd><p>A deployable capability package containing Actions, Operations
+and any supporting code and resources. See <a class="reference internal" href="../plugins.html"><span class="doc">Plugins, Actions &amp; Operations</span></a>.</p>
+</dd>
+<dt id="term-Action">Action<a class="headerlink" href="#term-Action" title="Link to this term"></a></dt><dd><p>A discoverable, configurable plugin capability. Metadata and
+schema describe the operator interface; the Action dispatches
+one or more Operations or delegates existing Actions.</p>
+</dd>
+<dt id="term-Operation">Operation<a class="headerlink" href="#term-Operation" title="Link to this term"></a></dt><dd><p>An executable task instance using the Operation lifecycle
+interface on a Sensor Node. The runner provides callbacks,
+resource allocation and individual operation identity.</p>
+</dd>
+<dt id="term-Action-schema">Action schema<a class="headerlink" href="#term-Action-schema" title="Link to this term"></a></dt><dd><p>An Action’s parameter definition, used by the framework to
+render and collect user-configurable values. It is not a
+replacement for validating parameters in the implementation.</p>
+</dd>
+<dt id="term-Action-tag">Action tag<a class="headerlink" href="#term-Action-tag" title="Link to this term"></a></dt><dd><p>A string in the Action metadata used to discover or filter
+capabilities for a particular context or workflow.</p>
+</dd>
+<dt id="term-Execution-context">Execution context<a class="headerlink" href="#term-Execution-context" title="Link to this term"></a></dt><dd><p>Framework metadata relating execution to its initiating Action
+and other available context. It is distinct from user-supplied
+Operation parameters; see the active plan for the intended
+provenance model.</p>
+</dd>
+<dt id="term-Resource">Resource<a class="headerlink" href="#term-Resource" title="Link to this term"></a></dt><dd><p>A device, interface or other runtime dependency whose use must
+be coordinated between applicable Operations.</p>
+</dd>
+<dt id="term-Autorun">Autorun<a class="headerlink" href="#term-Autorun" title="Link to this term"></a></dt><dd><p>Node-managed execution of a configured playlist, including
+supported Action sequences, timing and detector conditions.
+See <a class="reference internal" href="../user_guide/sensor_nodes/autorun.html"><span class="doc">Autorun</span></a>.</p>
+</dd>
+<dt id="term-Listening-Post">Listening Post<a class="headerlink" href="#term-Listening-Post" title="Link to this term"></a></dt><dd><p>A hub-hosted service for integrating external information
+sources with the framework. Distinct from a Sensor Node
+plugin Operation.</p>
+</dd>
+</dl>
+</section>
+<section id="shared-information-terms">
+<h2>Shared Information Terms<a class="headerlink" href="#shared-information-terms" title="Link to this heading"></a></h2>
+<dl class="simple glossary">
+<dt id="term-SOI-Signal-of-Interest">SOI (Signal of Interest)<a class="headerlink" href="#term-SOI-Signal-of-Interest" title="Link to this term"></a></dt><dd><p>A record around which relevant RF signal information, analysis,
+observations and evidence can be organized. SOIs connect the
+Signal Analysis workflows.</p>
+</dd>
+<dt id="term-Target">Target<a class="headerlink" href="#term-Target" title="Link to this term"></a></dt><dd><p>A record representing an entity of investigative or operational
+interest, supporting context, tailored Actions, history and
+other associated information. Not automatically identical to
+a signal or one Detection.</p>
+</dd>
+<dt id="term-Detection">Detection<a class="headerlink" href="#term-Detection" title="Link to this term"></a></dt><dd><p>An observation produced by a sensor, Action or supported
+external source. It may include identifiers, measurements,
+protocol results and position where available.</p>
+</dd>
+<dt id="term-Artifact">Artifact<a class="headerlink" href="#term-Artifact" title="Link to this term"></a></dt><dd><p>A framework-managed file or collection of files, with identity,
+metadata and associated context. Storage and the binary
+transfer path allow the owning node’s results to be used
+elsewhere in the framework.</p>
+</dd>
+<dt id="term-Finding">Finding<a class="headerlink" href="#term-Finding" title="Link to this term"></a></dt><dd><p>A structured analytical result or piece of useful information
+associated with the relevant record and evidence. Distinct
+from the file containing the original evidence.</p>
+</dd>
+<dt id="term-Alert">Alert<a class="headerlink" href="#term-Alert" title="Link to this term"></a></dt><dd><p>An event or condition reported through a supported notification
+path that may require operator attention.</p>
+</dd>
+<dt id="term-Action-Recommendation">Action Recommendation<a class="headerlink" href="#term-Action-Recommendation" title="Link to this term"></a></dt><dd><p>A suggested follow-on Action with context and applicable
+parameters. The recommendation is not evidence that the
+suggested Action has already been executed.</p>
+</dd>
+<dt id="term-Library">Library<a class="headerlink" href="#term-Library" title="Link to this term"></a></dt><dd><p>The shared PostgreSQL-backed reference catalog and cached
+data used by FISSURE workflows.</p>
+</dd>
+<dt id="term-Packet-type">Packet type<a class="headerlink" href="#term-Packet-type" title="Link to this term"></a></dt><dd><p>A Library packet layout used by packet-construction workflows,
+including fields and configured values. A matching length
+is not verified protocol identity.</p>
+</dd>
+<dt id="term-Packet-format">Packet format<a class="headerlink" href="#term-Packet-format" title="Link to this term"></a></dt><dd><p>A declarative packet-identification and validation profile
+in the Library. It represents defined fields and checks,
+not a log of captured packets.</p>
+</dd>
+<dt id="term-Evidence">Evidence<a class="headerlink" href="#term-Evidence" title="Link to this term"></a></dt><dd><p>Recorded data, observations and analytical outputs supporting
+an investigation. Preserve source identity and the distinction
+between measurement and interpretation.</p>
+</dd>
+</dl>
+</section>
+<section id="rf-and-signal-processing-terms">
+<h2>RF and Signal Processing Terms<a class="headerlink" href="#rf-and-signal-processing-terms" title="Link to this heading"></a></h2>
+<dl class="simple glossary">
+<dt id="term-SDR-Software-Defined-Radio">SDR (Software-Defined Radio)<a class="headerlink" href="#term-SDR-Software-Defined-Radio" title="Link to this term"></a></dt><dd><p>A radio with digitally controlled/software-implemented
+signal-processing capabilities. Device-specific interfaces and
+signal-generation/acquisition paths depend on the hardware.</p>
+</dd>
+<dt id="term-RF-Radio-Frequency">RF (Radio Frequency)<a class="headerlink" href="#term-RF-Radio-Frequency" title="Link to this term"></a></dt><dd><p>Electromagnetic signals within the radio-frequency range.
+FISSURE workflows inspect measured signals and their
+associated protocol/operational context.</p>
+</dd>
+<dt id="term-IQ-In-phase-and-Quadrature">IQ (In-phase and Quadrature)<a class="headerlink" href="#term-IQ-In-phase-and-Quadrature" title="Link to this term"></a></dt><dd><p>Paired components of a complex sample representing a signal.
+IQ files require a known representation (data type, sample
+rate, and applicable center frequency) to interpret correctly.</p>
+</dd>
+<dt id="term-SigMF-Signal-Metadata-Format">SigMF (Signal Metadata Format)<a class="headerlink" href="#term-SigMF-Signal-Metadata-Format" title="Link to this term"></a></dt><dd><p>A standard pairing signal sample data with structured metadata
+used by applicable FISSURE IQ workflows.</p>
+</dd>
+<dt id="term-Flow-graph">Flow graph<a class="headerlink" href="#term-Flow-graph" title="Link to this term"></a></dt><dd><p>A GNU Radio signal-processing graph, represented in the
+source tree by design and/or generated Python files.
+A graph’s existence does not automatically expose a plugin
+Action or guarantee compatibility with a device.</p>
+</dd>
+<dt id="term-OOT-Out-of-Tree-Module">OOT (Out-of-Tree Module)<a class="headerlink" href="#term-OOT-Out-of-Tree-Module" title="Link to this term"></a></dt><dd><p>An additional GNU Radio module installed outside its core
+distribution. Compatibility depends on the GNU Radio and
+build environment.</p>
+</dd>
+<dt id="term-Demodulation">Demodulation<a class="headerlink" href="#term-Demodulation" title="Link to this term"></a></dt><dd><p>Recovering information-bearing candidate symbols or bits
+from a modulated signal. Output may require correction,
+decoding and validation.</p>
+</dd>
+<dt id="term-Framing">Framing<a class="headerlink" href="#term-Framing" title="Link to this term"></a></dt><dd><p>Identifying candidate message boundaries and organization
+within an observed bitstream.</p>
+</dd>
+<dt id="term-CRC-Cyclic-Redundancy-Check">CRC (Cyclic Redundancy Check)<a class="headerlink" href="#term-CRC-Cyclic-Redundancy-Check" title="Link to this term"></a></dt><dd><p>A checksum derived using polynomial arithmetic over
+binary data. A CRC hypothesis obtained from a capture
+should be independently evaluated before treating it as a
+verified format check.</p>
+</dd>
+<dt id="term-Geolocation">Geolocation<a class="headerlink" href="#term-Geolocation" title="Link to this term"></a></dt><dd><p>Determining or estimating geographic position from available
+observations or reported information. Distinguish the
+observer position, self-reported location and estimated
+emitter location.</p>
+</dd>
+<dt id="term-Direction-finding-DF">Direction finding (DF)<a class="headerlink" href="#term-Direction-finding-DF" title="Link to this term"></a></dt><dd><p>Estimating a signal’s direction of arrival or related bearing
+using applicable measurement hardware and methods. A bearing
+is not a complete geographic position.</p>
+</dd>
+</dl>
+</section>
+<section id="integration-and-transport-terms">
+<h2>Integration and Transport Terms<a class="headerlink" href="#integration-and-transport-terms" title="Link to this heading"></a></h2>
+<dl class="simple glossary">
+<dt id="term-TAK-Team-Awareness-Kit">TAK (Team Awareness Kit)<a class="headerlink" href="#term-TAK-Team-Awareness-Kit" title="Link to this term"></a></dt><dd><p>A family of situational-awareness applications and services.
+FISSURE can interoperate through TAK Server and CoT.</p>
+</dd>
+<dt id="term-CoT-Cursor-on-Target">CoT (Cursor on Target)<a class="headerlink" href="#term-CoT-Cursor-on-Target" title="Link to this term"></a></dt><dd><p>An event representation used by TAK integrations for location,
+status, message/detail information and associated resources.</p>
+</dd>
+<dt id="term-Xpra">Xpra<a class="headerlink" href="#term-Xpra" title="Link to this term"></a></dt><dd><p>A graphical session technology used to display compatible
+remote node GUI applications on the Dashboard computer.</p>
+</dd>
+<dt id="term-ZMQ-ZeroMQ">ZMQ (ZeroMQ)<a class="headerlink" href="#term-ZMQ-ZeroMQ" title="Link to this term"></a></dt><dd><p>The messaging library used by FISSURE’s IP/IPC command,
+heartbeat and binary transfer services.</p>
+</dd>
+<dt id="term-IPC-Interprocess-Communication">IPC (Interprocess Communication)<a class="headerlink" href="#term-IPC-Interprocess-Communication" title="Link to this term"></a></dt><dd><p>Local transport between processes on the same system.
+Local controls use IPC without requiring a separate remote
+computer.</p>
+</dd>
+<dt id="term-Meshtastic">Meshtastic<a class="headerlink" href="#term-Meshtastic" title="Link to this term"></a></dt><dd><p>A radio mesh and related software interface used for
+supported lower-throughput messaging and position workflows.</p>
+</dd>
+<dt id="term-Apptainer">Apptainer<a class="headerlink" href="#term-Apptainer" title="Link to this term"></a></dt><dd><p>A container system used for role-specific FISSURE software
+environments. The host still provides applicable hardware
+drivers, device permissions and external services.</p>
+</dd>
+<dt id="term-RTSP-RTP">RTSP / RTP<a class="headerlink" href="#term-RTSP-RTP" title="Link to this term"></a></dt><dd><p>Protocols used by compatible Base plugin media streaming
+implementations. Announcing a media endpoint through CoT
+is separate from carrying the media data itself.</p>
+</dd>
+</dl>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../reference.html" class="btn btn-neutral float-left" title="Reference &amp; Resources" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="source_index.html" class="btn btn-neutral float-right" title="Implementation Locator" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

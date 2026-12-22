@@ -1,26 +1,26 @@
+
+
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" data-content_root="../">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hardware &mdash; FISSURE  documentation</title>
+  <title>Hardware &amp; Integrations &mdash; FISSURE  documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
   
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
-  
-        <script src="../_static/documentation_options.js?v=5929fcd5"></script>
-        <script src="../_static/doctools.js?v=9a2dae69"></script>
-        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Components" href="components.html" />
-    <link rel="prev" title="Installation" href="installation.html" /> 
+    <link rel="next" title="SDRs and Hardware Configuration" href="hardware/radios.html" />
+    <link rel="prev" title="Included Plugin Catalog" href="plugins/catalog.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -42,24 +42,24 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Hardware</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#supported-peripherals">Supported Peripherals</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#supported-sensor-node-hardware">Supported Sensor Node Hardware</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#notes">Notes</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#limesdr-notes">LimeSDR Notes</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#new-usrp-x310">New USRP X310</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#updating-hackrf-firmware">Updating HackRF Firmware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Hardware &amp; Integrations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hardware/radios.html">SDRs and Hardware Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/wireless.html">Wireless and Specialized Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/position.html">Position Sources and Mesh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/tak.html">TAK and CoT Interoperability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/external_tools.html">External Applications and GUI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/media.html">Camera and Audio Integration</a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="components.html">Components</a></li>
-<li class="toctree-l1"><a class="reference internal" href="operation.html">Operation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="development.html">Development</a></li>
-<li class="toctree-l1"><a class="reference internal" href="about.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Reference &amp; Resources</a></li>
 </ul>
 
         </div>
@@ -76,7 +76,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Hardware</li>
+      <li class="breadcrumb-item active">Hardware &amp; Integrations</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/pages/hardware.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -86,135 +86,69 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="hardware">
-<h1>Hardware<a class="headerlink" href="#hardware" title="Link to this heading">¶</a></h1>
-<p>FISSURE was designed to be flexible in its support for integration of commercial-off-the-shelf (COTS) and non-COTS devices. The receive and transmit capabilities within FISSURE are subject to the limitations inherent to the connected hardware. Any device that can be networked and configured through scripting could be supported within FISSURE. More hardware devices and capabilities will be added over time.</p>
-<p>Hardware is utilized by FISSURE through the following ways:</p>
-<ul class="simple">
-<li><p>Example commands for third-party tools accessed from the menu</p></li>
-<li><p>Target Signal Identifcation (TSI) flow graphs for detection and signal conditioning</p></li>
-<li><p>Protocol Discovery flow graphs for demodulation purposes</p></li>
-<li><p>Attack scripts and flow graphs for single-stage, multi-stage, and fuzzing attacks</p></li>
-<li><p>IQ recording, playback, and inspection in the IQ Data tab</p></li>
-<li><p>Transmitting signal playlists in the Archive tab</p></li>
-<li><p>Transmitting Scapy messages crafted in the Packet Crafter tab</p></li>
+  <section id="hardware-integrations">
+<h1>Hardware &amp; Integrations<a class="headerlink" href="#hardware-integrations" title="Link to this heading"></a></h1>
+<p>FISSURE integrates radios, sensors, external applications and data
+services through the capabilities available on a Sensor Node. The
+framework coordinates these resources; drivers, signal-processing
+implementations, protocol tools and plugin Operations provide the
+underlying device-specific functionality.</p>
+<p>A hardware type in the configuration interface does not guarantee that
+every workflow supports that hardware. A working deployment combines
+a compatible Action, the correct hardware configuration, driver and
+runtime dependencies, and an appropriate physical setup.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="hardware/radios.html">SDRs and Hardware Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hardware/radios.html#recognized-radio-families">Recognized Radio Families</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/radios.html#connecting-a-radio">Connecting a Radio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/radios.html#node-hardware-registry">Node Hardware Registry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/radios.html#hardware-selection-and-parameters">Hardware Selection and Parameters</a></li>
 </ul>
-<section id="supported-peripherals">
-<h2>Supported Peripherals<a class="headerlink" href="#supported-peripherals" title="Link to this heading">¶</a></h2>
-<p>The following is a list of “supported” peripheral hardware with varying levels of integration:</p>
-<ul class="simple">
-<li><p>USRP: X3xx, B2xx, B20xmini, USRP2, N2xx, X410</p></li>
-<li><p>HackRF</p></li>
-<li><p>RTL2832U</p></li>
-<li><p>802.11 Adapters</p></li>
-<li><p>LimeSDR</p></li>
-<li><p>bladeRF, bladeRF 2.0 micro</p></li>
-<li><p>Open Sniffer</p></li>
-<li><p>PlutoSDR</p></li>
-<li><p>SDRplay: RSPduo, RSPdx, RSPdx R2</p></li>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hardware/wireless.html">Wireless and Specialized Interfaces</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hardware/wireless.html#wi-fi-adapter-configuration">Wi-Fi Adapter Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/wireless.html#bluetooth-and-protocol-interfaces">Bluetooth and Protocol Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/wireless.html#software-installation-and-testing">Software Installation and Testing</a></li>
 </ul>
-</section>
-<section id="supported-sensor-node-hardware">
-<h2>Supported Sensor Node Hardware<a class="headerlink" href="#supported-sensor-node-hardware" title="Link to this heading">¶</a></h2>
-<p>Remote sensor nodes have been tested on the following hardware: (coming soon)</p>
-</section>
-<section id="notes">
-<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
-<p>The following are miscellaneous notes regarding particular hardware models.</p>
-<section id="limesdr-notes">
-<h3>LimeSDR Notes<a class="headerlink" href="#limesdr-notes" title="Link to this heading">¶</a></h3>
-<p><strong>Links</strong></p>
-<ul class="simple">
-<li><p><a class="reference external" href="https://wiki.myriadrf.org/Lime_Suite">https://wiki.myriadrf.org/Lime_Suite</a></p></li>
-<li><p><a class="reference external" href="https://wiki.myriadrf.org/Gr-limesdr_Plugin_for_GNURadio">https://wiki.myriadrf.org/Gr-limesdr_Plugin_for_GNURadio</a></p></li>
-<li><p><a class="reference external" href="https://myriadrf.org/news/limesdr-made-simple-part-1/">https://myriadrf.org/news/limesdr-made-simple-part-1/</a></p></li>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hardware/position.html">Position Sources and Mesh</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hardware/position.html#position-sources">Position Sources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/position.html#gps-receiver-setup">GPS Receiver Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/position.html#meshtastic-connectivity">Meshtastic Connectivity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/position.html#position-and-rf-evidence">Position and RF Evidence</a></li>
 </ul>
-<p><strong>Installing</strong></p>
-<p><em>From Repo</em></p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">sudo add-apt-repository -y ppa:myriadrf/drivers</span>
-<span class="go">sudo apt-get update</span>
-<span class="go">sudo apt-get install limesuite liblimesuite-dev limesuite-udev limesuite-images</span>
-<span class="go">sudo apt-get install soapysdr-tools soapysdr-module-lms7</span>
-</pre></div>
-</div>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>soapysdr-tools<span class="w"> </span>was<span class="w"> </span>called<span class="w"> </span>soapysdr<span class="w"> </span>on<span class="w"> </span>older<span class="w"> </span>packages
-<span class="go">sudo apt-get install soapysdr soapysdr-module-lms7</span>
-</pre></div>
-</div>
-<p><em>From Source</em></p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">sudo apt-get install libboost-all-dev swig</span>
-
-<span class="go">git clone https://github.com/myriadrf/gr-limesdr</span>
-
-<span class="go">cd gr-limesdr</span>
-<span class="go">mkdir build</span>
-<span class="go">cd build</span>
-<span class="go">cmake ..</span>
-<span class="go">make</span>
-<span class="go">sudo make install</span>
-<span class="go">sudo ldconfig</span>
-</pre></div>
-</div>
-<p><strong>Other Notes</strong></p>
-<ul class="simple">
-<li><p><cite>LimeUtil --find</cite></p></li>
-<li><p>LimeSDR-USB and LimeSDR-PCIe sample rate must be no more than 61.44 MS/s.</p></li>
-<li><p>Gain range must be 0dB–70dB (60 on transmit, 70 on receive).</p></li>
-<li><p>Up to 10 dBm</p></li>
-<li><p>Analog filter bandw. (callback function value): Enter RX analog filter bandwidth for each channel. 0 means that analog filter is turned OFF.</p></li>
-<li><p>RX analog filter bandwidth range must be 1.5MHz–130MHz.</p></li>
-<li><p>Digital filter bandw. (callback function value):Enter RX digital filter bandwidth for each channel. 0 means that digital filter is turned OFF.</p></li>
-<li><p>RX digital filter bandwidth should not be higher than sampling rate.</p></li>
-<li><p>LimeSDR v1.4s</p></li>
-<li><p><cite>LimeSuiteGUI</cite></p></li>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hardware/tak.html">TAK and CoT Interoperability</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hardware/tak.html#communication-roles">Communication Roles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/tak.html#configuration-on-the-hub">Configuration on the Hub</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/tak.html#local-tak-server">Local TAK Server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/tak.html#validate-the-connection">Validate the Connection</a></li>
 </ul>
-</section>
-<section id="new-usrp-x310">
-<h3>New USRP X310<a class="headerlink" href="#new-usrp-x310" title="Link to this heading">¶</a></h3>
-<ol class="arabic simple">
-<li><p>Plug 10 GbE into second slot on USRP</p></li>
-<li><p>Set computer IP to 192.168.40.1. Ping 192.168.40.2. Run <cite>uhd_find_devices</cite>. If there is an RFNOC error about a missing folder, download a UHD release and copy the folder:</p></li>
-<li><p><cite>wget https://codeload.github.com/EttusResearch/uhd/zip/release_003_010_003_000 -O uhd.zip</cite></p></li>
-<li><p><cite>unzip uhd.zip</cite></p></li>
-<li><p><cite>cd uhd-release_003_010_003_000/host/include</cite></p></li>
-<li><p><cite>sudo cp -Rv uhd/rfnoc /usr/share/uhd/</cite></p></li>
-<li><p>Try to run flow graph. It will print out instructions for matching FPGA images for current version of UHD.</p></li>
-<li><p><cite>/home/user/lib/uhd/utils/uhd_images_downloader.py</cite> or  <cite>/usr/lib/uhd/utils/uhd_images_downloader.py</cite></p></li>
-<li><p><cite>/home/user/bin/uhd_image_loader –args=”type=x300,addr=192.168.40.2”</cite> or <cite>/usr/bin/uhd_image_loader” –args=”type=x300,addr=192.168.140.2”</cite></p></li>
-<li><p>Set MTU to 9000 for the 10 GbE network connection.</p></li>
-<li><p>Change IP address of USRP 10 GbE connection as needed:</p></li>
-</ol>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cd usr/lib/uhd/utils</span>
-<span class="go">./usrp_burn_mb_eeprom --args=&lt;optional device args&gt; --values=&quot;ip-addr3=192.168.140.2&quot;</span>
-</pre></div>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hardware/external_tools.html">External Applications and GUI</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hardware/external_tools.html#gnu-radio-and-survey-tools">GNU Radio and Survey Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/external_tools.html#remote-graphical-sessions">Remote Graphical Sessions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/external_tools.html#iqengine-and-data-tools">IQEngine and Data Tools</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hardware/media.html">Camera and Audio Integration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="hardware/media.html#local-or-remote-media-devices">Local or Remote Media Devices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/media.html#video-streaming">Video Streaming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/media.html#audio-streaming">Audio Streaming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware/media.html#saved-audio-and-artifacts">Saved Audio and Artifacts</a></li>
+</ul>
+</li>
+</ul>
 </div>
-<ol class="arabic simple" start="12">
-<li><p>Adjust this value to something like: <cite>sudo sysctl -w net.core.wmem_max=24862979</cite></p></li>
-</ol>
-</section>
-<section id="updating-hackrf-firmware">
-<h3>Updating HackRF Firmware<a class="headerlink" href="#updating-hackrf-firmware" title="Link to this heading">¶</a></h3>
-<p>Firmware is included with each HackRF <a class="reference external" href="https://github.com/greatscottgadgets/hackrf/releases">release</a>. Firmware updates allow for more advanced features like <em>hackrf_sweep</em>.</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">hackrf_spiflash -w ~/Installed_by_FISSURE/hackrf-2022.09.1/firmware-bin/hackrf_one_usb.bin</span>
-</pre></div>
-</div>
-<p><strong>Updating the CPLD</strong></p>
-<p>Older versions of HackRF firmware (prior to release 2021.03.1) require an additional step to program a bitstream into the CPLD.</p>
-<p>To update the CPLD image, first update the SPI flash firmware, libhackrf, and hackrf-tools to the version you are installing. Then:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">hackrf_cpldjtag -x firmware/cpld/sgpio_if/default.xsvf</span>
-</pre></div>
-</div>
-<p>After a few seconds, three LEDs should start blinking. This indicates that the CPLD has been programmed successfully. Reset the HackRF device by pressing the RESET button or by unplugging it and plugging it back in.</p>
-</section>
-</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="installation.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="components.html" class="btn btn-neutral float-right" title="Components" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="plugins/catalog.html" class="btn btn-neutral float-left" title="Included Plugin Catalog" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="hardware/radios.html" class="btn btn-neutral float-right" title="SDRs and Hardware Configuration" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

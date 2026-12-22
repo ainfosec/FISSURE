@@ -1,0 +1,180 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Packet Crafter &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Archive" href="archive.html" />
+    <link rel="prev" title="Gallery" href="gallery.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tactical.html">Tactical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../signal_analysis/index.html">Signal Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../library_workspace.html">Library Workspace</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="browse.html">Library Browse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery.html">Gallery</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Packet Crafter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="archive.html">Archive</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../operation.html">User Guide</a></li>
+          <li class="breadcrumb-item"><a href="../library_workspace.html">Library Workspace</a></li>
+      <li class="breadcrumb-item active">Packet Crafter</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/pages/user_guide/library/packet_crafter.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="packet-crafter">
+<h1>Packet Crafter<a class="headerlink" href="#packet-crafter" title="Link to this heading"></a></h1>
+<p>Packet Crafter is a Library-driven message construction tool. It
+provides field-level editing for known packet reference layouts
+and supports preparing serialized message data for offline tests,
+protocol development, or transfer to the Scapy editor for supported
+network packet types.</p>
+<section id="creating-test-message-data">
+<h2>Creating Test Message Data<a class="headerlink" href="#creating-test-message-data" title="Link to this heading"></a></h2>
+<p>Select a protocol and a packet subtype from the available reference
+records. The editor uses the Library’s field definitions and defined
+lengths to present the message fields. A custom entry can be displayed
+when a layout is not available. Field data can be entered in binary
+or hexadecimal; use <strong>All Binary</strong>, <strong>All Hex</strong>, and <strong>Restore Defaults</strong>
+to change representation or restore the baseline values.</p>
+<p>The editor presents both current and reference lengths. Inspect
+these before assembling a message, particularly where fields are
+not byte-aligned. <strong>Assemble</strong> combines field data into the displayed
+hexadecimal message in field order. The assembled hex alone may not
+encode the original bit length of a non-byte-aligned packet.</p>
+<p>The Packet Crafter includes protocol-specific CRC/checksum calculation
+routines for selected known definitions. These are not a general
+automatic CRC discovery engine. For investigation of an unknown
+integrity check or independently testing a candidate model,
+see <a class="reference internal" href="../signal_analysis/protocol_discovery/crc_analysis.html"><span class="doc">CRC Analysis</span></a>.</p>
+</section>
+<section id="message-files-and-representations">
+<h2>Message Files and Representations<a class="headerlink" href="#message-files-and-representations" title="Link to this heading"></a></h2>
+<p>The file controls support opening, saving or appending assembled message
+data where applicable. Import and Export preserve the packet editor’s
+field data in YAML, including the protocol, packet type, field names,
+representations, and values. The output formatting controls provide
+alternative common byte representations for using the assembled data
+in other applications.</p>
+<p>For supported network packet definitions, <strong>Open in Scapy</strong> transfers a
+composed layered packet to the interactive Scapy workspace. The
+Scapy-specific controls and ordinary field assembly controls depend on
+the selected protocol reference. Creating or exporting packet data is
+not the same as transmitting it.</p>
+</section>
+<section id="packet-crafter-implementation">
+<h2>Packet Crafter Implementation<a class="headerlink" href="#packet-crafter-implementation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/PacketCrafterTabSlots.py</span></code> handles Library-driven
+field selection, format conversion, defaults, assembly, selected
+protocol-specific integrity calculations, file import/export and the
+Scapy packet-building interface. This editor consumes Library packet
+type/field reference data, while Protocol Discovery can additionally
+consume independent declarative format definitions and validation rules.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="gallery.html" class="btn btn-neutral float-left" title="Gallery" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="archive.html" class="btn btn-neutral float-right" title="Archive" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

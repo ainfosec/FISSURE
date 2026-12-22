@@ -1,0 +1,243 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IQ Data &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Targets &amp; Actions" href="../targets_actions.html" />
+    <link rel="prev" title="CRC Analysis" href="protocol_discovery/crc_analysis.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tactical.html">Tactical</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Signal Analysis</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="sois.html">SOIs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="survey.html">Survey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="detector.html">Detector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="capture.html">Capture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inspection.html">Inspection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conditioner.html">Conditioner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features.html">Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="classifier.html">Classifier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="protocol_discovery/index.html">Protocol Discovery</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">IQ Data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../operation.html">User Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Signal Analysis</a></li>
+      <li class="breadcrumb-item active">IQ Data</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/pages/user_guide/signal_analysis/iq_data.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="iq-data">
+<h1>IQ Data<a class="headerlink" href="#iq-data" title="Link to this heading"></a></h1>
+<p>IQ Data provides a collection of file-oriented tools for manipulating,
+converting and examining sample data. It is useful for preparing a
+recording for analysis, making derived files, comparing samples, and
+working with datasets independently of live hardware.</p>
+<section id="shared-file-and-plot-controls">
+<h2>Shared File and Plot Controls<a class="headerlink" href="#shared-file-and-plot-controls" title="Link to this heading"></a></h2>
+<p>The shared file browser provides access to locally available recordings and
+managed Artifacts. Select the appropriate file, use the available
+download/access controls for managed evidence, choose its data type and
+load the samples into the plot. File controls provide access to local
+folders, refresh, rename and delete operations, and associated SigMF
+information where applicable.</p>
+<p>The plot supports sample range selection, cursor measurements and
+signal representations such as magnitude, frequency spectrum,
+instantaneous frequency, spectrogram, and phase. The tool area also
+offers elementary sample transformations and links to installed
+external analysis tools when their prerequisites are available.</p>
+<p>These are file-oriented tools: confirm the binary sample format and
+sample rate, and choose a separate output path whenever a transformation
+could overwrite source data. Several transformations operate on raw
+samples and do not automatically preserve every source metadata
+attribute. Keep original capture evidence and record processing settings
+for reproducibility.</p>
+</section>
+<section id="iq-data-tools">
+<h2>IQ Data Tools<a class="headerlink" href="#iq-data-tools" title="Link to this heading"></a></h2>
+<p>The tool buttons change the working tool panel without changing the
+shared file and plotting interface.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Tool</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Crop</p></td>
+<td><p>Extract a selected sample range from a file into a new recording.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Append</p></td>
+<td><p>Concatenate IQ files in the selected order, optionally adding
+zero-valued samples before and after each file.</p></td>
+</tr>
+<tr class="row-even"><td><p>Convert</p></td>
+<td><p>Convert selected sample files between supported numeric sample
+representations.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Normalize</p></td>
+<td><p>Scale sample values to a specified output range.</p></td>
+</tr>
+<tr class="row-even"><td><p>Resample</p></td>
+<td><p>Transform a file from an original sample rate to a requested new
+sample rate; complex data is processed as I and Q components.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Strip</p></td>
+<td><p>Remove leading or trailing samples below an amplitude threshold
+from selected IQ files; an overwrite option modifies the input.</p></td>
+</tr>
+<tr class="row-even"><td><p>Split</p></td>
+<td><p>Divide an input file into multiple output files.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Endianness</p></td>
+<td><p>Change byte order of samples in selected files.</p></td>
+</tr>
+<tr class="row-even"><td><p>Transfer</p></td>
+<td><p>Copy directory contents to a destination folder, including nested
+directories.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Overlap</p></td>
+<td><p>Plot two stored sample arrays together with offsets for visual
+comparison; the shorter array is zero-padded for display.</p></td>
+</tr>
+<tr class="row-even"><td><p>Timeslot</p></td>
+<td><p>Insert zero-valued samples between separated bursts to arrange
+them into evenly spaced timeslots.</p></td>
+</tr>
+<tr class="row-odd"><td><p>OFDM</p></td>
+<td><p>Examine OFDM symbol and cyclic-prefix regions, magnitude, phase,
+and constellation behavior of selected subcarriers.</p></td>
+</tr>
+<tr class="row-even"><td><p>OOK</p></td>
+<td><p>Generate and preview a synthetic on/off-keyed sample recording
+and save it to a file for offline analysis.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Tool capabilities depend on input format and the particular operation.
+For example, Timeslot expects complex float samples with existing
+zero-separated burst boundaries; it is not a general-purpose automatic
+burst detector. OFDM views require meaningful FFT/symbol and subcarrier
+parameters rather than automatically identifying an arbitrary OFDM signal.</p>
+</section>
+<section id="iq-data-implementation">
+<h2>IQ Data Implementation<a class="headerlink" href="#iq-data-implementation" title="Link to this heading"></a></h2>
+<p>The file utilities and plotting handlers reside in
+<code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/IQDataTabSlots.py</span></code>. They use the selected
+data representation, local file paths, and tool-specific settings
+to operate on samples, including NumPy and SciPy processing where
+applicable. This is distinct from the Conditioner and Features
+workspaces, which dispatch configurable plugin Actions to a Sensor Node.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="protocol_discovery/crc_analysis.html" class="btn btn-neutral float-left" title="CRC Analysis" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../targets_actions.html" class="btn btn-neutral float-right" title="Targets &amp; Actions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

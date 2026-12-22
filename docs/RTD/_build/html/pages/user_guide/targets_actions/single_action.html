@@ -1,0 +1,185 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Single Action &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Sequential Actions" href="sequential_actions.html" />
+    <link rel="prev" title="Targets Workspace" href="targets.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tactical.html">Tactical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../signal_analysis/index.html">Signal Analysis</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../targets_actions.html">Targets &amp; Actions</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="targets.html">Targets Workspace</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Single Action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sequential_actions.html">Sequential Actions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fuzzing.html">Fuzzing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scapy.html">Scapy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="listening_posts.html">Listening Posts Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../operation.html">User Guide</a></li>
+          <li class="breadcrumb-item"><a href="../targets_actions.html">Targets &amp; Actions</a></li>
+      <li class="breadcrumb-item active">Single Action</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/pages/user_guide/targets_actions/single_action.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="single-action">
+<h1>Single Action<a class="headerlink" href="#single-action" title="Link to this heading"></a></h1>
+<p>Single Action provides direct operator control of a configurable plugin
+Action running on a selected Sensor Node. It is a common execution
+interface for capabilities whose purpose and parameters are defined by
+the installed plugin, rather than a fixed collection of hardware-specific
+controls in the Dashboard.</p>
+<section id="action-preparation">
+<h2>Action Preparation<a class="headerlink" href="#action-preparation" title="Link to this heading"></a></h2>
+<p>Select an online node and appropriate hardware or the hardware-independent
+choice for the desired capability. <strong>Query Actions</strong> discovers available
+Actions from the node. The selected hardware and Action metadata determine
+the compatible choices. Select the plugin and Action, and use <strong>Customize</strong>
+to request the parameter schema.</p>
+<p>Review the generated controls and the requested configuration. A Target
+may be selected in the shared context selector when the Action belongs to
+an investigation. A Target recommendation can also stage a configuration
+in this panel; review it before starting. Target context alone does not
+automatically modify every Action’s parameters.</p>
+</section>
+<section id="single-action-results">
+<h2>Single Action Results<a class="headerlink" href="#single-action-results" title="Link to this heading"></a></h2>
+<p>The main Action can run directly or be associated with optional detector
+conditions. Detector entries are independent configured detector Actions;
+they can be used to start a controlled measurement when one of the
+configured detectors produces a matching Detection. The Dashboard
+recognizes the configured detector’s operation and node identity rather
+than accepting every unrelated observation as a condition match.
+The gate’s detector Operations are stopped before the main Action runs.</p>
+<p>The execution controls track the requested main Operation, its
+status and elapsed duration. Start and Stop refer to this workflow’s
+owned Operation rather than every Operation on the selected node.
+When an Action publishes a managed Artifact, the download control provides
+access to the applicable result. If an Action does not publish an
+Artifact, the execution summary still records the status and operation
+context; a result file is not guaranteed for every Action.</p>
+<p>When associated with an existing Target, the workflow records execution
+history including the Action, operation identifier, node, status and
+duration, with the recorded parameters. Use Target History or Sensor Node
+Activity to review the resulting context.</p>
+</section>
+<section id="single-action-implementation">
+<h2>Single Action Implementation<a class="headerlink" href="#single-action-implementation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/SingleActionTabSlots.py</span></code> manages hardware
+compatibility, Action discovery and schema rendering, recommendation
+staging, optional detector gating, operation lifecycle, Artifact
+acquisition, and Target history. Requests use the framework’s node
+execution interface. Per-operation lifecycle events determine completion,
+so a second independent Operation on the node does not prevent this
+workflow from finishing. See
+<a class="reference internal" href="../../architecture/execution.html"><span class="doc">Execution Architecture</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="targets.html" class="btn btn-neutral float-left" title="Targets Workspace" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="sequential_actions.html" class="btn btn-neutral float-right" title="Sequential Actions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Node Plugin Management &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Library Workspace" href="../library_workspace.html" />
+    <link rel="prev" title="File Navigation" href="file_navigation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tactical.html">Tactical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../signal_analysis/index.html">Signal Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../sensor_nodes.html">Sensor Nodes Workspace</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="activity.html">Node Activity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="autorun.html">Autorun</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_navigation.html">File Navigation</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Node Plugin Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../operation.html">User Guide</a></li>
+          <li class="breadcrumb-item"><a href="../sensor_nodes.html">Sensor Nodes Workspace</a></li>
+      <li class="breadcrumb-item active">Node Plugin Management</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/pages/user_guide/sensor_nodes/plugins.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="node-plugin-management">
+<h1>Node Plugin Management<a class="headerlink" href="#node-plugin-management" title="Link to this heading"></a></h1>
+<p>The Plugins tab provides inventory and deployment controls for
+FISSURE plugin packages. It compares the plugins available at HIPRFISR
+(the Hub) with those installed on the selected Sensor Node.
+Plugin management is supported for online IP Sensor Nodes.</p>
+<section id="plugin-inventory">
+<h2>Plugin Inventory<a class="headerlink" href="#plugin-inventory" title="Link to this heading"></a></h2>
+<p>Choose a node and select <strong>Refresh</strong>. The combined inventory includes
+plugins present on the Hub only, the Node only, or both. Inspect the
+manifest information, versions, setup status, description and any
+reported dependency or setup information for the selected package.</p>
+<p>The inventory derives a state from the independent Hub and Node
+inventories:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>State</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Missing on Node</p></td>
+<td><p>Available on the Hub but not installed on the selected node.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Node Only</p></td>
+<td><p>Installed on the node but not present in the Hub inventory.</p></td>
+</tr>
+<tr class="row-even"><td><p>Update Available</p></td>
+<td><p>Hub and Node manifest version strings differ.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Setup Required</p></td>
+<td><p>The installed plugin reports that its setup needs to run.</p></td>
+</tr>
+<tr class="row-even"><td><p>Setup Failed</p></td>
+<td><p>The plugin setup did not complete successfully.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Up to Date</p></td>
+<td><p>Matching version and applicable setup-ready state.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Up to Date is a package inventory status; it does not prove that every
+Action works with every radio, operating system or dependency version.</p>
+</section>
+<section id="deployment-and-setup">
+<h2>Deployment and Setup<a class="headerlink" href="#deployment-and-setup" title="Link to this heading"></a></h2>
+<p><strong>Deploy / Update</strong> transfers an applicable Hub plugin package to the
+node or updates the installed version. If a plugin includes setup
+requirements, the node can execute the package’s setup process; inspect
+the status and diagnostics rather than assuming package transfer means
+all runtime dependencies are ready.</p>
+<p><strong>Repair Setup</strong> reruns applicable setup for an installed plugin.
+<strong>Remove</strong> requests removal of the selected installed package and
+may offer supported cleanup if the manifest permits it. Cleanup
+is plugin-specific rather than a guarantee that every shared system
+dependency is uninstalled.</p>
+<p>The operation status area identifies the current plugin management
+operation, status, time and available diagnostic messages. Refresh
+after an operation to review the current version and setup state.</p>
+<p>Only deploy trusted plugins, since their setup and Action
+implementations execute software on the node. Keep package version
+and dependency information accurate, and stop applicable running
+activities before replacing software they depend on.</p>
+</section>
+<section id="plugin-management-implementation">
+<h2>Plugin Management Implementation<a class="headerlink" href="#plugin-management-implementation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/SensorNodesPluginsTabSlots.py</span></code> combines the
+Hub and Node inventory snapshots into the displayed inventory and
+handles deploy, setup repair, removal and returned results.
+The inventory is not stored as one authoritative combined package
+list on the Dashboard. Each node and HIPRFISR report their own
+available packages. See <a class="reference internal" href="../../plugins.html"><span class="doc">Plugins, Actions &amp; Operations</span></a> for plugin packaging,
+Action definitions and execution.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="file_navigation.html" class="btn btn-neutral float-left" title="File Navigation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../library_workspace.html" class="btn btn-neutral float-right" title="Library Workspace" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

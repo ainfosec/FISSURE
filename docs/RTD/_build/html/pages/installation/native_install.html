@@ -1,0 +1,243 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Native Linux Installation &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="First FISSURE Session" href="first_session.html" />
+    <link rel="prev" title="Platforms and Deployment Roles" href="platforms.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="platforms.html">Platforms and Deployment Roles</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Native Linux Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="first_session.html">First FISSURE Session</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distributed_setup.html">Distributed System Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="apptainer.html">Apptainer Deployment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="windows_wsl.html">Windows 11 Through WSL2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">Installation Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../installation.html">Installation &amp; Getting Started</a></li>
+      <li class="breadcrumb-item active">Native Linux Installation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/installation/native_install.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="native-linux-installation">
+<h1>Native Linux Installation<a class="headerlink" href="#native-linux-installation" title="Link to this heading"></a></h1>
+<section id="obtain-the-source">
+<h2>Obtain the Source<a class="headerlink" href="#obtain-the-source" title="Link to this heading"></a></h2>
+<p>Use a normal user account and a directory you own. Install Git through
+the operating system’s package manager if needed.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>Python3<span class="w"> </span>https://github.com/ainfosec/FISSURE.git
+<span class="nb">cd</span><span class="w"> </span>FISSURE
+./install
+</pre></div>
+</div>
+<p>Use the same source revision on the Dashboard, HIPRFISR and Sensor Nodes
+when setting up a distributed system. The checkout includes the
+installer as well as the Python modules, plugins, UI files,
+configuration templates and documentation.</p>
+<p>The installer invokes privileged commands where needed. Do not run
+the entire installer or application as root on a normal host. Review
+the software selection and privileges before starting, particularly on
+systems shared with other applications.</p>
+</section>
+<section id="interactive-installer">
+<h2>Interactive Installer<a class="headerlink" href="#interactive-installer" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">install</span></code> shell script identifies the Linux environment,
+checks for Qt5, and invokes <code class="docutils literal notranslate"><span class="pre">Installer/installer</span></code>. If Qt
+dependencies are absent, it offers to install them for recognized
+platforms.</p>
+<ol class="arabic simple">
+<li><p>Choose the operating system configuration.</p></li>
+<li><p>Review the categorized program list. Select the appropriate
+installation preset or customize individual items.</p></li>
+<li><p>Include the required role, hardware drivers, GNU Radio components and
+third-party packages for the intended workflows.</p></li>
+<li><p>Review commands and respond to prompts from the installer and
+third-party software.</p></li>
+<li><p>Inspect installation and verification results. Resolve failures
+relevant to your use before proceeding.</p></li>
+</ol>
+<p>Program entries are defined in OS-specific Python modules. They contain
+a display name, shell commands, default selection and category.
+Dependencies, drivers, out-of-tree GNU Radio modules and graphs
+can be selected separately. The program lists can contain optional
+software that depends on additional downloads, supported hardware,
+external build systems or user input.</p>
+<p>Where a program provides a verification command, the graphical installer
+reports its result. This is an installation check, not an end-to-end
+test of a radio or plugin. Disk estimates, where provided, are
+approximate and can change with dependencies.</p>
+</section>
+<section id="headless-installation">
+<h2>Headless Installation<a class="headerlink" href="#headless-installation" title="Link to this heading"></a></h2>
+<p>On supported headless configurations, supply both <code class="docutils literal notranslate"><span class="pre">--os</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--mode</span></code> to bypass the installer windows. For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./install<span class="w"> </span>--os<span class="w"> </span><span class="s2">&quot;Ubuntu 24.04&quot;</span><span class="w"> </span>--mode<span class="w"> </span>base
+</pre></div>
+</div>
+<p>For a dedicated hub or remote execution environment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./install<span class="w"> </span>--os<span class="w"> </span><span class="s2">&quot;Ubuntu 24.04&quot;</span><span class="w"> </span>--mode<span class="w"> </span>HIPRFISR
+<span class="c1"># On a separate Sensor Node instead:</span>
+<span class="c1"># ./install --os &quot;Ubuntu 24.04&quot; --mode SensorNode</span>
+</pre></div>
+</div>
+<p>The mode values are <code class="docutils literal notranslate"><span class="pre">full</span></code>, <code class="docutils literal notranslate"><span class="pre">base</span></code>, <code class="docutils literal notranslate"><span class="pre">Dashboard</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HIPRFISR</span></code>, <code class="docutils literal notranslate"><span class="pre">SensorNode</span></code> and <code class="docutils literal notranslate"><span class="pre">custom</span></code>. Headless
+<code class="docutils literal notranslate"><span class="pre">custom</span></code> uses <code class="docutils literal notranslate"><span class="pre">Installer/Modes/custom.py</span></code>; edit its
+required-item list before installing.</p>
+<p>The headless dispatcher selects and runs commands sequentially.
+Individual commands can still need credentials or other input.
+A failed command is reported and execution continues, so a final
+completion message does not by itself prove that all dependencies
+installed successfully.</p>
+</section>
+<section id="installation-effects">
+<h2>Installation Effects<a class="headerlink" href="#installation-effects" title="Link to this heading"></a></h2>
+<p>The selected items determine which parts of the host are modified.
+These may include:</p>
+<ul class="simple">
+<li><p>Python, Qt, GNU Radio, system packages, source builds and
+out-of-tree modules.</p></li>
+<li><p>User launch scripts (normally under <code class="docutils literal notranslate"><span class="pre">~/.local/bin/</span></code>),
+shell environment and desktop entries.</p></li>
+<li><p>Privileged-operation configuration using
+<code class="docutils literal notranslate"><span class="pre">Installer/password_prompt_exceptions.txt</span></code>. Review the commands
+authorized by this item; the Ubuntu 24.04 recipe validates its
+generated sudoers file with <code class="docutils literal notranslate"><span class="pre">visudo</span></code>.</p></li>
+<li><p>Device access rules, driver/kernel configuration, system services
+and group membership.</p></li>
+<li><p>FISSURE network certificates in the checkout’s
+<code class="docutils literal notranslate"><span class="pre">certificates/</span></code> directory.</p></li>
+<li><p>External programs and build sources under <code class="docutils literal notranslate"><span class="pre">~/Installed_by_FISSURE/</span></code>
+and other locations required by individual installers.</p></li>
+</ul>
+<p>The PostgreSQL Database item configures the shared Library database
+on hub/workstation installations. The repository Compose file defines
+PostgreSQL and pgAdmin services; <code class="docutils literal notranslate"><span class="pre">example.env</span></code> supplies a configuration
+template and <code class="docutils literal notranslate"><span class="pre">db/fissure_db_dump.backup</span></code> seeds the initial database.
+The Ubuntu 24.04 installer copies the environment template and restores
+the dump after starting the database. Review database credentials and
+published ports, use a trusted network, and protect the environment file.
+The template values are examples, not production credentials.</p>
+<p>Back up active configurations, local data and the database before
+re-running an installer item that may replace them. In particular,
+regenerating network certificates replaces the certificate directory.
+Re-running the PostgreSQL setup is not a general-purpose database
+migration procedure.</p>
+</section>
+<section id="after-installation">
+<h2>After Installation<a class="headerlink" href="#after-installation" title="Link to this heading"></a></h2>
+<p>Log out and back in or reboot where group membership, driver or
+device-access changes require it. Open a new terminal so launch-command
+paths take effect.</p>
+<p>Review <code class="docutils literal notranslate"><span class="pre">Installer/fissure_install.log</span></code> for dependency errors.
+The installer logs the shell and Python output once the main installer
+starts. Preserve the relevant failure messages when troubleshooting.</p>
+<p>There is no single uninstall command that reverses every installer item.
+Before removing a checkout or a container, back up configuration,
+database volumes, user plugins and captured data. System packages,
+drivers, user groups, services and other installed software must be
+reviewed and removed separately if no longer needed.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="platforms.html" class="btn btn-neutral float-left" title="Platforms and Deployment Roles" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="first_session.html" class="btn btn-neutral float-right" title="First FISSURE Session" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

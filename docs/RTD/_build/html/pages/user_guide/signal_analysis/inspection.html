@@ -1,0 +1,238 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inspection &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Conditioner" href="conditioner.html" />
+    <link rel="prev" title="Capture" href="capture.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tactical.html">Tactical</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Signal Analysis</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="sois.html">SOIs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="survey.html">Survey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="detector.html">Detector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="capture.html">Capture</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Inspection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conditioner.html">Conditioner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features.html">Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="classifier.html">Classifier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="protocol_discovery/index.html">Protocol Discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iq_data.html">IQ Data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../operation.html">User Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Signal Analysis</a></li>
+      <li class="breadcrumb-item active">Inspection</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/pages/user_guide/signal_analysis/inspection.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="inspection">
+<h1>Inspection<a class="headerlink" href="#inspection" title="Link to this heading"></a></h1>
+<p>Inspection is the interactive workspace for examining recorded RF samples
+and documenting observations. It can work with a file on the Dashboard
+computer or an IQ file from a managed Artifact. It does not require live
+radio acquisition for its built-in plots and measurements.</p>
+<section id="preparing-a-recording">
+<h2>Preparing a Recording<a class="headerlink" href="#preparing-a-recording" title="Link to this heading"></a></h2>
+<p>Select an SOI for context if applicable, and choose <strong>Artifact</strong> or
+<strong>Local File</strong> as the source. For an Artifact, select its IQ file using
+the Artifact and file selectors. <strong>Prepare</strong> obtains the necessary local
+content, including downloading managed evidence when required. For a
+local file, choose the pathname and appropriate recording metadata.</p>
+<p>Verify the data type, sample rate and center frequency where known.
+Interpreting interleaved I/Q samples with the wrong representation
+or rate can produce misleading timing, spectral and amplitude measurements.
+The source metadata can supply these values, but raw IQ files do not
+inherently encode all acquisition settings.</p>
+<p>Inspection presents a recording overview and a detailed view. Select a
+region of interest in the overview and use <strong>Zoom to Selection</strong>, <strong>Reset</strong>
+or <strong>Full File</strong> to change the region under examination.</p>
+</section>
+<section id="visualizing-the-signal">
+<h2>Visualizing the Signal<a class="headerlink" href="#visualizing-the-signal" title="Link to this heading"></a></h2>
+<p>The built-in views support several complementary representations of the
+prepared input:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 78.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>View</p></th>
+<th class="head"><p>What it shows</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Time / I-Q</p></td>
+<td><p>In-phase and quadrature sample values over time.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Spectrum</p></td>
+<td><p>Spectral content of the displayed sample region.</p></td>
+</tr>
+<tr class="row-even"><td><p>Spectrogram</p></td>
+<td><p>Evolution of spectral energy over time.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Magnitude</p></td>
+<td><p>Signal amplitude over time.</p></td>
+</tr>
+<tr class="row-even"><td><p>IF</p></td>
+<td><p>Instantaneous frequency derived from changes in complex phase.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Phase</p></td>
+<td><p>Phase behavior of the complex signal.</p></td>
+</tr>
+<tr class="row-even"><td><p>Constellation</p></td>
+<td><p>Distribution of complex samples in the I/Q plane.</p></td>
+</tr>
+</tbody>
+</table>
+<p>These visualizations are interpretations of the recording and display
+region, not decoded protocol messages. The displayed representation can
+use a bounded number of samples; conclusions about long recordings should
+account for the selected region and plotting resolution.</p>
+</section>
+<section id="measurements-and-findings">
+<h2>Measurements and Findings<a class="headerlink" href="#measurements-and-findings" title="Link to this heading"></a></h2>
+<p>Time and frequency measurement controls allow the analyst to measure the
+difference between selected locations in applicable plots. Use the
+selection-based measurement control where the region itself supplies the
+measurement bounds. Record useful measurements with <strong>Save as Finding</strong>.</p>
+<p>The Findings area also supports manually adding findings, editing details,
+saving changes, and deleting entries from the working findings list.
+Use <strong>Save to SOI</strong> to record a finding in the selected SOI. A finding is
+an interpretation or measurement associated with evidence; it does not
+modify the original IQ samples. Include sufficient context to let another
+analyst understand the recording, region, observation and uncertainty.</p>
+</section>
+<section id="analysis-actions">
+<h2>Analysis Actions<a class="headerlink" href="#analysis-actions" title="Link to this heading"></a></h2>
+<p>The Actions area extends the interactive views with plugin-provided
+analysis. With a prepared input and an available local Sensor Node, query
+applicable Actions, select one, customize its parameters, then start it.
+Inspection passes prepared evidence context to the Action; the Action
+defines its analysis and result format. The returned result can be viewed
+and recorded as a finding when available. The Base plugin includes an IQ
+basic analysis Action.</p>
+<p>The built-in plots work with local evidence regardless of remote
+acquisition origin. The Inspection Analysis Actions panel specifically
+requires a local Sensor Node; selecting a remote node is not an instruction
+to execute this panel’s local analysis on the remote machine.</p>
+</section>
+<section id="inspection-implementation">
+<h2>Inspection Implementation<a class="headerlink" href="#inspection-implementation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/TSITabSlots/inspection.py</span></code> implements metadata
+resolution, sample reading, views, selection, measurements, local analysis
+Action integration, and findings. It associates saved findings with SOI
+records through backend requests and can open external analysis tools
+where supported. See <a class="reference internal" href="../../architecture/artifacts.html"><span class="doc">Artifact Management</span></a> for the managed
+file lifecycle.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="capture.html" class="btn btn-neutral float-left" title="Capture" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="conditioner.html" class="btn btn-neutral float-right" title="Conditioner" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

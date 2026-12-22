@@ -1,0 +1,279 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Assisted Development &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Dashboard Development" href="dashboard.html" />
+    <link rel="prev" title="Contributing to FISSURE" href="contributing.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../development.html">Development</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="contributing.html">Contributing to FISSURE</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">AI-Assisted Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dashboard.html">Dashboard Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="framework_services.html">Extending Framework Services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html">Testing and Engineering Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documentation.html">Writing Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../development.html">Development</a></li>
+      <li class="breadcrumb-item active">AI-Assisted Development</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/development/ai_assisted.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ai-assisted-development">
+<h1>AI-Assisted Development<a class="headerlink" href="#ai-assisted-development" title="Link to this heading"></a></h1>
+<p>FISSURE’s architecture allows AI coding tools to develop, inspect,
+and integrate new capabilities within established interfaces.
+Plugins expose capabilities as Actions and execute Operations
+using shared framework services, so an assistant can often
+concentrate on the capability itself.</p>
+<p>The intended development process includes human engineering review,
+testing, experimental validation and iteration. AI-generated signal
+processing or protocol logic is not evidence of correct operation
+simply because it compiles or produces plausible output.</p>
+<a class="reference internal image-reference" href="../../_images/ai_assisted_capability_development.png"><img alt="AI-assisted capability development, engineering validation, deployment and iteration" class="align-center" src="../../_images/ai_assisted_capability_development.png" style="width: 95%;" />
+</a>
+<section id="context-and-guidance">
+<h2>Context and Guidance<a class="headerlink" href="#context-and-guidance" title="Link to this heading"></a></h2>
+<p>The public documentation provides an organized description of what
+FISSURE does, how its workspaces fit together and where functionality
+is implemented. Use it as a navigation aid for human and AI-assisted
+development, not as a substitute for inspecting the code.</p>
+<p>Before changing code, open
+<a class="reference external" href="https://github.com/ainfosec/FISSURE/blob/Python3/AGENTS.md">AGENTS.md</a>
+and search for any narrower instructions applicable to the files
+being changed. Follow the repository’s guidance hierarchy:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Resource</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>README</p></td>
+<td><p>Understand the overall project, deployment and contribution
+scope.</p></td>
+</tr>
+<tr class="row-odd"><td><p>AGENTS.md</p></td>
+<td><p>Repository-wide instructions, development practices and
+validation expectations. Look for applicable nested
+instructions as well.</p></td>
+</tr>
+<tr class="row-even"><td><p>Read the Docs</p></td>
+<td><p>Describe implemented features, operator workflows,
+architecture and integration contracts, and point to source.</p></td>
+</tr>
+<tr class="row-odd"><td><p>docs/ai/</p></td>
+<td><p>Explain architectural intent, subsystem assumptions,
+non-obvious contracts and reviewed development guidance.</p></td>
+</tr>
+<tr class="row-even"><td><p>docs/plans/</p></td>
+<td><p>Describe active design decisions and intended future
+behavior; check the status of the relevant plan.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Canonical examples</p></td>
+<td><p>Show how a specific capability uses the framework in practice.
+Verify the examples’ scope and correctness.</p></td>
+</tr>
+<tr class="row-even"><td><p>Current source</p></td>
+<td><p>Establish the actual implementation, call sites, schemas,
+data ownership and available capabilities.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Current source is authoritative for existing behavior. Active plans
+may describe intentional future changes. When an example or document
+does not match the implementation, identify the discrepancy;
+do not fill the gap with invented functions, features or test results.</p>
+</section>
+<section id="subsystem-guidance">
+<h2>Subsystem Guidance<a class="headerlink" href="#subsystem-guidance" title="Link to this heading"></a></h2>
+<p>The repository includes focused guidance:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/ainfosec/FISSURE/blob/Python3/docs/ai/architecture.md">docs/ai/architecture.md</a>
+describes state ownership, system boundaries, communication paths
+and the distinction between plugin, framework and UI responsibilities.</p></li>
+<li><p><a class="reference external" href="https://github.com/ainfosec/FISSURE/blob/Python3/docs/ai/plugins.md">docs/ai/plugins.md</a>
+describes Action and Operation conventions, schemas, shared
+callbacks, hardware and resource handling, and reusable examples.</p></li>
+<li><p><a class="reference external" href="https://github.com/ainfosec/FISSURE/blob/Python3/docs/ai/protocol-discovery.md">docs/ai/protocol-discovery.md</a>
+covers recovered signal evidence, framing, packet definitions,
+confidence and subsystem-specific implementation practices.</p></li>
+<li><p><a class="reference external" href="https://github.com/ainfosec/FISSURE/blob/Python3/docs/plans/README.md">docs/plans/README.md</a>
+identifies active plans, including execution context and Artifact
+provenance. A future-state design is not proof that the complete
+behavior is already implemented.</p></li>
+</ul>
+<p>Read multiple related resources for a change that crosses subsystem
+boundaries. Use the implementation locator in
+<a class="reference internal" href="../reference/source_index.html"><span class="doc">Implementation Locator</span></a> to narrow the files to examine.
+Selection of one example should not replace reviewing the base
+class and actual runner responsible for its behavior.</p>
+</section>
+<section id="give-the-assistant-a-bounded-task">
+<h2>Give the Assistant a Bounded Task<a class="headerlink" href="#give-the-assistant-a-bounded-task" title="Link to this heading"></a></h2>
+<p>A useful development request describes the capability and the
+environment in which it must operate. For example, specify:</p>
+<ul class="simple">
+<li><p>The user workflow, desired input and output, and whether this
+is a new plugin or an extension of an existing package.</p></li>
+<li><p>The Action’s execution context: local or remote Sensor Node,
+selected hardware, software-only input or hub-hosted service.</p></li>
+<li><p>The actual operating systems, GNU Radio versions, tools and
+sample data that are available for validation.</p></li>
+<li><p>The expected results: status, Detections, SOIs, Targets,
+Findings, managed Artifacts or other supported records.</p></li>
+<li><p>Resource ownership, completion and expected Stop behavior.</p></li>
+<li><p>Acceptance criteria, including which tests need real
+hardware or a distributed environment.</p></li>
+</ul>
+<p>The assistant should inspect the relevant Action definitions,
+Operation implementation, compatibility declarations, existing
+result callbacks, consumer workflow and any referenced dependencies
+before proposing changes.</p>
+<p>For a new capability, reuse the existing framework interfaces
+and place reusable plugin-specific implementation in the plugin’s
+Operations or helper modules. Use a new core service only where
+the entire framework genuinely lacks a necessary common behavior.
+Do not invent extra Actions or an independent execution system
+merely to demonstrate a feature.</p>
+</section>
+<section id="validate-the-implementation">
+<h2>Validate the Implementation<a class="headerlink" href="#validate-the-implementation" title="Link to this heading"></a></h2>
+<p>A useful AI-assisted iteration generally proceeds through source
+analysis, a scoped implementation, offline tests, framework
+integration and the applicable hardware experiments.</p>
+<p>Check not just whether a capability reports success, but whether
+its output reaches the intended consumer with correct identity,
+units, data representation and provenance. Exercise cancellation,
+empty inputs, unavailable resources and recovery where appropriate.</p>
+<p>Retain original evidence and meaningful diagnostics to distinguish
+a decoder’s observation from a derived hypothesis. Confirm assumptions
+about signal type, sample rate, bit order, packet format, hardware
+addressing and dependencies against the actual data or environment.</p>
+<p>Use <a class="reference internal" href="validation.html"><span class="doc">Testing and Engineering Validation</span></a> for the verification checklist. If remote
+hardware, real data, GUI or database access was unavailable, state
+what was not validated and provide a bounded test plan for the
+maintainer. Do not claim that AI output or a simulated result is
+a successful live RF experiment.</p>
+</section>
+<section id="maintaining-knowledge">
+<h2>Maintaining Knowledge<a class="headerlink" href="#maintaining-knowledge" title="Link to this heading"></a></h2>
+<p>This documentation records current implementation and workflow
+knowledge in a form that is easy to search and reference. Keep
+the specialized AI guidance focused on facts and conventions
+that are difficult to infer from source alone. Keep plans focused
+on intended behavior.</p>
+<p>When development discovers a recurring, generalizable issue,
+report the lesson and its evidence for human review. Once
+accepted, place it in the narrowest applicable guidance file,
+rather than accumulating every experiment or bug fix in AGENTS.md.</p>
+<p>Do not send deployment credentials, private code, restricted data,
+sensitive recordings or operational information to an AI service
+without the appropriate authorization.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="contributing.html" class="btn btn-neutral float-left" title="Contributing to FISSURE" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dashboard.html" class="btn btn-neutral float-right" title="Dashboard Development" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

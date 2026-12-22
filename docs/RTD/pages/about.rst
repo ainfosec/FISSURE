@@ -1,26 +1,46 @@
-=====
-About
-=====
+=================
+About and Credits
+=================
 
-FISSURE (Frequency Independent SDR-based Signal Understanding and Reverse Engineering)
+FISSURE (Frequency Independent SDR-based Signal Understanding and
+Reverse Engineering) is an open-source RF and cyber framework
+developed and maintained by Assured Information Security, Inc. (AIS).
 
-GPL-3.0
+- Project maintainer: Christopher Poore (poorec@ainfosec.com).
+- Source: https://github.com/ainfosec/FISSURE
+- Organization: https://www.ainfosec.com/
 
-https://github.com/ainfosec/FISSURE
+Special thanks to Dr. Samuel Mantravadi and Joseph Reith for their
+contributions to FISSURE, and to the developers, researchers, educators
+and users who help advance the project.
 
-Christopher Poore
+FISSURE License
+===============
 
-Assured Information Security, Inc.
+FISSURE is distributed under the GNU General Public License v3.0.
+Refer to the repository's
+`LICENSE <https://github.com/ainfosec/FISSURE/blob/Python3/LICENSE>`_
+for its complete terms. External software, device libraries,
+tools and dependencies are governed by their respective licenses.
 
-https://www.ainfosec.com/
+Third-Party Acknowledgments
+===========================
 
+FISSURE relies on the wider open-source software community.
+Core software and integrations include Python, Qt/PyQt5, GNU Radio,
+ZeroMQ/PyZMQ, PostgreSQL, NumPy, SciPy, Matplotlib, Scapy, PyTAK,
+GStreamer and Xpra, alongside the dependencies provided by
+individual plugin packages and installer items.
 
-Credits
-=======
+The following project-specific acknowledgments credit third-party
+software and its respective contributors. They are not a list of
+tested hardware or actively exposed Actions. For the applicable
+software and supported implementation paths, consult
+:doc:`hardware`, :doc:`plugins/catalog` and the relevant
+installer recipes or package source. Consult each upstream project
+and the actual distributed files for applicable licensing and attribution.
 
-FISSURE installs and accesses many open source components. You can find links to the projects along with license information below. Also refer to :ref:`Third-Party Software`.
-
-We are grateful to all developers for their contributions to open source. Please contact Chris Poore (poorec@ainfosec.com) if you would like your software removed from FISSURE or used differently.
+Please contact the project maintainer about attribution corrections.
 
 ----
 

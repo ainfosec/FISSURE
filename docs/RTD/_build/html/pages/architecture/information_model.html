@@ -1,0 +1,339 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Core Information Model &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Execution Architecture" href="execution.html" />
+    <link rel="prev" title="Communications and Data Flow" href="communications.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../components.html">Framework Architecture</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="system_components.html">System Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="communications.html">Communications and Data Flow</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Core Information Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="execution.html">Execution Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="artifacts.html">Artifact Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_database.html">Library and Database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="repository_structure.html">Repository Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../components.html">Framework Architecture</a></li>
+      <li class="breadcrumb-item active">Core Information Model</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/architecture/information_model.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="core-information-model">
+<h1>Core Information Model<a class="headerlink" href="#core-information-model" title="Link to this heading"></a></h1>
+<p>FISSURE connects its workflows through shared information rather than treating
+each tool’s output as an isolated result.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../../_images/core_information_model.png"><img alt="SOIs and Targets are related to Detections, Artifacts, Findings, Alerts, and Action Recommendations." src="../../_images/core_information_model.png" style="width: 75%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Conceptual relationships among operational information types. Ownership and
+persistence differ by type, as described below.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<section id="signals-of-interest-sois">
+<h2>Signals of Interest (SOIs)<a class="headerlink" href="#signals-of-interest-sois" title="Link to this heading"></a></h2>
+<p>An SOI is the primary record for organizing an RF signal investigation. It can
+contain signal identity and classification, frequency, location, analysis
+stage, supporting observations, Artifact links, and analysis history.</p>
+<p>Multiple Signal Analysis workflows use SOIs as context. For example, a
+signal identified during collection can be recorded as an SOI and
+subsequently associated with a capture Artifact, inspection Finding, or
+classification result.</p>
+<p>HIPRFISR maintains the shared SOI records. The <code class="docutils literal notranslate"><span class="pre">soiUpdate</span></code> callback combines
+new information with the existing record, preserving previously known values
+when appropriate. Artifact links, Detection snapshots, and analysis history
+can accumulate rather than being replaced on every update.</p>
+<p>Runtime SOIs are maintained in the hub’s in-memory SOI store, distinct from
+the reusable signal reference records of the PostgreSQL Library
+(<code class="docutils literal notranslate"><span class="pre">soi_data</span></code>). See <a class="reference internal" href="library_database.html"><span class="doc">Library and Database</span></a>.</p>
+</section>
+<section id="targets">
+<h2>Targets<a class="headerlink" href="#targets" title="Link to this heading"></a></h2>
+<p>A Target represents an entity of operational or cyber interest, such as
+a device, emitter, or tracked object. Targets organize identity,
+classification, state, RF information, location, recommendations, history,
+and related evidence as more is learned or work is performed.</p>
+<p>HIPRFISR owns the authoritative runtime Target records. Target updates and
+patches can add information without replacing all known context. A Target
+may refer to a source SOI, preserving the distinction between SOI investigation
+evidence and Artifacts generated through Target-specific work.</p>
+<p>Targets are longer-lived operational records than Detections, but this
+does not guarantee database-backed persistence of every runtime change.
+HIPRFISR initializes its Target store from <code class="docutils literal notranslate"><span class="pre">YAML/targets.yaml</span></code> and
+maintains runtime updates in its dictionary.</p>
+</section>
+<section id="detections">
+<h2>Detections<a class="headerlink" href="#detections" title="Link to this heading"></a></h2>
+<p>A Detection is an individual observation, normally produced by a sensor or
+plugin Operation. It can contain an identification number, the originating
+node and Operation IDs, measurements, classification, observation time,
+and location where available.</p>
+<p>The Sensor Node normalizes native Detection context and forwards the
+observation to HIPRFISR. The hub can apply shared handling, including
+supported geolocation ingestion, Dashboard forwarding, and TAK publication.</p>
+<p>Detections are transient. They need not be promoted to longer-lived SOIs
+or Targets automatically. The Dashboard provides separate promotion
+workflows, and plugins can also explicitly issue SOI or Target updates.</p>
+<p>An observed object’s reported location, an estimated location, and the
+observing node’s position are different quantities. The native Detection
+path may use node position as a fallback when no observation position
+was supplied. An explicit unavailable location can suppress that fallback,
+allowing the observation to appear in the Dashboard without an invented map
+position.</p>
+</section>
+<section id="artifacts">
+<h2>Artifacts<a class="headerlink" href="#artifacts" title="Link to this heading"></a></h2>
+<p>An Artifact is a managed output of a workflow or Operation. It can represent
+one or more files, together with descriptive metadata, source node, Operation
+identity, relationships, and file-level integrity information.</p>
+<p>An Artifact can be associated with an SOI, Target, or another relevant record.
+The manifest identifies its files rather than carrying their bytes. Files can
+remain on their originating node until requested. The framework tracks
+metadata separately from transferring file content.</p>
+<p>See <a class="reference internal" href="artifacts.html"><span class="doc">Artifact Management</span></a> for managed storage and transfer architecture.</p>
+</section>
+<section id="inspection-results-and-findings">
+<h2>Inspection Results and Findings<a class="headerlink" href="#inspection-results-and-findings" title="Link to this heading"></a></h2>
+<p>Inspection results are structured analytical outputs. An Operation can return
+an Inspection result through the existing callback path. The Dashboard also
+provides tools for examining local IQ data and measuring features.</p>
+<p>A Finding is an editable analytical record in the Dashboard’s Inspection
+workflow. It can hold a title, description, measurement values, data
+source, Artifact and file references, and a selected measurement context.
+A Finding can be saved into the associated SOI’s analysis history.
+Findings do not presently constitute a separate hub-wide persistent store.</p>
+</section>
+<section id="alerts-and-action-recommendations">
+<h2>Alerts and Action Recommendations<a class="headerlink" href="#alerts-and-action-recommendations" title="Link to this heading"></a></h2>
+<p>An Alert communicates an event or message that may require operator attention.</p>
+<p>An Action Recommendation associates a suggested follow-on Action with a
+Target. Showing a recommendation does not itself execute the recommended
+Action. Both use existing framework paths instead of requiring plugins
+to create independent message channels.</p>
+</section>
+<section id="sensor-node-state">
+<h2>Sensor Node State<a class="headerlink" href="#sensor-node-state" title="Link to this heading"></a></h2>
+<p>Node state describes the Sensor Node itself, not an observed RF signal or
+Target. It contains node identity, connection and runtime status, position
+information, and other node properties.</p>
+<p>The node reports its information; HIPRFISR owns the normalized system-wide
+registry record and distributes public state to the Dashboard.</p>
+</section>
+<section id="position-and-geolocation">
+<h2>Position and Geolocation<a class="headerlink" href="#position-and-geolocation" title="Link to this heading"></a></h2>
+<p>FISSURE distinguishes the Sensor Node’s own position from the measured,
+reported, or estimated position of an entity of interest.</p>
+<p>The Sensor Node maintains position information and reports its availability
+and status. Its GPS manager supports configured sources including gpsd,
+Meshtastic, saved coordinates, and an internet-based position source.
+A plugin Operation that needs its node’s position can request a current
+snapshot through the existing position callback rather than independently
+opening a GPS device.</p>
+<p>Some protocols report an entity’s own position. For example, a supported
+aircraft-position or Remote ID decoder can use coordinates carried by the
+received message rather than treating the observing node as the entity’s
+location. Other workflows estimate a Target’s location from observations.</p>
+<p>HIPRFISR coordinates supported Target geolocation sessions and collects
+associated observations. The current estimation utilities include
+received-power-based distance estimation, aggregation of measurements by
+position, weighted multilateration, geometry checks, position smoothing,
+and uncertainty estimation. The resulting location and available quality
+information are associated with the Target for presentation.</p>
+<p>The quality and availability of an estimate depend on the signal,
+measurement method, propagation conditions, and observation geometry. A
+reported or estimated location should not be mistaken for a verified ground
+truth position. Not every plugin or Target supports geolocation.</p>
+</section>
+<section id="record-relationships">
+<h2>Record Relationships<a class="headerlink" href="#record-relationships" title="Link to this heading"></a></h2>
+<p>The following is an illustrative lifecycle, rather than a mandatory sequence
+for every workflow:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Detection</span>
+   <span class="o">-&gt;</span> <span class="n">optional</span> <span class="n">promotion</span> <span class="n">to</span> <span class="n">SOI</span> <span class="ow">or</span> <span class="n">Target</span>
+
+<span class="n">SOI</span>
+   <span class="o">-&gt;</span> <span class="n">links</span> <span class="n">to</span> <span class="n">Artifacts</span>
+   <span class="o">-&gt;</span> <span class="n">Detection</span> <span class="n">snapshots</span> <span class="ow">and</span> <span class="n">analysis</span> <span class="n">history</span>
+   <span class="o">-&gt;</span> <span class="n">optional</span> <span class="n">relationship</span> <span class="n">to</span> <span class="n">Target</span>
+
+<span class="n">Target</span>
+   <span class="o">-&gt;</span> <span class="n">source</span> <span class="n">SOI</span> <span class="n">relationship</span> <span class="p">(</span><span class="n">when</span> <span class="n">applicable</span><span class="p">)</span>
+   <span class="o">-&gt;</span> <span class="n">Target</span><span class="o">-</span><span class="n">specific</span> <span class="n">Artifacts</span> <span class="ow">and</span> <span class="n">history</span>
+   <span class="o">-&gt;</span> <span class="n">identity</span><span class="p">,</span> <span class="n">location</span><span class="p">,</span> <span class="ow">and</span> <span class="n">other</span> <span class="n">updates</span>
+   <span class="o">-&gt;</span> <span class="n">Action</span> <span class="n">Recommendations</span>
+</pre></div>
+</div>
+<p>A workflow can register an Artifact independently and associate it with a
+relevant record as appropriate.</p>
+</section>
+<section id="ownership-and-persistence-summary">
+<h2>Ownership and Persistence Summary<a class="headerlink" href="#ownership-and-persistence-summary" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 37.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Information</p></th>
+<th class="head"><p>Primary owner</p></th>
+<th class="head"><p>Current scope</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Sensor Node state</p></td>
+<td><p>Node / normalized registry at HIPRFISR</p></td>
+<td><p>Runtime observations and connection state</p></td>
+</tr>
+<tr class="row-odd"><td><p>Detection</p></td>
+<td><p>Producing node; routed by HIPRFISR</p></td>
+<td><p>Transient observation</p></td>
+</tr>
+<tr class="row-even"><td><p>SOI</p></td>
+<td><p>HIPRFISR</p></td>
+<td><p>Cumulative runtime signal investigation</p></td>
+</tr>
+<tr class="row-odd"><td><p>Target</p></td>
+<td><p>HIPRFISR</p></td>
+<td><p>Cumulative runtime entity context</p></td>
+</tr>
+<tr class="row-even"><td><p>Artifact</p></td>
+<td><p>Node ArtifactManager; hub ArtifactTracker</p></td>
+<td><p>Persisted manifests and managed files</p></td>
+</tr>
+<tr class="row-odd"><td><p>Finding</p></td>
+<td><p>Dashboard; optionally SOI analysis history</p></td>
+<td><p>Editable analytical result</p></td>
+</tr>
+<tr class="row-even"><td><p>Alert</p></td>
+<td><p>Producing workflow and framework event path</p></td>
+<td><p>Notification</p></td>
+</tr>
+<tr class="row-odd"><td><p>Action Recommendation</p></td>
+<td><p>HIPRFISR Target record</p></td>
+<td><p>Suggested follow-on Action</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="information-model-source-files">
+<h2>Information Model Source Files<a class="headerlink" href="#information-model-source-files" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Sensor_Node/SensorNode.py</span></code>: <code class="docutils literal notranslate"><span class="pre">send_detection</span></code>,
+<code class="docutils literal notranslate"><span class="pre">send_soi_update</span></code>, <code class="docutils literal notranslate"><span class="pre">send_target_patch</span></code>, <code class="docutils literal notranslate"><span class="pre">send_recommendation</span></code>,
+<code class="docutils literal notranslate"><span class="pre">send_inspection</span></code>, and position/status callbacks.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/callbacks/HiprFisrCallbacks.py</span></code>: <code class="docutils literal notranslate"><span class="pre">detectionReturn</span></code>,
+<code class="docutils literal notranslate"><span class="pre">soiUpdate</span></code>, <code class="docutils literal notranslate"><span class="pre">targetPatch</span></code>, <code class="docutils literal notranslate"><span class="pre">targetRecommendation</span></code>, and promotion
+callbacks.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/TSITabSlots/sois.py</span></code> and <code class="docutils literal notranslate"><span class="pre">inspection.py</span></code>:
+SOI management and Findings.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/TargetsTabSlots.py</span></code> and <code class="docutils literal notranslate"><span class="pre">TacticalTabSlots.py</span></code>:
+Target and Tactical workflows.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/utils/artifacts.py</span></code>: Artifact schema and storage.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/utils/geo.py</span></code>: geolocation estimation utilities.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="communications.html" class="btn btn-neutral float-left" title="Communications and Data Flow" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="execution.html" class="btn btn-neutral float-right" title="Execution Architecture" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

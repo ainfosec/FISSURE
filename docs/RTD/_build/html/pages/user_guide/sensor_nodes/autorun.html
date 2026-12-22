@@ -1,0 +1,190 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autorun &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="File Navigation" href="file_navigation.html" />
+    <link rel="prev" title="Node Activity" href="activity.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tactical.html">Tactical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../signal_analysis/index.html">Signal Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../sensor_nodes.html">Sensor Nodes Workspace</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="activity.html">Node Activity</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Autorun</a></li>
+<li class="toctree-l3"><a class="reference internal" href="file_navigation.html">File Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="plugins.html">Node Plugin Management</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../operation.html">User Guide</a></li>
+          <li class="breadcrumb-item"><a href="../sensor_nodes.html">Sensor Nodes Workspace</a></li>
+      <li class="breadcrumb-item active">Autorun</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/pages/user_guide/sensor_nodes/autorun.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="autorun">
+<h1>Autorun<a class="headerlink" href="#autorun" title="Link to this heading"></a></h1>
+<p>Autorun schedules configurable plugin Actions on a Sensor Node. It
+supports unattended measurement and other approved activities using a
+portable playlist. Unlike an ordered Dashboard-driven sequence,
+Autorun runs the configured scheduler on the executing Sensor Node.</p>
+<section id="building-an-autorun-playlist">
+<h2>Building an Autorun Playlist<a class="headerlink" href="#building-an-autorun-playlist" title="Link to this heading"></a></h2>
+<p>Select an available node and suitable hardware, then query its available
+Actions. Choose a plugin and Action and customize the parameters.
+Add the configured entry to the playlist with its timing values.</p>
+<p>Each entry defines:</p>
+<ul class="simple">
+<li><p>Plugin, Action and parameter values.</p></li>
+<li><p>Delay in seconds before its initial launch.</p></li>
+<li><p>Whether to repeat forever.</p></li>
+<li><p>Interval in seconds between repeated launches when repetition is enabled.</p></li>
+</ul>
+<p>A delay must not be negative, and an enabled repeating row requires
+a positive interval. Remove individual rows or clear the playlist
+to revise the configuration. Optional detector entries allow the
+playlist to wait for a matching Detection before the schedulers begin.</p>
+<p>The entries have independent timing. After a detector gate releases
+(if configured), the node schedules each row against its own delay and
+repeat interval. This is not a queue that waits for every previous
+Action to finish. Independent launches can overlap, subject to
+operation eligibility and available resources. Configure timing and
+hardware assignments appropriate to the intended workflow.</p>
+</section>
+<section id="playlist-management">
+<h2>Playlist Management<a class="headerlink" href="#playlist-management" title="Link to this heading"></a></h2>
+<p>The Dashboard can <strong>Import</strong> or <strong>Export</strong> a playlist as YAML. Saving
+a playlist to the selected node with <strong>Save to Node</strong> copies the
+structured configuration to the node’s playlist storage, with
+confirmation before overwriting an existing filename. <strong>Query</strong>
+retrieves the available playlist names on that node, and <strong>Load</strong>
+loads the selected saved playlist into the Dashboard editing workspace.</p>
+<p>Start the configured playlist using the Autorun controls. The status
+indicates whether the run is waiting for configured detector conditions,
+running, stopping or idle. Stop requests cancel the node’s playlist
+schedulers and stop operations owned by that Autorun run. They do not
+instruct the node to stop unrelated Operations.</p>
+<p>An optional node startup configuration can launch the node’s
+<code class="docutils literal notranslate"><span class="pre">default.yaml</span></code> playlist during boot, after the configured startup-only
+Autorun delay. Merely saving a playlist does not by itself enable
+boot-time execution. The node must be configured for the requested
+startup behavior, with the required plugins and hardware available.</p>
+</section>
+<section id="autorun-implementation">
+<h2>Autorun Implementation<a class="headerlink" href="#autorun-implementation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/SensorNodesTabSlots.py</span></code> serializes the
+playlist, sends query/load/save/start/stop requests, and handles returned
+status information. <code class="docutils literal notranslate"><span class="pre">fissure/Sensor_Node/SensorNode.py</span></code> validates
+playlists, handles boot Autorun, creates independent row scheduler
+tasks, manages optional detector gates, tracks run ownership, and
+cleans up owned Operations on stop.</p>
+<p>For strict ordered runs with per-step completion and duration control,
+see <a class="reference internal" href="../targets_actions/sequential_actions.html"><span class="doc">Sequential Actions</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="activity.html" class="btn btn-neutral float-left" title="Node Activity" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="file_navigation.html" class="btn btn-neutral float-right" title="File Navigation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

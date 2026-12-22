@@ -1,0 +1,245 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal Analysis &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="SOIs" href="sois.html" />
+    <link rel="prev" title="Tactical" href="../tactical.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tactical.html">Tactical</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Signal Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="sois.html">SOIs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="survey.html">Survey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="detector.html">Detector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="capture.html">Capture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inspection.html">Inspection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conditioner.html">Conditioner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features.html">Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="classifier.html">Classifier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="protocol_discovery/index.html">Protocol Discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iq_data.html">IQ Data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../operation.html">User Guide</a></li>
+      <li class="breadcrumb-item active">Signal Analysis</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/pages/user_guide/signal_analysis/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="signal-analysis">
+<h1>Signal Analysis<a class="headerlink" href="#signal-analysis" title="Link to this heading"></a></h1>
+<p>Signal Analysis is the investigative workspace for radio-frequency signals.
+It brings together live observation, IQ acquisition, offline characterization,
+classification, and protocol analysis. A Signal of Interest (SOI) provides
+a place to collect observations, evidence, and analyst findings across those
+activities; a recording or a detection does not have to belong to an SOI
+before it can be investigated.</p>
+<section id="a-typical-investigation">
+<h2>A Typical Investigation<a class="headerlink" href="#a-typical-investigation" title="Link to this heading"></a></h2>
+<p>There is no mandatory sequence of tabs. For example, an analyst can:</p>
+<ol class="arabic simple">
+<li><p>Survey a band of interest or run a Detector on a selected Sensor Node.</p></li>
+<li><p>Promote an interesting observation to an SOI, or create one manually.</p></li>
+<li><p>Capture IQ samples using an appropriate acquisition Action.</p></li>
+<li><p>Inspect the capture and record measurements or findings.</p></li>
+<li><p>Condition recordings into useful segments and extract numerical features.</p></li>
+<li><p>Compare evidence against Library information or run a classification Action.</p></li>
+<li><p>Recover bits and investigate message framing, packet fields and integrity
+checks in Protocol Discovery.</p></li>
+</ol>
+<p>An existing IQ file or bitstream can also be the starting point. IQ Data
+provides independent tools to manipulate and prepare recordings.</p>
+<p>Some activities execute on the selected Sensor Node through the plugin
+Action interface; others operate on files available to the Dashboard.
+The method, hardware, input availability, and destination determine what can
+run locally or remotely. For node-based workflows, select the node first,
+query its available Actions, and customize the parameters for the chosen
+Action. An Artifact is managed evidence, not an arbitrary pathname on a
+remote computer. When a workspace requires local processing of a remote
+Artifact, prepare or download it through the provided controls.</p>
+<p>See <a class="reference internal" href="../../architecture/information_model.html"><span class="doc">Core Information Model</span></a>,
+<a class="reference internal" href="../../architecture/artifacts.html"><span class="doc">Artifact Management</span></a>, and <a class="reference internal" href="../../architecture/execution.html"><span class="doc">Execution Architecture</span></a>
+for the shared records and execution lifecycle.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="sois.html">SOIs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="sois.html#managing-soi-records">Managing SOI Records</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sois.html#reading-an-soi">Reading an SOI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sois.html#working-from-an-soi">Working from an SOI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sois.html#soi-implementation">SOI Implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="survey.html">Survey</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="survey.html#running-a-survey">Running a Survey</a></li>
+<li class="toctree-l2"><a class="reference internal" href="survey.html#local-and-remote-graphical-tools">Local and Remote Graphical Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="survey.html#survey-implementation">Survey Implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="detector.html">Detector</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="detector.html#configuring-detection">Configuring Detection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detector.html#reviewing-detector-results">Reviewing Detector Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detector.html#detector-implementation">Detector Implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="capture.html">Capture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="capture.html#acquiring-iq-evidence">Acquiring IQ Evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="capture.html#last-capture-and-evidence">Last Capture and Evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="capture.html#capture-implementation">Capture Implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="inspection.html">Inspection</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="inspection.html#preparing-a-recording">Preparing a Recording</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inspection.html#visualizing-the-signal">Visualizing the Signal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inspection.html#measurements-and-findings">Measurements and Findings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inspection.html#analysis-actions">Analysis Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inspection.html#inspection-implementation">Inspection Implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="conditioner.html">Conditioner</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="conditioner.html#conditioner-inputs">Conditioner Inputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="conditioner.html#conditioning-methods">Conditioning Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="conditioner.html#processing-and-output">Processing and Output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="conditioner.html#results-and-follow-on-analysis">Results and Follow-on Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="conditioner.html#conditioner-implementation">Conditioner Implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="features.html">Features</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="features.html#selecting-input-and-features">Selecting Input and Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#base-feature-definitions">Base Feature Definitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#execution-and-results">Execution and Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="features.html#feature-extraction-implementation">Feature Extraction Implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="classifier.html">Classifier</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="classifier.html#classifier-inputs">Classifier Inputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classifier.html#library-match">Library Match</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classifier.html#model-classification">Model Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classifier.html#review-and-save-classification">Review and Save Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classifier.html#classifier-implementation">Classifier Implementation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="protocol_discovery/index.html">Protocol Discovery</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="protocol_discovery/demodulation.html">Demodulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protocol_discovery/bitstream_framing.html">Bitstream &amp; Framing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protocol_discovery/packet_analysis.html">Packet Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protocol_discovery/comparison.html">Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protocol_discovery/crc_analysis.html">CRC Analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="iq_data.html">IQ Data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="iq_data.html#shared-file-and-plot-controls">Shared File and Plot Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="iq_data.html#iq-data-tools">IQ Data Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="iq_data.html#iq-data-implementation">IQ Data Implementation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../tactical.html" class="btn btn-neutral float-left" title="Tactical" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="sois.html" class="btn btn-neutral float-right" title="SOIs" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

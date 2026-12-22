@@ -1,0 +1,279 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operations &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Framework Callbacks and Results" href="framework_results.html" />
+    <link rel="prev" title="Actions" href="actions.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="package_structure.html">Plugin Packaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="actions.html">Actions</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="framework_results.html">Framework Callbacks and Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hardware_flowgraphs.html">Hardware and GNU Radio Code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment.html">Plugin Deployment and Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html">Developing a Plugin Capability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="catalog.html">Included Plugin Catalog</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+      <li class="breadcrumb-item active">Operations</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/plugins/operations.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="operations">
+<h1>Operations<a class="headerlink" href="#operations" title="Link to this heading"></a></h1>
+<p>An Operation is an executable task on a Sensor Node. The framework
+maintains an instance for the task, allocates applicable resources,
+provides shared callbacks, and manages its start, completion, cancellation
+and teardown. An Action may coordinate multiple distinct Operations;
+an Operation ID identifies an individual executable instance.</p>
+<section id="operation-interface">
+<h2>Operation Interface<a class="headerlink" href="#operation-interface" title="Link to this heading"></a></h2>
+<p>The runner loads the selected script from the plugin’s
+<code class="docutils literal notranslate"><span class="pre">operations/</span></code> directory and resolves the <code class="docutils literal notranslate"><span class="pre">OperationMain</span></code>
+class. The normal base class is
+<code class="docutils literal notranslate"><span class="pre">fissure.utils.plugins.operations.Operation</span></code>.</p>
+<p>The instance constructor receives the applicable user parameters and
+standard services supported by its explicit signature. The runner
+filters the input dictionary against the constructor parameter names.
+An Operation that uses a particular framework service must declare
+the supported parameter and pass it into the base class. Do not assume
+that an arbitrary extra keyword is accepted automatically.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 72.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Responsibility</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">__init__</span></code></p></td>
+<td><p>Normalize inputs, initialize plugin-specific instance state,
+and initialize the base Operation with required framework services.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_resources</span></code></p></td>
+<td><p>Describe runtime resources required by the Operation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">setup</span></code></p></td>
+<td><p>Prepare task-specific dependencies and environment. Return a
+Boolean indicating readiness.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">run</span></code></p></td>
+<td><p>Execute the task; long-running work responds to the stop flag
+and yields control cooperatively.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">running</span></code></p></td>
+<td><p>Base lifecycle indication of the task’s running state.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stop</span></code></p></td>
+<td><p>Task-specific stop behavior, in conjunction with the base
+Operation’s stop mechanism.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">teardown</span></code></p></td>
+<td><p>Release task-specific resources and external process/graph state;
+the base class also manages declared resource release.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The base class wraps lifecycle methods and initializes state such as
+<code class="docutils literal notranslate"><span class="pre">_setup_complete</span></code>, <code class="docutils literal notranslate"><span class="pre">_running</span></code> and <code class="docutils literal notranslate"><span class="pre">_stop</span></code>. Follow the current
+base class pattern rather than manually maintaining a second set of
+lifecycle flags.</p>
+</section>
+<section id="execution-on-the-sensor-node">
+<h2>Execution on the Sensor Node<a class="headerlink" href="#execution-on-the-sensor-node" title="Link to this heading"></a></h2>
+<p>The entry point <code class="docutils literal notranslate"><span class="pre">run_plugin_operation</span></code> in
+<code class="docutils literal notranslate"><span class="pre">fissure/Sensor_Node/SensorNode.py</span></code> does the following:</p>
+<ol class="arabic simple">
+<li><p>Resolves and imports the Operation module and identifies the entry class.</p></li>
+<li><p>Obtains resource information and prepares standard user and framework
+input values. It binds the status callback to the particular instance.</p></li>
+<li><p>Constructs the Operation and initializes its execution context.
+If an operation ID has already been supplied in the applicable request,
+the runner assigns that ID to the instance.</p></li>
+<li><p>Calls setup; if successful, registers the Operation with its
+identifier, parameters, declared resources and lifecycle methods.</p></li>
+<li><p>Starts the task, publishes operation-specific lifecycle events, and
+performs a startup handshake.</p></li>
+<li><p>Finalizes the completed task, calls teardown, removes its registry entry
+and publishes the terminal lifecycle outcome.</p></li>
+</ol>
+<p>An incoming <code class="docutils literal notranslate"><span class="pre">_fissure_execution_context</span></code> dictionary is stored in
+the Operation’s <code class="docutils literal notranslate"><span class="pre">execution_context</span></code>, separately from the normal user
+parameters. One example is remote graphical presentation via Xpra.
+This transient execution context is not automatically a complete
+persistent provenance record.</p>
+<p>With the default <code class="docutils literal notranslate"><span class="pre">wait=False</span></code>, the runner returns after the startup
+handshake or immediate task completion. With <code class="docutils literal notranslate"><span class="pre">wait=True</span></code>, it waits
+for the Operation’s completion and finalizer. The return value is an
+operation identifier when scheduled, or an absent identifier for
+applicable launch failures. A scheduled identifier is not confirmation
+that the task ultimately completed successfully.</p>
+<p>The correct wait behavior depends on the Action’s intended workflow.
+For example, file-processing Actions can wait when required, whereas
+a manually controlled live receiver generally needs to run while the
+operator continues interacting with the framework.</p>
+</section>
+<section id="lifecycle-and-stop-handling">
+<h2>Lifecycle and Stop Handling<a class="headerlink" href="#lifecycle-and-stop-handling" title="Link to this heading"></a></h2>
+<p>The runner publishes per-operation lifecycle state:</p>
+<ul class="simple">
+<li><p>Starting</p></li>
+<li><p>Running</p></li>
+<li><p>Stopping, when requested</p></li>
+<li><p>Completed, Stopped, or Failed as terminal outcomes</p></li>
+</ul>
+<p>Very short tasks can complete before a separate Running event is
+visible. Track the operation ID rather than relying on seeing a
+particular intermediate UI message. Node-wide Idle/Running state
+summarizes concurrent activity; unrelated active Operations must not
+prevent the completion of one Operation from being recognized.</p>
+<p>A targeted <code class="docutils literal notranslate"><span class="pre">stop_plugin_operation</span></code> request addresses one active ID.
+The runner shares its stop task across competing stop paths and waits
+for the operation/finalizer. It can retain a pre-registration stop
+briefly to handle a request that arrives while the Action is still
+being prepared. The registered task’s finalizer owns terminal teardown
+and registry removal. Setup failure has its own cleanup path, so
+task-specific setup and teardown should be designed to handle
+partially initialized state.</p>
+<p>The base stop wrapper sets the stop flag and waits for <code class="docutils literal notranslate"><span class="pre">run</span></code> to
+exit before executing task-specific stop logic. Consequently a
+long-running task must observe <code class="docutils literal notranslate"><span class="pre">self._stop</span></code>. Do not put the only
+mechanism that unblocks a permanently waiting loop into the
+task-specific stop method. Use bounded waits, cooperative sleeps,
+and the existing <code class="docutils literal notranslate"><span class="pre">_sleep_stop_aware</span></code> helper where appropriate.
+Drain or handle external process output and terminate processes
+reliably on interruption.</p>
+<p>Allow exceptions representing actual failures to propagate to the
+runner after local cleanup. The base run wrapper re-raises failures
+and cancellation while updating its running flag; swallowing failures
+can cause an incorrect Completed outcome. If the Action requires a
+successful Artifact registration, verify that an identifier was
+returned rather than treating all no-exception returns as success.</p>
+<p>The explicit node-wide Stop All path also stops an active Autorun
+playlist to prevent scheduled rows from starting new work after
+current Operations are stopped. It differs from the targeted Stop
+used by a single execution panel.</p>
+</section>
+<section id="operation-source-files">
+<h2>Operation Source Files<a class="headerlink" href="#operation-source-files" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/utils/plugins/operations.py</span></code>: lifecycle wrapping, base
+methods, callback defaults, execution context helpers and Artifact helpers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/utils/plugins/operations_gr.py</span></code>: GNU Radio Operation
+support where the flow graph is integrated as a top block.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Sensor_Node/SensorNode.py</span></code>: Operation import, instance
+construction, registration, lifecycle/status, wait and stop behavior.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Sensor_Node/utils/resources.py</span></code>: resource allocation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/ActionRecovery.py</span></code>: Dashboard-side
+reconciliation of tracked manual operations.</p></li>
+</ul>
+<p>See <a class="reference internal" href="framework_results.html"><span class="doc">Framework Callbacks and Results</span></a> for the result interfaces and
+<a class="reference internal" href="examples.html"><span class="doc">Developing a Plugin Capability</span></a> for a minimal hardware-independent example.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="actions.html" class="btn btn-neutral float-left" title="Actions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="framework_results.html" class="btn btn-neutral float-right" title="Framework Callbacks and Results" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

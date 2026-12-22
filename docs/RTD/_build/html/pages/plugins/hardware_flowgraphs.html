@@ -1,0 +1,237 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hardware and GNU Radio Code &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Plugin Deployment and Setup" href="deployment.html" />
+    <link rel="prev" title="Framework Callbacks and Results" href="framework_results.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../components.html">Framework Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../operation.html">User Guide</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../plugins.html">Plugins, Actions &amp; Operations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="package_structure.html">Plugin Packaging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="actions.html">Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operations.html">Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="framework_results.html">Framework Callbacks and Results</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Hardware and GNU Radio Code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment.html">Plugin Deployment and Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html">Developing a Plugin Capability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="catalog.html">Included Plugin Catalog</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../plugins.html">Plugins, Actions &amp; Operations</a></li>
+      <li class="breadcrumb-item active">Hardware and GNU Radio Code</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/pages/plugins/hardware_flowgraphs.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="hardware-and-gnu-radio-code">
+<h1>Hardware and GNU Radio Code<a class="headerlink" href="#hardware-and-gnu-radio-code" title="Link to this heading"></a></h1>
+<p>Plugins may use configured SDRs, operating-system interfaces, external
+programs, or CPU-only processing. FISSURE’s plugin contracts support
+these different execution models while preserving a common Action
+selection and Operation lifecycle.</p>
+<section id="hardware-selection">
+<h2>Hardware Selection<a class="headerlink" href="#hardware-selection" title="Link to this heading"></a></h2>
+<p>Use the exact FISSURE hardware names in the <code class="docutils literal notranslate"><span class="pre">ACTION_HARDWARE</span></code>
+metadata, such as USRP B2x0 or RTL2832U for the applicable configured
+devices. These are the type names used by node configuration, rather
+than the hardware directory names used to organize flow graphs.</p>
+<p>The framework supplies relevant hardware configuration information to
+applicable workflows. Device identity, configured resource serial,
+interface, and device-specific arguments should be resolved according
+to the existing hardware utilities and nearby working Operations.
+Use an appropriate interface selector when the hardware is accessed
+through a standard OS interface, such as a Bluetooth controller or
+Wi-Fi network interface. The availability of a configured interface
+does not guarantee that a driver, firmware, or external decoder
+is working.</p>
+</section>
+<section id="runtime-resources">
+<h2>Runtime Resources<a class="headerlink" href="#runtime-resources" title="Link to this heading"></a></h2>
+<p>Action hardware compatibility and resource allocation solve different
+problems.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ACTION_HARDWARE</span></code> is discoverability metadata, indicating which
+configured hardware types should make an Action available.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_resources()</span></code> returns runtime resource descriptions.
+The Operation uses these to participate in the framework’s
+local resource allocation mechanism.</p></li>
+</ul>
+<p>Resource descriptions use type, model and serial identity. Where
+runtime values determine the resource, existing Operations can set
+<code class="docutils literal notranslate"><span class="pre">self.resource_args</span></code> for the base preparation path. The runner also
+calls the class’s resource helper for reported information, so its
+default invocation must be supported by the implementation.
+Inspect existing Operations that share the physical device to maintain
+compatible resource identity conventions. A plugin must not invent
+a separate lock name for the same hardware solely because the
+workflow has a different name.</p>
+<p>Resource locking in
+<code class="docutils literal notranslate"><span class="pre">fissure/Sensor_Node/utils/resources.py</span></code> uses local lock files;
+Operation setup allocates declared resources and teardown releases
+them. These declarations are not a system-wide arbiter of every
+program outside FISSURE and are only useful for resources that
+participating Operations identify consistently.</p>
+</section>
+<section id="gnu-radio-version-and-graph-layout">
+<h2>GNU Radio Version and Graph Layout<a class="headerlink" href="#gnu-radio-version-and-graph-layout" title="Link to this heading"></a></h2>
+<p>FISSURE supports version-specific GNU Radio graph implementations.
+Plugin-owned graphs usually follow this layout:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Plugins/&lt;PluginName&gt;/flow_graphs/
+  &lt;category&gt;/
+    maint-3.8/
+      &lt;hardware&gt;/
+        example.grc
+        example.py
+    maint-3.10/
+      &lt;hardware&gt;/
+        example.grc
+        example.py
+</pre></div>
+</div>
+<p>The Base plugin contains examples in
+<code class="docutils literal notranslate"><span class="pre">iq_record_flow_graphs</span></code>, <code class="docutils literal notranslate"><span class="pre">iq_playback_flow_graphs</span></code>,
+<code class="docutils literal notranslate"><span class="pre">iq_inspection_flow_graphs</span></code>, <code class="docutils literal notranslate"><span class="pre">conditioner_flow_graphs</span></code>,
+<code class="docutils literal notranslate"><span class="pre">detection_flow_graphs</span></code> and other detection categories. Some
+graphs use more specific directory nesting such as a file format or
+processing method. Match the closest current implementation rather
+than assuming every graph requires the same layout.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">get_library_version()</span></code> utility identifies the maintenance
+version for the installed environment. An Operation resolves that
+version, hardware and method to a specific generated Python file or
+implementation. Keep the corresponding <code class="docutils literal notranslate"><span class="pre">.grc</span></code> graph source with
+the generated Python where applicable. Graph availability is
+hardware- and version-specific; an empty directory or a corresponding
+file for another GNU Radio version does not establish compatibility.</p>
+<p>Installer profiles contain flow-graph compilation steps using GNU Radio
+Companion’s compiler. For example, Ubuntu 22.04’s installer compiles
+plugin GRC files while excluding paths specific to maint-3.8.
+Review the selected OS install profile when adding or changing flow
+graphs. Deployment of a plugin package does not imply its graphs
+have automatically been compiled for every possible runtime version.</p>
+</section>
+<section id="graph-and-external-program-lifecycle">
+<h2>Graph and External Program Lifecycle<a class="headerlink" href="#graph-and-external-program-lifecycle" title="Link to this heading"></a></h2>
+<p>Operations may run GNU Radio processing in-process or manage an
+external generated graph or executable. The framework includes
+<code class="docutils literal notranslate"><span class="pre">OperationGR</span></code> for GNU Radio top-block integration. Many current
+Operations instead implement their required graph/process lifecycle
+using the base Operation contract; inspect the appropriate example
+rather than imposing one wrapper on all software.</p>
+<p>For graph selection, place implementation mapping in the Operation,
+not in an expanded Action exposure module. Hardware switches must
+resolve to the actual supported graph and fail clearly when not
+available. For local and remote graphics the base helpers
+<code class="docutils literal notranslate"><span class="pre">get_subprocess_environment()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">wait_for_graphical_display()</span></code> support the supplied presentation
+context, including Xpra-backed Survey windows.</p>
+<p>Manage external subprocess output so a filled output stream cannot
+block progress. Make long waits stop-responsive and ensure the
+underlying graph or external program terminates and releases its
+device when the Operation stops. A subprocess exit code alone
+does not confirm successful decoding or useful results.</p>
+<p>Useful implementation references include
+<code class="docutils literal notranslate"><span class="pre">Plugins/Base/operations/iq_record.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">signal_conditioning_file.py</span></code> for version-specific graph resolution,
+and the WiFi Operations for interface-based resource handling.
+See <a class="reference internal" href="../hardware.html"><span class="doc">Hardware &amp; Integrations</span></a> for supported platform and hardware context.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="framework_results.html" class="btn btn-neutral float-left" title="Framework Callbacks and Results" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="deployment.html" class="btn btn-neutral float-right" title="Plugin Deployment and Setup" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

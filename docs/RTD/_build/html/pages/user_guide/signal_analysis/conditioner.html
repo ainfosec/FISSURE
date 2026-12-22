@@ -1,0 +1,247 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conditioner &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Features" href="features.html" />
+    <link rel="prev" title="Inspection" href="inspection.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tactical.html">Tactical</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Signal Analysis</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="sois.html">SOIs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="survey.html">Survey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="detector.html">Detector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="capture.html">Capture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inspection.html">Inspection</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Conditioner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features.html">Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="classifier.html">Classifier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="protocol_discovery/index.html">Protocol Discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iq_data.html">IQ Data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../operation.html">User Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Signal Analysis</a></li>
+      <li class="breadcrumb-item active">Conditioner</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/pages/user_guide/signal_analysis/conditioner.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="conditioner">
+<h1>Conditioner<a class="headerlink" href="#conditioner" title="Link to this heading"></a></h1>
+<p>Conditioner prepares IQ recordings for subsequent analysis. It applies a
+selected plugin conditioning method to existing files or to samples acquired
+from selected frequencies. Burst-oriented methods can isolate useful
+portions of larger recordings, producing a collection of individual IQ
+files for inspection, feature extraction, or classification.</p>
+<section id="conditioner-inputs">
+<h2>Conditioner Inputs<a class="headerlink" href="#conditioner-inputs" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Source</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>File</p></td>
+<td><p>Select file-based input and specify its sample data type.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Folder</p></td>
+<td><p>Process eligible input files from a directory. Extension controls
+allow selection of all files or specified extensions.</p></td>
+</tr>
+<tr class="row-even"><td><p>Artifact</p></td>
+<td><p>Select managed IQ evidence and the applicable input file records,
+preserving the source relationship.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Frequencies</p></td>
+<td><p>Request hardware-based conditioning across a table of frequencies
+and acquisition settings.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The frequency table supports manual entries, removal, clearing and
+reordering, applying common settings, and importing observations from
+Detector or Tactical. It includes frequency, dwell and observation
+information. Choose hardware that is compatible with the requested
+acquisition Action. Ensure the data type matches the source format.</p>
+<p>Local file and folder workflows depend on paths accessible to the local
+node. Managed Artifact selection provides the appropriate source context
+for node-based processing; do not enter a Dashboard cache pathname as a
+remote node’s file path.</p>
+</section>
+<section id="conditioning-methods">
+<h2>Conditioning Methods<a class="headerlink" href="#conditioning-methods" title="Link to this heading"></a></h2>
+<p>Select the node and applicable method category, method and hardware.
+<strong>Query Actions</strong> retrieves available Actions for the current workflow,
+and <strong>Customize</strong> requests the chosen Action’s parameters. The method
+and compatible hardware determine the available settings.</p>
+<p>The Base plugin provides Normal Decay and Power Squelch burst-conditioning
+implementations. Normal Decay uses a burst-tagging graph to identify
+segments of signal activity. The Power Squelch file conditioning Action
+uses a power-based criterion to separate activity. The available
+parameters, supported formats and graph implementation depend on the
+selected Action and installed GNU Radio environment. These are signal
+segmentation methods, not protocol decoders.</p>
+<p>For example, use conditioning to isolate individual transmissions in a
+long IQ recording before calculating features. Review resulting bursts
+to ensure noise, clipped activity or excessive segmentation has not
+compromised their usefulness.</p>
+</section>
+<section id="processing-and-output">
+<h2>Processing and Output<a class="headerlink" href="#processing-and-output" title="Link to this heading"></a></h2>
+<p>The run area controls output destination, format, and processing status.
+The <strong>Local Folder</strong> destination is for locally accessible output;
+<strong>Artifact</strong> creates framework-managed evidence. Formats include:</p>
+<ul class="simple">
+<li><p>Raw IQ Files</p></li>
+<li><p>SigMF Files</p></li>
+<li><p>Raw IQ Zip Bundle</p></li>
+<li><p>SigMF Zip Bundle</p></li>
+</ul>
+<p>Start the configured Action and monitor the progress and status; the
+available controls depend on the selected source and node. A managed result
+can be downloaded using the Artifact control. Bundled outputs are useful
+when several conditioned files should travel together, while SigMF metadata
+provides context for interpreting sample data.</p>
+</section>
+<section id="results-and-follow-on-analysis">
+<h2>Results and Follow-on Analysis<a class="headerlink" href="#results-and-follow-on-analysis" title="Link to this heading"></a></h2>
+<p>The results table identifies the produced files and information such
+as size, sample count, format, sample rate, saturation indicator, source,
+and notes. The saturation check is a sample-level diagnostic, not a
+complete assessment of capture quality.</p>
+<p>Select a result to preview its IQ data. For locally available editable
+results, file controls support operations such as stripping, refreshing
+metadata and deleting files. Export the results table to CSV or open
+the result folder. Use SOI promotion to associate qualified results
+with signal investigations when enabled for the current output.
+Managed Artifact results are read-only in this workspace, including when
+locally cached. Preview requires a downloaded or local Artifact; export
+and promotion can also use remote Artifact metadata. Opening the ordinary
+output folder and modifying result files are Local Folder operations.</p>
+</section>
+<section id="conditioner-implementation">
+<h2>Conditioner Implementation<a class="headerlink" href="#conditioner-implementation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/TSITabSlots/conditioner.py</span></code> handles the input and
+method selection, schema controls, run dispatch, result metadata and
+locality-dependent file controls. The Base plugin routes hardware-source
+conditioning through <code class="docutils literal notranslate"><span class="pre">operations/signal_conditioning.py</span></code> and file-source
+conditioning through <code class="docutils literal notranslate"><span class="pre">operations/signal_conditioning_file.py</span></code>. Its
+GNU Radio graphs reside beneath
+<code class="docutils literal notranslate"><span class="pre">Plugins/Base/flow_graphs/conditioner_flow_graphs/</span></code> in version- and
+source-specific directories. Operations produce output files, record
+metadata and, when requested, publish a managed Artifact.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="inspection.html" class="btn btn-neutral float-left" title="Inspection" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="features.html" class="btn btn-neutral float-right" title="Features" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

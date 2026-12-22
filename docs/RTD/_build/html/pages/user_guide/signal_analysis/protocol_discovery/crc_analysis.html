@@ -1,0 +1,200 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRC Analysis &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="IQ Data" href="../iq_data.html" />
+    <link rel="prev" title="Comparison" href="comparison.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tactical.html">Tactical</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Signal Analysis</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../sois.html">SOIs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../survey.html">Survey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../detector.html">Detector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../capture.html">Capture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../inspection.html">Inspection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../conditioner.html">Conditioner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features.html">Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../classifier.html">Classifier</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Protocol Discovery</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="demodulation.html">Demodulation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bitstream_framing.html">Bitstream &amp; Framing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="packet_analysis.html">Packet Analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comparison.html">Comparison</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">CRC Analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../iq_data.html">IQ Data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../operation.html">User Guide</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Signal Analysis</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Protocol Discovery</a></li>
+      <li class="breadcrumb-item active">CRC Analysis</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/pages/user_guide/signal_analysis/protocol_discovery/crc_analysis.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="crc-analysis">
+<h1>CRC Analysis<a class="headerlink" href="#crc-analysis" title="Link to this heading"></a></h1>
+<p>CRC Analysis investigates cyclic redundancy checks in collected bit
+messages. It provides separate <strong>Calculate &amp; Validate</strong> and <strong>Discover</strong>
+workflows for evaluating a known model or exploring candidate models.
+It works on exact message bits, not on IQ samples.</p>
+<section id="calculate-and-validate">
+<h2>Calculate and Validate<a class="headerlink" href="#calculate-and-validate" title="Link to this heading"></a></h2>
+<p>Add message samples manually or transfer selected messages from
+Comparison. Specify a known or custom CRC model with its width,
+polynomial, initial value, final XOR value, and reflection settings.
+Specify the CRC field location, the covered portion of the message and
+how the observed field is interpreted. These are separate assumptions:
+a matching polynomial alone is insufficient to specify a CRC algorithm.</p>
+<p>The collection supports message-specific CRC field and coverage options
+when a single global assumption is insufficient. Calculate the
+expected CRC over the defined coverage and compare it with the observed
+field. Review per-message outcomes; a single match can occur by chance,
+especially for short CRC widths or a large hypothesis search.</p>
+<p>Use the result and export controls to preserve the model and outcome
+details when reviewing the evidence. Keep message lengths, exact
+coverage and bit order consistent with the chosen hypothesis.</p>
+</section>
+<section id="discovering-crc-candidates">
+<h2>Discovering CRC Candidates<a class="headerlink" href="#discovering-crc-candidates" title="Link to this heading"></a></h2>
+<p>The <strong>Discover</strong> workflow searches for models that can account for the
+provided set of messages. Choose the candidate width or widths (8, 16,
+32, or a custom width), field and coverage assumptions. The known-model
+search uses CRC model definitions from CRC RevEng when the executable
+and catalog are available; extended polynomial search uses the
+available search facility for a broader investigation.</p>
+<p>Assign samples to <strong>Fit</strong>, <strong>Verify</strong>, or <strong>Ignore</strong> roles. Fit messages
+constrain the discovery search. Verify messages are held out from
+fitting and used to evaluate whether a candidate generalizes to
+additional observations. Use varied, independently obtained messages
+and record failures rather than accepting a solution that only matches
+the fitting collection.</p>
+<p>The candidate table and details display model parameters, coverage,
+and Fit/Verify outcomes. Choose a promising candidate and use it in
+Calculate &amp; Validate for further evaluation. A solution that matches
+the observed set does not prove uniqueness or protocol identity. The
+available sample diversity, search settings and width affect the
+ability to resolve ambiguous candidates.</p>
+</section>
+<section id="crc-analysis-implementation">
+<h2>CRC Analysis Implementation<a class="headerlink" href="#crc-analysis-implementation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/TSITabSlots/pd_crc_analysis.py</span></code> handles
+message samples, model editing, coverage and CRC field selection,
+calculation, discovery worker lifecycle, exports and transfer controls.
+<code class="docutils literal notranslate"><span class="pre">fissure/utils/protocol_crc.py</span></code> implements model parsing, bit-level
+calculation, observed CRC interpretation, known-model search, and the
+extended RevEng integration. Local calculation and discovery can be
+used independently of live radio hardware. CRC RevEng-dependent
+capabilities require its executable to be available.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="comparison.html" class="btn btn-neutral float-left" title="Comparison" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../iq_data.html" class="btn btn-neutral float-right" title="IQ Data" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

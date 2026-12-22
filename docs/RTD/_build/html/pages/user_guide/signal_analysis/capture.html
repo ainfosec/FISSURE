@@ -1,0 +1,189 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capture &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Inspection" href="inspection.html" />
+    <link rel="prev" title="Detector" href="detector.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tactical.html">Tactical</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Signal Analysis</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="sois.html">SOIs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="survey.html">Survey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="detector.html">Detector</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Capture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inspection.html">Inspection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="conditioner.html">Conditioner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="features.html">Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="classifier.html">Classifier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="protocol_discovery/index.html">Protocol Discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iq_data.html">IQ Data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../operation.html">User Guide</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Signal Analysis</a></li>
+      <li class="breadcrumb-item active">Capture</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/pages/user_guide/signal_analysis/capture.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="capture">
+<h1>Capture<a class="headerlink" href="#capture" title="Link to this heading"></a></h1>
+<p>Capture acquires RF samples as evidence for later investigation. It uses
+Capture Actions running on the selected Sensor Node, allowing acquisition
+with hardware located either at the operator’s computer or remotely.</p>
+<section id="acquiring-iq-evidence">
+<h2>Acquiring IQ Evidence<a class="headerlink" href="#acquiring-iq-evidence" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Choose an SOI as context when applicable, or work without an existing
+SOI. Opening Capture from the SOI list can preselect that record.</p></li>
+<li><p>Select an available Sensor Node and radio hardware.</p></li>
+<li><p>Use <strong>Query Actions</strong> to discover available Capture Actions.</p></li>
+<li><p>Select an Action and press <strong>Customize</strong> to retrieve the parameter
+schema. Review the frequency, sample rate, gain, capture duration or
+sample count, and any other fields exposed by that specific Action.</p></li>
+<li><p>Start the capture and monitor the execution status. Use <strong>Stop</strong> when
+an active acquisition must be terminated.</p></li>
+</ol>
+<p>The selected Action determines the actual hardware configuration, output
+representation and completion behavior. The Base plugin’s IQ recording
+Action is an example of an acquisition implementation. Use settings
+appropriate to the specific radio and preserve sample format and rate for
+subsequent analysis.</p>
+</section>
+<section id="last-capture-and-evidence">
+<h2>Last Capture and Evidence<a class="headerlink" href="#last-capture-and-evidence" title="Link to this heading"></a></h2>
+<p>When the capture’s managed Artifact is available, the <strong>Last Capture</strong>
+area shows the resulting evidence. It identifies the Artifact associated
+with the acquisition operation rather than treating an arbitrary local file
+as the result. The Dashboard tracks the run and Artifact metadata to enable
+the following controls as applicable:</p>
+<ul class="simple">
+<li><p><strong>Download</strong> retrieves the managed evidence for local use.</p></li>
+<li><p><strong>Open Folder</strong> opens the locally available capture content.</p></li>
+<li><p><strong>Inspect</strong> navigates to Inspection with the capture Artifact as context.</p></li>
+<li><p><strong>Link to SOI</strong> explicitly associates the capture Artifact with the
+selected SOI, if it is not already linked.</p></li>
+</ul>
+<p>The last capture can be investigated further in <a class="reference internal" href="inspection.html"><span class="doc">Inspection</span></a>, split
+or processed in <a class="reference internal" href="conditioner.html"><span class="doc">Conditioner</span></a> or <a class="reference internal" href="iq_data.html"><span class="doc">IQ Data</span></a>, and used as input
+for later feature or protocol analysis.</p>
+</section>
+<section id="capture-implementation">
+<h2>Capture Implementation<a class="headerlink" href="#capture-implementation" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/TSITabSlots/capture.py</span></code> maintains hardware and
+Action selection, SOI context, execution status, and the latest Artifact
+record. The acquisition is dispatched through the plugin execution
+interface and the result is tracked through operation and Artifact
+metadata. Explicit SOI linkage uses <code class="docutils literal notranslate"><span class="pre">signalAnalysisSoiUpdate</span></code> with the
+Artifact and operation identifiers. See <a class="reference internal" href="../../architecture/artifacts.html"><span class="doc">Artifact Management</span></a>
+and <a class="reference internal" href="../../architecture/execution.html"><span class="doc">Execution Architecture</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="detector.html" class="btn btn-neutral float-left" title="Detector" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="inspection.html" class="btn btn-neutral float-right" title="Inspection" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

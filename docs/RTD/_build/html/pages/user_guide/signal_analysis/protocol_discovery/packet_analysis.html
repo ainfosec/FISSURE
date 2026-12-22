@@ -1,0 +1,201 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Packet Analysis &mdash; FISSURE  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Comparison" href="comparison.html" />
+    <link rel="prev" title="Bitstream &amp; Framing" href="bitstream_framing.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            FISSURE
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation &amp; Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../components.html">Framework Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../../operation.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../dashboard_controls.html">Dashboard Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tactical.html">Tactical</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Signal Analysis</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../sois.html">SOIs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../survey.html">Survey</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../detector.html">Detector</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../capture.html">Capture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../inspection.html">Inspection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../conditioner.html">Conditioner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../features.html">Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../classifier.html">Classifier</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="index.html">Protocol Discovery</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="demodulation.html">Demodulation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bitstream_framing.html">Bitstream &amp; Framing</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Packet Analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="comparison.html">Comparison</a></li>
+<li class="toctree-l4"><a class="reference internal" href="crc_analysis.html">CRC Analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../iq_data.html">IQ Data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../targets_actions.html">Targets &amp; Actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../sensor_nodes.html">Sensor Nodes Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../library_workspace.html">Library Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../log.html">Log Workspace</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../plugins.html">Plugins, Actions &amp; Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../hardware.html">Hardware &amp; Integrations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development.html">Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../reference.html">Reference &amp; Resources</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">FISSURE</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../operation.html">User Guide</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Signal Analysis</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Protocol Discovery</a></li>
+      <li class="breadcrumb-item active">Packet Analysis</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/pages/user_guide/signal_analysis/protocol_discovery/packet_analysis.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="packet-analysis">
+<h1>Packet Analysis<a class="headerlink" href="#packet-analysis" title="Link to this heading"></a></h1>
+<p>Packet Analysis investigates candidate message identity, field meaning,
+and supporting or contradictory evidence. It operates on a collection
+of bit-exact messages supplied from Bitstream &amp; Framing, a local file,
+or pasted message data.</p>
+<section id="analyzing-a-collection">
+<h2>Analyzing a Collection<a class="headerlink" href="#analyzing-a-collection" title="Link to this heading"></a></h2>
+<p>Add messages from the previous framing stage, a file, or pasted hex/binary
+data. Each message retains its bit length and source/capture context.
+The input table separates message observations and their analysis status.
+Select or check the messages of interest and use <strong>Analyze Checked</strong>.</p>
+<p>Analysis evaluates candidates independently for each message while
+retaining relevant observations about the collection. It can use
+versioned packet-format definitions in the Library, reference validators,
+or structural layout candidates. Format definitions can specify accepted
+lengths, fields, expected constants, ranges and integrity checks.
+Only enabled, applicable definitions participate in the format matching
+workflow.</p>
+</section>
+<section id="reading-candidate-evidence">
+<h2>Reading Candidate Evidence<a class="headerlink" href="#reading-candidate-evidence" title="Link to this heading"></a></h2>
+<p>Select an analyzed message to inspect its possible identities and
+the evidence for the selected candidate. The result separates observed
+facts, candidate checks and candidate fields. Examples of observed facts
+include recovered message length, selected encoding, and modulation
+information supplied by the previous stage; these are not independent
+proof of message identity.</p>
+<p>Candidate checks compare expected and observed data, including applicable
+format invariants and integrity checks. The UI presents candidate strength,
+explanation, and decoded field values with their corresponding bit
+ranges. A candidate that matches only a stored field layout or message
+length is a structural hypothesis, not a validated identity. Required
+checks that fail must remain visible; an unknown or rejected result is a
+meaningful analysis outcome.</p>
+<p>An applicable independently validated format can support a strong
+candidate, while incomplete evidence can support only a possible
+candidate. Framing-derived CRC hypotheses do not become independent
+verification merely because they passed while finding the frame.
+Unframed segments also require particular caution.</p>
+<p>Choose messages for additional analysis in <a class="reference internal" href="comparison.html"><span class="doc">Comparison</span></a>. Comparing
+similar observations can help identify stable and variable ranges, while
+CRC Analysis can evaluate integrity hypotheses separately.</p>
+</section>
+<section id="packet-analysis-implementation">
+<h2>Packet Analysis Implementation<a class="headerlink" href="#packet-analysis-implementation" title="Link to this heading"></a></h2>
+<p>The Dashboard collection and candidate display are implemented in
+<code class="docutils literal notranslate"><span class="pre">fissure/Dashboard/Slots/TSITabSlots/pd_packet_analysis.py</span></code>.
+The utility modules <code class="docutils literal notranslate"><span class="pre">protocol_packet_analysis.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">protocol_packet_formats.py</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">protocol_packet_signatures.py</span></code> beneath <code class="docutils literal notranslate"><span class="pre">fissure/utils/</span></code> implement
+message parsing, collection analysis, format checks and reference
+validation. The packet format schema separates a field layout from the
+constraints required to support an identification. See
+<a class="reference internal" href="../../../architecture/library_database.html"><span class="doc">Library and Database</span></a> for the Library context.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="bitstream_framing.html" class="btn btn-neutral float-left" title="Bitstream &amp; Framing" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="comparison.html" class="btn btn-neutral float-right" title="Comparison" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Chris Poore.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
