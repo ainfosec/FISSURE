@@ -1,6 +1,18 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
+## 2026-12-23
+
+Add machine learning-based audio detection
+
+### Added
+
+- Added an Audio Detection plugin with YAMNet-based classification of 521 environmental sound classes from prerecorded audio and live microphone input, with configurable class selection, score thresholds, consecutive-window filtering, and detection cooldowns.
+- Added live acoustic Detections plotted at the observing Sensor Node's location, with optional Alerts for tactical situational awareness.
+- Added managed audio analysis Artifacts with classification summaries, per-window score logs, audio level statistics, and optional WAV evidence clips with configurable pre- and post-detection recording durations.
+- Added Actions for enumerating available audio inputs and supported sound classes.
+- Bundled the YAMNet TensorFlow Lite model with its third-party license and attribution files, and added automated tests for classification workflows, detection filtering, evidence recording, and Artifact generation.
+
 ## 2026-12-22
 
 Align Dashboard Help with the updated documentation

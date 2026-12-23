@@ -1,0 +1,3 @@
+name: Audio Detection
+version: "1.0.0"
+description: Local environmental sound classification from audio files or live microphone input, with selectable classes, candidate Detections, Alerts, and managed result Artifacts.
